@@ -1,0 +1,1168 @@
+open-code-review-1.8.6/.claude-plugin/marketplace.json
+  h_1dd1fcf24cf03b 1-20
+open-code-review-1.8.6/.claude/commands/commit.md
+  h_1dd1fcf24cf03b 1-3
+open-code-review-1.8.6/.claude/commands/open-code-review.md
+  h_1dd1fcf24cf03b 1-34
+open-code-review-1.8.6/.claude/commands/tag.md
+  h_1dd1fcf24cf03b 1-31
+open-code-review-1.8.6/.github/ISSUE_TEMPLATE/bug_report.yml
+  h_1dd1fcf24cf03b 1-100
+open-code-review-1.8.6/.github/ISSUE_TEMPLATE/config.yml
+  h_1dd1fcf24cf03b 1-11
+open-code-review-1.8.6/.github/ISSUE_TEMPLATE/docs_report.yml
+  h_1dd1fcf24cf03b 1-48
+open-code-review-1.8.6/.github/ISSUE_TEMPLATE/feature_request.yml
+  h_1dd1fcf24cf03b 1-61
+open-code-review-1.8.6/.github/dependabot.yml
+  h_1dd1fcf24cf03b 1-37
+open-code-review-1.8.6/.github/pull_request_template.md
+  h_1dd1fcf24cf03b 1-33
+open-code-review-1.8.6/.github/release.yml
+  h_1dd1fcf24cf03b 1-21
+open-code-review-1.8.6/.github/workflows/ci.yml
+  h_1dd1fcf24cf03b 1-113
+open-code-review-1.8.6/.github/workflows/deploy-pages.yml
+  h_1dd1fcf24cf03b 1-61
+open-code-review-1.8.6/.github/workflows/ocr-review.yml
+  h_1dd1fcf24cf03b 1-64
+open-code-review-1.8.6/.github/workflows/pages-ci.yml
+  h_1dd1fcf24cf03b 1-46
+open-code-review-1.8.6/.github/workflows/release.yml
+  h_1dd1fcf24cf03b 1-243
+open-code-review-1.8.6/.github/workflows/translation-sync.yml
+  h_1dd1fcf24cf03b 1-53
+open-code-review-1.8.6/.github/workflows/vscode-ext.yml
+  h_1dd1fcf24cf03b 1-50
+open-code-review-1.8.6/.gitignore
+  h_1dd1fcf24cf03b 1-46
+open-code-review-1.8.6/.npmignore
+  h_1dd1fcf24cf03b 1-19
+open-code-review-1.8.6/ASSURANCE_CASE.md
+  h_1dd1fcf24cf03b 1-109
+open-code-review-1.8.6/CODE_OF_CONDUCT.md
+  h_1dd1fcf24cf03b 1-33
+open-code-review-1.8.6/CONTRIBUTING.ja-JP.md
+  h_1dd1fcf24cf03b 1-218
+open-code-review-1.8.6/CONTRIBUTING.ko-KR.md
+  h_1dd1fcf24cf03b 1-223
+open-code-review-1.8.6/CONTRIBUTING.md
+  h_1dd1fcf24cf03b 1-224
+open-code-review-1.8.6/CONTRIBUTING.ru-RU.md
+  h_1dd1fcf24cf03b 1-224
+open-code-review-1.8.6/CONTRIBUTING.zh-CN.md
+  h_1dd1fcf24cf03b 1-218
+open-code-review-1.8.6/GOVERNANCE.md
+  h_1dd1fcf24cf03b 1-223
+open-code-review-1.8.6/LICENSE
+  h_1dd1fcf24cf03b 1-201
+open-code-review-1.8.6/Makefile
+  h_1dd1fcf24cf03b 1-105
+open-code-review-1.8.6/README.ja-JP.md
+  h_1dd1fcf24cf03b 1-192
+open-code-review-1.8.6/README.ko-KR.md
+  h_1dd1fcf24cf03b 1-192
+open-code-review-1.8.6/README.md
+  h_1dd1fcf24cf03b 1-196
+open-code-review-1.8.6/README.ru-RU.md
+  h_1dd1fcf24cf03b 1-192
+open-code-review-1.8.6/README.zh-CN.md
+  h_1dd1fcf24cf03b 1-192
+open-code-review-1.8.6/ROADMAP.md
+  h_1dd1fcf24cf03b 1-73
+open-code-review-1.8.6/SECURITY.md
+  h_1dd1fcf24cf03b 1-64
+open-code-review-1.8.6/action.yml
+  h_1dd1fcf24cf03b 1-349
+open-code-review-1.8.6/bin/ocr.js
+  h_1dd1fcf24cf03b 1-59
+open-code-review-1.8.6/cmd/opencodereview/background_file.go
+  h_1dd1fcf24cf03b 1-143
+open-code-review-1.8.6/cmd/opencodereview/background_file_test.go
+  h_1dd1fcf24cf03b 1-371
+open-code-review-1.8.6/cmd/opencodereview/budget_output_test.go
+  h_1dd1fcf24cf03b 1-253
+open-code-review-1.8.6/cmd/opencodereview/compat_test.go
+  h_1dd1fcf24cf03b 1-161
+open-code-review-1.8.6/cmd/opencodereview/completion.go
+  h_1dd1fcf24cf03b 1-61
+open-code-review-1.8.6/cmd/opencodereview/config_cmd.go
+  h_1dd1fcf24cf03b 1-769
+open-code-review-1.8.6/cmd/opencodereview/config_cmd_test.go
+  h_1dd1fcf24cf03b 1-1392
+open-code-review-1.8.6/cmd/opencodereview/config_dispatch_test.go
+  h_1dd1fcf24cf03b 1-30
+open-code-review-1.8.6/cmd/opencodereview/delegate_cmd.go
+  h_1dd1fcf24cf03b 1-213
+open-code-review-1.8.6/cmd/opencodereview/emit_run_result_test.go
+  h_1dd1fcf24cf03b 1-517
+open-code-review-1.8.6/cmd/opencodereview/flag_suggest.go
+  h_1dd1fcf24cf03b 1-86
+open-code-review-1.8.6/cmd/opencodereview/flags_test.go
+  h_1dd1fcf24cf03b 1-148
+open-code-review-1.8.6/cmd/opencodereview/git.go
+  h_1dd1fcf24cf03b 1-30
+open-code-review-1.8.6/cmd/opencodereview/git_test.go
+  h_1dd1fcf24cf03b 1-168
+open-code-review-1.8.6/cmd/opencodereview/llm_cmd.go
+  h_1dd1fcf24cf03b 1-126
+open-code-review-1.8.6/cmd/opencodereview/main.go
+  h_1dd1fcf24cf03b 1-26
+open-code-review-1.8.6/cmd/opencodereview/output.go
+  h_1dd1fcf24cf03b 1-530
+open-code-review-1.8.6/cmd/opencodereview/output_helpers_test.go
+  h_1dd1fcf24cf03b 1-597
+open-code-review-1.8.6/cmd/opencodereview/output_test.go
+  h_1dd1fcf24cf03b 1-107
+open-code-review-1.8.6/cmd/opencodereview/procattr_unix.go
+  h_1dd1fcf24cf03b 1-18
+open-code-review-1.8.6/cmd/opencodereview/procattr_windows.go
+  h_1dd1fcf24cf03b 1-12
+open-code-review-1.8.6/cmd/opencodereview/provider_cmd.go
+  h_1dd1fcf24cf03b 1-411
+open-code-review-1.8.6/cmd/opencodereview/provider_cmd_test.go
+  h_1dd1fcf24cf03b 1-378
+open-code-review-1.8.6/cmd/opencodereview/provider_tui.go
+  h_1dd1fcf24cf03b 1-2953
+open-code-review-1.8.6/cmd/opencodereview/provider_tui_funcs_test.go
+  h_1dd1fcf24cf03b 1-1947
+open-code-review-1.8.6/cmd/opencodereview/provider_tui_test.go
+  h_1dd1fcf24cf03b 1-2978
+open-code-review-1.8.6/cmd/opencodereview/review_cmd.go
+  h_1dd1fcf24cf03b 1-454
+open-code-review-1.8.6/cmd/opencodereview/review_cmd_test.go
+  h_1dd1fcf24cf03b 1-141
+open-code-review-1.8.6/cmd/opencodereview/root.go
+  h_1dd1fcf24cf03b 1-56
+open-code-review-1.8.6/cmd/opencodereview/rules_cmd.go
+  h_1dd1fcf24cf03b 1-72
+open-code-review-1.8.6/cmd/opencodereview/scan_cmd.go
+  h_1dd1fcf24cf03b 1-222
+open-code-review-1.8.6/cmd/opencodereview/scan_cmd_test.go
+  h_1dd1fcf24cf03b 1-247
+open-code-review-1.8.6/cmd/opencodereview/session_cmd.go
+  h_1dd1fcf24cf03b 1-406
+open-code-review-1.8.6/cmd/opencodereview/session_cmd_test.go
+  h_1dd1fcf24cf03b 1-347
+open-code-review-1.8.6/cmd/opencodereview/shared.go
+  h_1dd1fcf24cf03b 1-364
+open-code-review-1.8.6/cmd/opencodereview/shared_flags.go
+  h_1dd1fcf24cf03b 1-191
+open-code-review-1.8.6/cmd/opencodereview/shared_test.go
+  h_1dd1fcf24cf03b 1-220
+open-code-review-1.8.6/cmd/opencodereview/shell_unix.go
+  h_1dd1fcf24cf03b 1-12
+open-code-review-1.8.6/cmd/opencodereview/shell_windows.go
+  h_1dd1fcf24cf03b 1-12
+open-code-review-1.8.6/cmd/opencodereview/smallfiles_test.go
+  h_1dd1fcf24cf03b 1-85
+open-code-review-1.8.6/cmd/opencodereview/version.go
+  h_1dd1fcf24cf03b 1-26
+open-code-review-1.8.6/cmd/opencodereview/viewer_cmd.go
+  h_1dd1fcf24cf03b 1-32
+open-code-review-1.8.6/examples/README.md
+  h_1dd1fcf24cf03b 1-13
+open-code-review-1.8.6/examples/bitbucket_pipelines/README.md
+  h_1dd1fcf24cf03b 1-265
+open-code-review-1.8.6/examples/bitbucket_pipelines/bitbucket-pipelines.yml
+  h_1dd1fcf24cf03b 1-264
+open-code-review-1.8.6/examples/codeup_ci/README.md
+  h_1dd1fcf24cf03b 1-72
+open-code-review-1.8.6/examples/codeup_ci/codeup-flow.yml
+  h_1dd1fcf24cf03b 1-56
+open-code-review-1.8.6/examples/codeup_ci/post_review.py
+  h_1dd1fcf24cf03b 1-303
+open-code-review-1.8.6/examples/codeup_ci/post_review_test.py
+  h_1dd1fcf24cf03b 1-290
+open-code-review-1.8.6/examples/gerrit_ci/Jenkinsfile
+  h_1dd1fcf24cf03b 1-107
+open-code-review-1.8.6/examples/gerrit_ci/README.md
+  h_1dd1fcf24cf03b 1-115
+open-code-review-1.8.6/examples/gerrit_ci/post_review.py
+  h_1dd1fcf24cf03b 1-436
+open-code-review-1.8.6/examples/gerrit_ci/post_review_test.py
+  h_1dd1fcf24cf03b 1-623
+open-code-review-1.8.6/examples/gitflic_ci/README.md
+  h_1dd1fcf24cf03b 1-80
+open-code-review-1.8.6/examples/gitflic_ci/gitflic-ci.yaml
+  h_1dd1fcf24cf03b 1-84
+open-code-review-1.8.6/examples/gitflic_ci/post_review.py
+  h_1dd1fcf24cf03b 1-480
+open-code-review-1.8.6/examples/gitflic_ci/post_review_test.py
+  h_1dd1fcf24cf03b 1-240
+open-code-review-1.8.6/examples/github_actions/README.md
+  h_1dd1fcf24cf03b 1-366
+open-code-review-1.8.6/examples/github_actions/ocr-review.yml
+  h_1dd1fcf24cf03b 1-123
+open-code-review-1.8.6/examples/gitlab_ci/.gitlab-ci.yml
+  h_1dd1fcf24cf03b 1-78
+open-code-review-1.8.6/examples/gitlab_ci/README.md
+  h_1dd1fcf24cf03b 1-296
+open-code-review-1.8.6/examples/gitlab_ci/post_review.py
+  h_1dd1fcf24cf03b 1-534
+open-code-review-1.8.6/examples/gitlab_ci/post_review_test.py
+  h_1dd1fcf24cf03b 1-898
+open-code-review-1.8.6/extensions/vscode/.eslintrc.json
+  h_1dd1fcf24cf03b 1-36
+open-code-review-1.8.6/extensions/vscode/.gitignore
+  h_1dd1fcf24cf03b 1-6
+open-code-review-1.8.6/extensions/vscode/.vscode/launch.json
+  h_1dd1fcf24cf03b 1-13
+open-code-review-1.8.6/extensions/vscode/.vscodeignore
+  h_1dd1fcf24cf03b 1-16
+open-code-review-1.8.6/extensions/vscode/LICENSE
+  h_1dd1fcf24cf03b 1-201
+open-code-review-1.8.6/extensions/vscode/README.md
+  h_1dd1fcf24cf03b 1-155
+open-code-review-1.8.6/extensions/vscode/README.zh-CN.md
+  h_1dd1fcf24cf03b 1-149
+open-code-review-1.8.6/extensions/vscode/__mocks__/vscode.js
+  h_1dd1fcf24cf03b 1-19
+open-code-review-1.8.6/extensions/vscode/jest.config.js
+  h_1dd1fcf24cf03b 1-8
+open-code-review-1.8.6/extensions/vscode/package.json
+  h_1dd1fcf24cf03b 1-123
+open-code-review-1.8.6/extensions/vscode/package.nls.json
+  h_1dd1fcf24cf03b 1-11
+open-code-review-1.8.6/extensions/vscode/package.nls.zh-cn.json
+  h_1dd1fcf24cf03b 1-11
+open-code-review-1.8.6/extensions/vscode/prototype.html
+  h_1dd1fcf24cf03b 1-1833
+open-code-review-1.8.6/extensions/vscode/resources/icon.svg
+  h_1dd1fcf24cf03b 1
+open-code-review-1.8.6/extensions/vscode/src/extension/commands.ts
+  h_1dd1fcf24cf03b 1-33
+open-code-review-1.8.6/extensions/vscode/src/extension/extension.ts
+  h_1dd1fcf24cf03b 1-39
+open-code-review-1.8.6/extensions/vscode/src/extension/providers/CommentProvider.ts
+  h_1dd1fcf24cf03b 1-327
+open-code-review-1.8.6/extensions/vscode/src/extension/providers/ConfigPanelProvider.ts
+  h_1dd1fcf24cf03b 1-161
+open-code-review-1.8.6/extensions/vscode/src/extension/providers/SidebarProvider.ts
+  h_1dd1fcf24cf03b 1-141
+open-code-review-1.8.6/extensions/vscode/src/extension/providers/__tests__/commentAnchor.test.ts
+  h_1dd1fcf24cf03b 1-39
+open-code-review-1.8.6/extensions/vscode/src/extension/providers/__tests__/lineOffset.test.ts
+  h_1dd1fcf24cf03b 1-25
+open-code-review-1.8.6/extensions/vscode/src/extension/providers/commentAnchor.ts
+  h_1dd1fcf24cf03b 1-197
+open-code-review-1.8.6/extensions/vscode/src/extension/providers/lineOffset.ts
+  h_1dd1fcf24cf03b 1-20
+open-code-review-1.8.6/extensions/vscode/src/extension/services/CliService.ts
+  h_1dd1fcf24cf03b 1-168
+open-code-review-1.8.6/extensions/vscode/src/extension/services/ConfigService.ts
+  h_1dd1fcf24cf03b 1-96
+open-code-review-1.8.6/extensions/vscode/src/extension/services/GitService.ts
+  h_1dd1fcf24cf03b 1-513
+open-code-review-1.8.6/extensions/vscode/src/extension/services/ReviewSession.ts
+  h_1dd1fcf24cf03b 1-48
+open-code-review-1.8.6/extensions/vscode/src/extension/services/__tests__/CliService.cancel.test.ts
+  h_1dd1fcf24cf03b 1-68
+open-code-review-1.8.6/extensions/vscode/src/extension/services/__tests__/CliService.test.ts
+  h_1dd1fcf24cf03b 1-105
+open-code-review-1.8.6/extensions/vscode/src/extension/services/__tests__/GitService.test.ts
+  h_1dd1fcf24cf03b 1-39
+open-code-review-1.8.6/extensions/vscode/src/extension/services/__tests__/ReviewSession.test.ts
+  h_1dd1fcf24cf03b 1-20
+open-code-review-1.8.6/extensions/vscode/src/extension/services/__tests__/cliParse.test.ts
+  h_1dd1fcf24cf03b 1-97
+open-code-review-1.8.6/extensions/vscode/src/extension/services/__tests__/configDraft.test.ts
+  h_1dd1fcf24cf03b 1-51
+open-code-review-1.8.6/extensions/vscode/src/extension/services/__tests__/configParse.test.ts
+  h_1dd1fcf24cf03b 1-56
+open-code-review-1.8.6/extensions/vscode/src/extension/services/__tests__/gitMap.test.ts
+  h_1dd1fcf24cf03b 1-239
+open-code-review-1.8.6/extensions/vscode/src/extension/services/__tests__/shellEnv.test.ts
+  h_1dd1fcf24cf03b 1-30
+open-code-review-1.8.6/extensions/vscode/src/extension/services/cliParse.ts
+  h_1dd1fcf24cf03b 1-70
+open-code-review-1.8.6/extensions/vscode/src/extension/services/configDraft.ts
+  h_1dd1fcf24cf03b 1-147
+open-code-review-1.8.6/extensions/vscode/src/extension/services/configParse.ts
+  h_1dd1fcf24cf03b 1-49
+open-code-review-1.8.6/extensions/vscode/src/extension/services/gitMap.ts
+  h_1dd1fcf24cf03b 1-172
+open-code-review-1.8.6/extensions/vscode/src/extension/services/shellEnv.ts
+  h_1dd1fcf24cf03b 1-72
+open-code-review-1.8.6/extensions/vscode/src/shared/configUtils.ts
+  h_1dd1fcf24cf03b 1-167
+open-code-review-1.8.6/extensions/vscode/src/shared/constants.ts
+  h_1dd1fcf24cf03b 1-11
+open-code-review-1.8.6/extensions/vscode/src/shared/i18n.ts
+  h_1dd1fcf24cf03b 1-338
+open-code-review-1.8.6/extensions/vscode/src/shared/messages.ts
+  h_1dd1fcf24cf03b 1-51
+open-code-review-1.8.6/extensions/vscode/src/shared/providers.ts
+  h_1dd1fcf24cf03b 1-154
+open-code-review-1.8.6/extensions/vscode/src/shared/types.ts
+  h_1dd1fcf24cf03b 1-119
+open-code-review-1.8.6/extensions/vscode/src/webview/App.tsx
+  h_1dd1fcf24cf03b 1-72
+open-code-review-1.8.6/extensions/vscode/src/webview/ConfigPanelApp.tsx
+  h_1dd1fcf24cf03b 1-71
+open-code-review-1.8.6/extensions/vscode/src/webview/I18nProvider.tsx
+  h_1dd1fcf24cf03b 1-13
+open-code-review-1.8.6/extensions/vscode/src/webview/__tests__/store.test.ts
+  h_1dd1fcf24cf03b 1-163
+open-code-review-1.8.6/extensions/vscode/src/webview/bridge.ts
+  h_1dd1fcf24cf03b 1-17
+open-code-review-1.8.6/extensions/vscode/src/webview/components/CommentCard.tsx
+  h_1dd1fcf24cf03b 1-36
+open-code-review-1.8.6/extensions/vscode/src/webview/components/CustomProviderManager.tsx
+  h_1dd1fcf24cf03b 1-73
+open-code-review-1.8.6/extensions/vscode/src/webview/components/EnvSetupGuide.tsx
+  h_1dd1fcf24cf03b 1-215
+open-code-review-1.8.6/extensions/vscode/src/webview/components/FileList.tsx
+  h_1dd1fcf24cf03b 1-38
+open-code-review-1.8.6/extensions/vscode/src/webview/components/LogViewer.tsx
+  h_1dd1fcf24cf03b 1-26
+open-code-review-1.8.6/extensions/vscode/src/webview/components/PasswordInput.tsx
+  h_1dd1fcf24cf03b 1-55
+open-code-review-1.8.6/extensions/vscode/src/webview/components/Select.tsx
+  h_1dd1fcf24cf03b 1-58
+open-code-review-1.8.6/extensions/vscode/src/webview/configPanel.tsx
+  h_1dd1fcf24cf03b 1-5
+open-code-review-1.8.6/extensions/vscode/src/webview/configStore.ts
+  h_1dd1fcf24cf03b 1-111
+open-code-review-1.8.6/extensions/vscode/src/webview/index.tsx
+  h_1dd1fcf24cf03b 1-5
+open-code-review-1.8.6/extensions/vscode/src/webview/store.ts
+  h_1dd1fcf24cf03b 1-99
+open-code-review-1.8.6/extensions/vscode/src/webview/styles/global.css
+  h_1dd1fcf24cf03b 1-2457
+open-code-review-1.8.6/extensions/vscode/src/webview/views/CancelledView.tsx
+  h_1dd1fcf24cf03b 1-9
+open-code-review-1.8.6/extensions/vscode/src/webview/views/ConfigView.tsx
+  h_1dd1fcf24cf03b 1-569
+open-code-review-1.8.6/extensions/vscode/src/webview/views/DoneView.tsx
+  h_1dd1fcf24cf03b 1-44
+open-code-review-1.8.6/extensions/vscode/src/webview/views/EmptyView.tsx
+  h_1dd1fcf24cf03b 1-29
+open-code-review-1.8.6/extensions/vscode/src/webview/views/FailedView.tsx
+  h_1dd1fcf24cf03b 1-15
+open-code-review-1.8.6/extensions/vscode/src/webview/views/IdleView.tsx
+  h_1dd1fcf24cf03b 1-130
+open-code-review-1.8.6/extensions/vscode/src/webview/views/RunningView.tsx
+  h_1dd1fcf24cf03b 1-17
+open-code-review-1.8.6/extensions/vscode/tsconfig.extension.json
+  h_1dd1fcf24cf03b 1-13
+open-code-review-1.8.6/extensions/vscode/tsconfig.json
+  h_1dd1fcf24cf03b 1-20
+open-code-review-1.8.6/extensions/vscode/tsconfig.webview.json
+  h_1dd1fcf24cf03b 1-14
+open-code-review-1.8.6/extensions/vscode/webpack.config.js
+  h_1dd1fcf24cf03b 1-73
+open-code-review-1.8.6/extensions/vscode/yarn.lock
+  h_1dd1fcf24cf03b 1-5204
+open-code-review-1.8.6/go.mod
+  h_1dd1fcf24cf03b 1-78
+open-code-review-1.8.6/go.sum
+  h_1dd1fcf24cf03b 1-177
+open-code-review-1.8.6/imgs/logo-core.svg
+  h_1dd1fcf24cf03b 1
+open-code-review-1.8.6/imgs/logo.svg
+  h_1dd1fcf24cf03b 1
+open-code-review-1.8.6/install.ps1
+  h_1dd1fcf24cf03b 1-142
+open-code-review-1.8.6/install.sh
+  h_1dd1fcf24cf03b 1-100
+open-code-review-1.8.6/internal/agent/agent.go
+  h_1dd1fcf24cf03b 1-1580
+open-code-review-1.8.6/internal/agent/agent_test.go
+  h_1dd1fcf24cf03b 1-839
+open-code-review-1.8.6/internal/agent/budget_test.go
+  h_1dd1fcf24cf03b 1-270
+open-code-review-1.8.6/internal/agent/coverage_test.go
+  h_1dd1fcf24cf03b 1-718
+open-code-review-1.8.6/internal/agent/estimate.go
+  h_1dd1fcf24cf03b 1-107
+open-code-review-1.8.6/internal/agent/estimate_test.go
+  h_1dd1fcf24cf03b 1-99
+open-code-review-1.8.6/internal/agent/init_test.go
+  h_1dd1fcf24cf03b 1-5
+open-code-review-1.8.6/internal/agent/manifest_hash_test.go
+  h_1dd1fcf24cf03b 1-152
+open-code-review-1.8.6/internal/agent/manifest_integration_test.go
+  h_1dd1fcf24cf03b 1-412
+open-code-review-1.8.6/internal/agent/preview.go
+  h_1dd1fcf24cf03b 1-123
+open-code-review-1.8.6/internal/agent/preview_test.go
+  h_1dd1fcf24cf03b 1-551
+open-code-review-1.8.6/internal/agent/util.go
+  h_1dd1fcf24cf03b 1-112
+open-code-review-1.8.6/internal/agent/util_test.go
+  h_1dd1fcf24cf03b 1-201
+open-code-review-1.8.6/internal/config/allowlist/allowed_ext.go
+  h_1dd1fcf24cf03b 1-97
+open-code-review-1.8.6/internal/config/allowlist/allowed_ext_test.go
+  h_1dd1fcf24cf03b 1-171
+open-code-review-1.8.6/internal/config/allowlist/default_exclude_patterns.json
+  h_1dd1fcf24cf03b 1-29
+open-code-review-1.8.6/internal/config/allowlist/supported_file_types.json
+  h_1dd1fcf24cf03b 1-82
+open-code-review-1.8.6/internal/config/rules/canonical_config_test.go
+  h_1dd1fcf24cf03b 1-97
+open-code-review-1.8.6/internal/config/rules/resolve_github_test.go
+  h_1dd1fcf24cf03b 1-34
+open-code-review-1.8.6/internal/config/rules/rule_docs/arkts.md
+  h_1dd1fcf24cf03b 1-55
+open-code-review-1.8.6/internal/config/rules/rule_docs/astro.md
+  h_1dd1fcf24cf03b 1-45
+open-code-review-1.8.6/internal/config/rules/rule_docs/bicep.md
+  h_1dd1fcf24cf03b 1-28
+open-code-review-1.8.6/internal/config/rules/rule_docs/build_gradle.md
+  h_1dd1fcf24cf03b 1
+open-code-review-1.8.6/internal/config/rules/rule_docs/c.md
+  h_1dd1fcf24cf03b 1-61
+open-code-review-1.8.6/internal/config/rules/rule_docs/cargo_toml.md
+  h_1dd1fcf24cf03b 1-19
+open-code-review-1.8.6/internal/config/rules/rule_docs/composer_json.md
+  h_1dd1fcf24cf03b 1-39
+open-code-review-1.8.6/internal/config/rules/rule_docs/cpp.md
+  h_1dd1fcf24cf03b 1-71
+open-code-review-1.8.6/internal/config/rules/rule_docs/default.md
+  h_1dd1fcf24cf03b 1-22
+open-code-review-1.8.6/internal/config/rules/rule_docs/freemarker.md
+  h_1dd1fcf24cf03b 1-36
+open-code-review-1.8.6/internal/config/rules/rule_docs/github_config.md
+  h_1dd1fcf24cf03b 1-13
+open-code-review-1.8.6/internal/config/rules/rule_docs/github_workflows.md
+  h_1dd1fcf24cf03b 1-25
+open-code-review-1.8.6/internal/config/rules/rule_docs/go.md
+  h_1dd1fcf24cf03b 1-69
+open-code-review-1.8.6/internal/config/rules/rule_docs/graphql.md
+  h_1dd1fcf24cf03b 1-40
+open-code-review-1.8.6/internal/config/rules/rule_docs/java.md
+  h_1dd1fcf24cf03b 1-41
+open-code-review-1.8.6/internal/config/rules/rule_docs/json.md
+  h_1dd1fcf24cf03b 1
+open-code-review-1.8.6/internal/config/rules/rule_docs/julia.md
+  h_1dd1fcf24cf03b 1-48
+open-code-review-1.8.6/internal/config/rules/rule_docs/kotlin.md
+  h_1dd1fcf24cf03b 1-134
+open-code-review-1.8.6/internal/config/rules/rule_docs/mapper_dao_xml.md
+  h_1dd1fcf24cf03b 1-33
+open-code-review-1.8.6/internal/config/rules/rule_docs/package_json.md
+  h_1dd1fcf24cf03b 1-3
+open-code-review-1.8.6/internal/config/rules/rule_docs/php.md
+  h_1dd1fcf24cf03b 1-62
+open-code-review-1.8.6/internal/config/rules/rule_docs/po.md
+  h_1dd1fcf24cf03b 1-29
+open-code-review-1.8.6/internal/config/rules/rule_docs/pom_xml.md
+  h_1dd1fcf24cf03b 1
+open-code-review-1.8.6/internal/config/rules/rule_docs/pot.md
+  h_1dd1fcf24cf03b 1-29
+open-code-review-1.8.6/internal/config/rules/rule_docs/prisma.md
+  h_1dd1fcf24cf03b 1-40
+open-code-review-1.8.6/internal/config/rules/rule_docs/properties.md
+  h_1dd1fcf24cf03b 1-10
+open-code-review-1.8.6/internal/config/rules/rule_docs/protobuf.md
+  h_1dd1fcf24cf03b 1-39
+open-code-review-1.8.6/internal/config/rules/rule_docs/python.md
+  h_1dd1fcf24cf03b 1-76
+open-code-review-1.8.6/internal/config/rules/rule_docs/rust.md
+  h_1dd1fcf24cf03b 1-61
+open-code-review-1.8.6/internal/config/rules/rule_docs/terraform.md
+  h_1dd1fcf24cf03b 1-29
+open-code-review-1.8.6/internal/config/rules/rule_docs/ts_js_tsx_jsx.md
+  h_1dd1fcf24cf03b 1-40
+open-code-review-1.8.6/internal/config/rules/rule_docs/yaml.md
+  h_1dd1fcf24cf03b 1
+open-code-review-1.8.6/internal/config/rules/system_rules.go
+  h_1dd1fcf24cf03b 1-601
+open-code-review-1.8.6/internal/config/rules/system_rules.json
+  h_1dd1fcf24cf03b 1-36
+open-code-review-1.8.6/internal/config/rules/system_rules_test.go
+  h_1dd1fcf24cf03b 1-1589
+open-code-review-1.8.6/internal/config/template/prompts/main_task_system.md
+  h_1dd1fcf24cf03b 1-25
+open-code-review-1.8.6/internal/config/template/prompts/main_task_user.md
+  h_1dd1fcf24cf03b 1-25
+open-code-review-1.8.6/internal/config/template/prompts/memory_compression_task_system.md
+  h_1dd1fcf24cf03b 1-31
+open-code-review-1.8.6/internal/config/template/prompts/memory_compression_task_user.md
+  h_1dd1fcf24cf03b 1
+open-code-review-1.8.6/internal/config/template/prompts/plan_task_system.md
+  h_1dd1fcf24cf03b 1-37
+open-code-review-1.8.6/internal/config/template/prompts/plan_task_user.md
+  h_1dd1fcf24cf03b 1-21
+open-code-review-1.8.6/internal/config/template/prompts/re_location_task_system.md
+  h_1dd1fcf24cf03b 1
+open-code-review-1.8.6/internal/config/template/prompts/re_location_task_user.md
+  h_1dd1fcf24cf03b 1-20
+open-code-review-1.8.6/internal/config/template/prompts/review_filter_task_system.md
+  h_1dd1fcf24cf03b 1-7
+open-code-review-1.8.6/internal/config/template/prompts/review_filter_task_user.md
+  h_1dd1fcf24cf03b 1-55
+open-code-review-1.8.6/internal/config/template/scan_template.json
+  h_1dd1fcf24cf03b 1-88
+open-code-review-1.8.6/internal/config/template/task_template.json
+  h_1dd1fcf24cf03b 1-35
+open-code-review-1.8.6/internal/config/template/template.go
+  h_1dd1fcf24cf03b 1-225
+open-code-review-1.8.6/internal/config/template/template_test.go
+  h_1dd1fcf24cf03b 1-329
+open-code-review-1.8.6/internal/config/testconnection/task.json
+  h_1dd1fcf24cf03b 1-15
+open-code-review-1.8.6/internal/config/testconnection/testconnection.go
+  h_1dd1fcf24cf03b 1-54
+open-code-review-1.8.6/internal/config/testconnection/testconnection_test.go
+  h_1dd1fcf24cf03b 1-92
+open-code-review-1.8.6/internal/config/toolsconfig/tools.json
+  h_1dd1fcf24cf03b 1-209
+open-code-review-1.8.6/internal/config/toolsconfig/toolsconfig.go
+  h_1dd1fcf24cf03b 1-54
+open-code-review-1.8.6/internal/config/toolsconfig/toolsconfig_test.go
+  h_1dd1fcf24cf03b 1-106
+open-code-review-1.8.6/internal/delegate/format.go
+  h_1dd1fcf24cf03b 1-25
+open-code-review-1.8.6/internal/delegate/format_test.go
+  h_1dd1fcf24cf03b 1-56
+open-code-review-1.8.6/internal/delegate/rulegroup.go
+  h_1dd1fcf24cf03b 1-59
+open-code-review-1.8.6/internal/delegate/rulegroup_test.go
+  h_1dd1fcf24cf03b 1-138
+open-code-review-1.8.6/internal/diff/git.go
+  h_1dd1fcf24cf03b 1-613
+open-code-review-1.8.6/internal/diff/git_resolve_test.go
+  h_1dd1fcf24cf03b 1-222
+open-code-review-1.8.6/internal/diff/git_test.go
+  h_1dd1fcf24cf03b 1-537
+open-code-review-1.8.6/internal/diff/gitignore.go
+  h_1dd1fcf24cf03b 1-33
+open-code-review-1.8.6/internal/diff/gitignore_test.go
+  h_1dd1fcf24cf03b 1-219
+open-code-review-1.8.6/internal/diff/hunk.go
+  h_1dd1fcf24cf03b 1-110
+open-code-review-1.8.6/internal/diff/hunk_test.go
+  h_1dd1fcf24cf03b 1-120
+open-code-review-1.8.6/internal/diff/parser.go
+  h_1dd1fcf24cf03b 1-147
+open-code-review-1.8.6/internal/diff/parser_test.go
+  h_1dd1fcf24cf03b 1-271
+open-code-review-1.8.6/internal/diff/relocation.go
+  h_1dd1fcf24cf03b 1-97
+open-code-review-1.8.6/internal/diff/relocation_test.go
+  h_1dd1fcf24cf03b 1-216
+open-code-review-1.8.6/internal/diff/resolver.go
+  h_1dd1fcf24cf03b 1-237
+open-code-review-1.8.6/internal/diff/resolver_test.go
+  h_1dd1fcf24cf03b 1-877
+open-code-review-1.8.6/internal/diff/workspace_file.go
+  h_1dd1fcf24cf03b 1-60
+open-code-review-1.8.6/internal/diff/workspace_file_test.go
+  h_1dd1fcf24cf03b 1-144
+open-code-review-1.8.6/internal/gitcmd/runner.go
+  h_1dd1fcf24cf03b 1-127
+open-code-review-1.8.6/internal/gitcmd/runner_test.go
+  h_1dd1fcf24cf03b 1-151
+open-code-review-1.8.6/internal/llm/bpe_data/cl100k_base.tiktoken
+  h_1dd1fcf24cf03b 1-100256
+open-code-review-1.8.6/internal/llm/client.go
+  h_1dd1fcf24cf03b 1-901
+open-code-review-1.8.6/internal/llm/client_test.go
+  h_1dd1fcf24cf03b 1-1387
+open-code-review-1.8.6/internal/llm/embedded_loader.go
+  h_1dd1fcf24cf03b 1-75
+open-code-review-1.8.6/internal/llm/embedded_loader_test.go
+  h_1dd1fcf24cf03b 1-78
+open-code-review-1.8.6/internal/llm/message_test.go
+  h_1dd1fcf24cf03b 1-330
+open-code-review-1.8.6/internal/llm/protocol.go
+  h_1dd1fcf24cf03b 1-59
+open-code-review-1.8.6/internal/llm/protocol_test.go
+  h_1dd1fcf24cf03b 1-78
+open-code-review-1.8.6/internal/llm/providers.go
+  h_1dd1fcf24cf03b 1-359
+open-code-review-1.8.6/internal/llm/providers_test.go
+  h_1dd1fcf24cf03b 1-235
+open-code-review-1.8.6/internal/llm/resolver.go
+  h_1dd1fcf24cf03b 1-688
+open-code-review-1.8.6/internal/llm/resolver_test.go
+  h_1dd1fcf24cf03b 1-1824
+open-code-review-1.8.6/internal/llm/responses_client.go
+  h_1dd1fcf24cf03b 1-297
+open-code-review-1.8.6/internal/llm/responses_client_test.go
+  h_1dd1fcf24cf03b 1-676
+open-code-review-1.8.6/internal/llm/usage_resolver.go
+  h_1dd1fcf24cf03b 1-149
+open-code-review-1.8.6/internal/llm/usage_resolver_test.go
+  h_1dd1fcf24cf03b 1-152
+open-code-review-1.8.6/internal/llmloop/compression.go
+  h_1dd1fcf24cf03b 1-361
+open-code-review-1.8.6/internal/llmloop/compression_test.go
+  h_1dd1fcf24cf03b 1-214
+open-code-review-1.8.6/internal/llmloop/init_test.go
+  h_1dd1fcf24cf03b 1-5
+open-code-review-1.8.6/internal/llmloop/loop.go
+  h_1dd1fcf24cf03b 1-562
+open-code-review-1.8.6/internal/llmloop/loop_test.go
+  h_1dd1fcf24cf03b 1-571
+open-code-review-1.8.6/internal/llmloop/pool.go
+  h_1dd1fcf24cf03b 1-146
+open-code-review-1.8.6/internal/llmloop/pool_test.go
+  h_1dd1fcf24cf03b 1-238
+open-code-review-1.8.6/internal/llmloop/runner_test.go
+  h_1dd1fcf24cf03b 1-736
+open-code-review-1.8.6/internal/mcp/client.go
+  h_1dd1fcf24cf03b 1-191
+open-code-review-1.8.6/internal/mcp/client_test.go
+  h_1dd1fcf24cf03b 1-353
+open-code-review-1.8.6/internal/mcp/provider.go
+  h_1dd1fcf24cf03b 1-115
+open-code-review-1.8.6/internal/mcp/provider_test.go
+  h_1dd1fcf24cf03b 1-242
+open-code-review-1.8.6/internal/mcp/stdio_test.go
+  h_1dd1fcf24cf03b 1-118
+open-code-review-1.8.6/internal/model/diff.go
+  h_1dd1fcf24cf03b 1-15
+open-code-review-1.8.6/internal/model/model_test.go
+  h_1dd1fcf24cf03b 1-196
+open-code-review-1.8.6/internal/model/preview.go
+  h_1dd1fcf24cf03b 1-35
+open-code-review-1.8.6/internal/model/review.go
+  h_1dd1fcf24cf03b 1-26
+open-code-review-1.8.6/internal/model/scan.go
+  h_1dd1fcf24cf03b 1-30
+open-code-review-1.8.6/internal/pathutil/path.go
+  h_1dd1fcf24cf03b 1-25
+open-code-review-1.8.6/internal/pathutil/path_test.go
+  h_1dd1fcf24cf03b 1-137
+open-code-review-1.8.6/internal/release/asset_naming_test.go
+  h_1dd1fcf24cf03b 1-187
+open-code-review-1.8.6/internal/scan/agent.go
+  h_1dd1fcf24cf03b 1-941
+open-code-review-1.8.6/internal/scan/agent_test.go
+  h_1dd1fcf24cf03b 1-358
+open-code-review-1.8.6/internal/scan/batch.go
+  h_1dd1fcf24cf03b 1-116
+open-code-review-1.8.6/internal/scan/batch_test.go
+  h_1dd1fcf24cf03b 1-135
+open-code-review-1.8.6/internal/scan/budget_test.go
+  h_1dd1fcf24cf03b 1-146
+open-code-review-1.8.6/internal/scan/coverage_test.go
+  h_1dd1fcf24cf03b 1-754
+open-code-review-1.8.6/internal/scan/dedup_test.go
+  h_1dd1fcf24cf03b 1-111
+open-code-review-1.8.6/internal/scan/estimate.go
+  h_1dd1fcf24cf03b 1-120
+open-code-review-1.8.6/internal/scan/estimate_test.go
+  h_1dd1fcf24cf03b 1-139
+open-code-review-1.8.6/internal/scan/init_test.go
+  h_1dd1fcf24cf03b 1-5
+open-code-review-1.8.6/internal/scan/preview.go
+  h_1dd1fcf24cf03b 1-54
+open-code-review-1.8.6/internal/scan/provider.go
+  h_1dd1fcf24cf03b 1-313
+open-code-review-1.8.6/internal/scan/provider_test.go
+  h_1dd1fcf24cf03b 1-241
+open-code-review-1.8.6/internal/session/comments.go
+  h_1dd1fcf24cf03b 1-67
+open-code-review-1.8.6/internal/session/comments_test.go
+  h_1dd1fcf24cf03b 1-79
+open-code-review-1.8.6/internal/session/history.go
+  h_1dd1fcf24cf03b 1-468
+open-code-review-1.8.6/internal/session/history_test.go
+  h_1dd1fcf24cf03b 1-214
+open-code-review-1.8.6/internal/session/list.go
+  h_1dd1fcf24cf03b 1-312
+open-code-review-1.8.6/internal/session/list_test.go
+  h_1dd1fcf24cf03b 1-272
+open-code-review-1.8.6/internal/session/manifest.go
+  h_1dd1fcf24cf03b 1-964
+open-code-review-1.8.6/internal/session/manifest_test.go
+  h_1dd1fcf24cf03b 1-856
+open-code-review-1.8.6/internal/session/persist.go
+  h_1dd1fcf24cf03b 1-381
+open-code-review-1.8.6/internal/session/persist_test.go
+  h_1dd1fcf24cf03b 1-470
+open-code-review-1.8.6/internal/session/resume.go
+  h_1dd1fcf24cf03b 1-209
+open-code-review-1.8.6/internal/session/resume_test.go
+  h_1dd1fcf24cf03b 1-647
+open-code-review-1.8.6/internal/session/testing.go
+  h_1dd1fcf24cf03b 1-10
+open-code-review-1.8.6/internal/stdout/stdout.go
+  h_1dd1fcf24cf03b 1-40
+open-code-review-1.8.6/internal/stdout/stdout_test.go
+  h_1dd1fcf24cf03b 1-30
+open-code-review-1.8.6/internal/suggestdiff/diff.go
+  h_1dd1fcf24cf03b 1-75
+open-code-review-1.8.6/internal/suggestdiff/diff_test.go
+  h_1dd1fcf24cf03b 1-127
+open-code-review-1.8.6/internal/telemetry/config.go
+  h_1dd1fcf24cf03b 1-131
+open-code-review-1.8.6/internal/telemetry/config_test.go
+  h_1dd1fcf24cf03b 1-277
+open-code-review-1.8.6/internal/telemetry/events.go
+  h_1dd1fcf24cf03b 1-129
+open-code-review-1.8.6/internal/telemetry/events_test.go
+  h_1dd1fcf24cf03b 1-202
+open-code-review-1.8.6/internal/telemetry/exporter.go
+  h_1dd1fcf24cf03b 1-207
+open-code-review-1.8.6/internal/telemetry/exporter_test.go
+  h_1dd1fcf24cf03b 1-297
+open-code-review-1.8.6/internal/telemetry/metrics.go
+  h_1dd1fcf24cf03b 1-142
+open-code-review-1.8.6/internal/telemetry/metrics_test.go
+  h_1dd1fcf24cf03b 1-62
+open-code-review-1.8.6/internal/telemetry/provider.go
+  h_1dd1fcf24cf03b 1-81
+open-code-review-1.8.6/internal/telemetry/provider_test.go
+  h_1dd1fcf24cf03b 1-166
+open-code-review-1.8.6/internal/telemetry/shutdown.go
+  h_1dd1fcf24cf03b 1-39
+open-code-review-1.8.6/internal/telemetry/shutdown_test.go
+  h_1dd1fcf24cf03b 1-80
+open-code-review-1.8.6/internal/telemetry/span.go
+  h_1dd1fcf24cf03b 1-144
+open-code-review-1.8.6/internal/telemetry/span_test.go
+  h_1dd1fcf24cf03b 1-244
+open-code-review-1.8.6/internal/tool/code_comment.go
+  h_1dd1fcf24cf03b 1-139
+open-code-review-1.8.6/internal/tool/code_comment_test.go
+  h_1dd1fcf24cf03b 1-347
+open-code-review-1.8.6/internal/tool/code_search.go
+  h_1dd1fcf24cf03b 1-225
+open-code-review-1.8.6/internal/tool/code_search_test.go
+  h_1dd1fcf24cf03b 1-585
+open-code-review-1.8.6/internal/tool/comment_collector.go
+  h_1dd1fcf24cf03b 1-113
+open-code-review-1.8.6/internal/tool/comment_collector_test.go
+  h_1dd1fcf24cf03b 1-176
+open-code-review-1.8.6/internal/tool/definitions.go
+  h_1dd1fcf24cf03b 1-109
+open-code-review-1.8.6/internal/tool/definitions_test.go
+  h_1dd1fcf24cf03b 1-150
+open-code-review-1.8.6/internal/tool/file_find.go
+  h_1dd1fcf24cf03b 1-189
+open-code-review-1.8.6/internal/tool/file_find_test.go
+  h_1dd1fcf24cf03b 1-224
+open-code-review-1.8.6/internal/tool/file_read.go
+  h_1dd1fcf24cf03b 1-75
+open-code-review-1.8.6/internal/tool/file_read_diff.go
+  h_1dd1fcf24cf03b 1-71
+open-code-review-1.8.6/internal/tool/file_read_diff_test.go
+  h_1dd1fcf24cf03b 1-106
+open-code-review-1.8.6/internal/tool/file_read_test.go
+  h_1dd1fcf24cf03b 1-469
+open-code-review-1.8.6/internal/tool/filereader.go
+  h_1dd1fcf24cf03b 1-245
+open-code-review-1.8.6/internal/tool/filereader_read_test.go
+  h_1dd1fcf24cf03b 1-273
+open-code-review-1.8.6/internal/tool/filereader_test.go
+  h_1dd1fcf24cf03b 1-139
+open-code-review-1.8.6/internal/tool/response_message.go
+  h_1dd1fcf24cf03b 1-27
+open-code-review-1.8.6/internal/tool/response_message_test.go
+  h_1dd1fcf24cf03b 1-52
+open-code-review-1.8.6/internal/tool/stub.go
+  h_1dd1fcf24cf03b 1-32
+open-code-review-1.8.6/internal/tool/stub_test.go
+  h_1dd1fcf24cf03b 1-48
+open-code-review-1.8.6/internal/viewer/handler.go
+  h_1dd1fcf24cf03b 1-79
+open-code-review-1.8.6/internal/viewer/handler_test.go
+  h_1dd1fcf24cf03b 1-205
+open-code-review-1.8.6/internal/viewer/hostguard.go
+  h_1dd1fcf24cf03b 1-135
+open-code-review-1.8.6/internal/viewer/hostguard_test.go
+  h_1dd1fcf24cf03b 1-185
+open-code-review-1.8.6/internal/viewer/server.go
+  h_1dd1fcf24cf03b 1-292
+open-code-review-1.8.6/internal/viewer/server_extra_test.go
+  h_1dd1fcf24cf03b 1-238
+open-code-review-1.8.6/internal/viewer/server_test.go
+  h_1dd1fcf24cf03b 1-109
+open-code-review-1.8.6/internal/viewer/static/style.css
+  h_1dd1fcf24cf03b 1-1019
+open-code-review-1.8.6/internal/viewer/store.go
+  h_1dd1fcf24cf03b 1-618
+open-code-review-1.8.6/internal/viewer/store_load_test.go
+  h_1dd1fcf24cf03b 1-670
+open-code-review-1.8.6/internal/viewer/store_test.go
+  h_1dd1fcf24cf03b 1-284
+open-code-review-1.8.6/internal/viewer/templates/repos.html
+  h_1dd1fcf24cf03b 1-32
+open-code-review-1.8.6/internal/viewer/templates/session.html
+  h_1dd1fcf24cf03b 1-265
+open-code-review-1.8.6/internal/viewer/templates/sessions.html
+  h_1dd1fcf24cf03b 1-38
+open-code-review-1.8.6/npm/darwin-arm64/package.json
+  h_1dd1fcf24cf03b 1-23
+open-code-review-1.8.6/npm/darwin-x64/package.json
+  h_1dd1fcf24cf03b 1-23
+open-code-review-1.8.6/npm/linux-arm64/package.json
+  h_1dd1fcf24cf03b 1-23
+open-code-review-1.8.6/npm/linux-x64/package.json
+  h_1dd1fcf24cf03b 1-23
+open-code-review-1.8.6/npm/win32-arm64/package.json
+  h_1dd1fcf24cf03b 1-23
+open-code-review-1.8.6/npm/win32-x64/package.json
+  h_1dd1fcf24cf03b 1-23
+open-code-review-1.8.6/package.json
+  h_1dd1fcf24cf03b 1-42
+open-code-review-1.8.6/pages/.gitignore
+  h_1dd1fcf24cf03b 1-2
+open-code-review-1.8.6/pages/README.md
+  h_1dd1fcf24cf03b 1-129
+open-code-review-1.8.6/pages/eslint.config.js
+  h_1dd1fcf24cf03b 1-22
+open-code-review-1.8.6/pages/index.html
+  h_1dd1fcf24cf03b 1-32
+open-code-review-1.8.6/pages/logo.svg
+  h_1dd1fcf24cf03b 1
+open-code-review-1.8.6/pages/package.json
+  h_1dd1fcf24cf03b 1-68
+open-code-review-1.8.6/pages/postcss.config.cjs
+  h_1dd1fcf24cf03b 1-6
+open-code-review-1.8.6/pages/public/CNAME
+  h_1dd1fcf24cf03b 1
+open-code-review-1.8.6/pages/src/App.tsx
+  h_1dd1fcf24cf03b 1-92
+open-code-review-1.8.6/pages/src/assets.d.ts
+  h_1dd1fcf24cf03b 1-14
+open-code-review-1.8.6/pages/src/assets/icons/doc-check-circle.svg
+  h_1dd1fcf24cf03b 1
+open-code-review-1.8.6/pages/src/assets/icons/doc-contents.svg
+  h_1dd1fcf24cf03b 1
+open-code-review-1.8.6/pages/src/assets/icons/doc-copy.svg
+  h_1dd1fcf24cf03b 1
+open-code-review-1.8.6/pages/src/assets/icons/doc-download-green.svg
+  h_1dd1fcf24cf03b 1
+open-code-review-1.8.6/pages/src/assets/icons/doc-download.svg
+  h_1dd1fcf24cf03b 1
+open-code-review-1.8.6/pages/src/assets/icons/doc-edit.svg
+  h_1dd1fcf24cf03b 1
+open-code-review-1.8.6/pages/src/assets/icons/icon-chevron-down.svg
+  h_1dd1fcf24cf03b 1
+open-code-review-1.8.6/pages/src/assets/icons/icon-chevron-right.svg
+  h_1dd1fcf24cf03b 1
+open-code-review-1.8.6/pages/src/assets/icons/icon-copy.svg
+  h_1dd1fcf24cf03b 1
+open-code-review-1.8.6/pages/src/assets/icons/icon-feature-architecture.svg
+  h_1dd1fcf24cf03b 1
+open-code-review-1.8.6/pages/src/assets/icons/icon-feature-compression.svg
+  h_1dd1fcf24cf03b 1
+open-code-review-1.8.6/pages/src/assets/icons/icon-feature-concurrent.svg
+  h_1dd1fcf24cf03b 1
+open-code-review-1.8.6/pages/src/assets/icons/icon-feature-multi-model.svg
+  h_1dd1fcf24cf03b 1
+open-code-review-1.8.6/pages/src/assets/icons/icon-feature-positioning.svg
+  h_1dd1fcf24cf03b 1
+open-code-review-1.8.6/pages/src/assets/icons/icon-feature-rules.svg
+  h_1dd1fcf24cf03b 1
+open-code-review-1.8.6/pages/src/assets/icons/icon-github.svg
+  h_1dd1fcf24cf03b 1
+open-code-review-1.8.6/pages/src/assets/icons/icon-language.svg
+  h_1dd1fcf24cf03b 1
+open-code-review-1.8.6/pages/src/assets/icons/icon-play.svg
+  h_1dd1fcf24cf03b 1
+open-code-review-1.8.6/pages/src/assets/icons/icon-search.svg
+  h_1dd1fcf24cf03b 1
+open-code-review-1.8.6/pages/src/assets/icons/icon-sort.svg
+  h_1dd1fcf24cf03b 1
+open-code-review-1.8.6/pages/src/assets/icons/icon-usecase-developer.svg
+  h_1dd1fcf24cf03b 1
+open-code-review-1.8.6/pages/src/assets/icons/icon-usecase-platform-a.svg
+  h_1dd1fcf24cf03b 1
+open-code-review-1.8.6/pages/src/assets/icons/icon-usecase-platform-b.svg
+  h_1dd1fcf24cf03b 1
+open-code-review-1.8.6/pages/src/assets/icons/icon-usecase-platform-c.svg
+  h_1dd1fcf24cf03b 1
+open-code-review-1.8.6/pages/src/assets/icons/icon-usecase-researcher.svg
+  h_1dd1fcf24cf03b 1
+open-code-review-1.8.6/pages/src/assets/icons/trophy-bronze.svg
+  h_1dd1fcf24cf03b 1
+open-code-review-1.8.6/pages/src/assets/icons/trophy-gold.svg
+  h_1dd1fcf24cf03b 1
+open-code-review-1.8.6/pages/src/assets/icons/trophy-silver.svg
+  h_1dd1fcf24cf03b 1
+open-code-review-1.8.6/pages/src/assets/images/brandicon.svg
+  h_1dd1fcf24cf03b 1
+open-code-review-1.8.6/pages/src/assets/images/icon-claude-code.svg
+  h_1dd1fcf24cf03b 1
+open-code-review-1.8.6/pages/src/assets/images/icon-codex.svg
+  h_1dd1fcf24cf03b 1
+open-code-review-1.8.6/pages/src/assets/images/icon-ocr-source.svg
+  h_1dd1fcf24cf03b 1
+open-code-review-1.8.6/pages/src/components/BenchmarkSection.tsx
+  h_1dd1fcf24cf03b 1-260
+open-code-review-1.8.6/pages/src/components/ColorBends.css
+  h_1dd1fcf24cf03b 1-11
+open-code-review-1.8.6/pages/src/components/ColorBends.tsx
+  h_1dd1fcf24cf03b 1-321
+open-code-review-1.8.6/pages/src/components/ErrorBoundary.test.tsx
+  h_1dd1fcf24cf03b 1-71
+open-code-review-1.8.6/pages/src/components/ErrorBoundary.tsx
+  h_1dd1fcf24cf03b 1-63
+open-code-review-1.8.6/pages/src/components/FadeInSection.tsx
+  h_1dd1fcf24cf03b 1-43
+open-code-review-1.8.6/pages/src/components/FeaturesSection.tsx
+  h_1dd1fcf24cf03b 1-107
+open-code-review-1.8.6/pages/src/components/Footer.tsx
+  h_1dd1fcf24cf03b 1-126
+open-code-review-1.8.6/pages/src/components/HeroSection.tsx
+  h_1dd1fcf24cf03b 1-463
+open-code-review-1.8.6/pages/src/components/HighlightsSection.tsx
+  h_1dd1fcf24cf03b 1-166
+open-code-review-1.8.6/pages/src/components/LandingPage.tsx
+  h_1dd1fcf24cf03b 1-33
+open-code-review-1.8.6/pages/src/components/MarkdownRenderer.tsx
+  h_1dd1fcf24cf03b 1-203
+open-code-review-1.8.6/pages/src/components/Navbar.tsx
+  h_1dd1fcf24cf03b 1-229
+open-code-review-1.8.6/pages/src/components/QuickStartSection.tsx
+  h_1dd1fcf24cf03b 1-180
+open-code-review-1.8.6/pages/src/components/SearchTrigger.tsx
+  h_1dd1fcf24cf03b 1-44
+open-code-review-1.8.6/pages/src/components/UseCasesSection.tsx
+  h_1dd1fcf24cf03b 1-150
+open-code-review-1.8.6/pages/src/components/WhySection.tsx
+  h_1dd1fcf24cf03b 1-65
+open-code-review-1.8.6/pages/src/components/icons/ClaudeIcon.tsx
+  h_1dd1fcf24cf03b 1-9
+open-code-review-1.8.6/pages/src/components/icons/OcrIcon.tsx
+  h_1dd1fcf24cf03b 1-10
+open-code-review-1.8.6/pages/src/components/icons/OpenAIIcon.tsx
+  h_1dd1fcf24cf03b 1-9
+open-code-review-1.8.6/pages/src/components/icons/index.ts
+  h_1dd1fcf24cf03b 1-3
+open-code-review-1.8.6/pages/src/content/blog/en/introducing-ocr-blog.md
+  h_1dd1fcf24cf03b 1-140
+open-code-review-1.8.6/pages/src/content/blog/index.ts
+  h_1dd1fcf24cf03b 1-134
+open-code-review-1.8.6/pages/src/content/blog/ja/introducing-ocr-blog.md
+  h_1dd1fcf24cf03b 1-140
+open-code-review-1.8.6/pages/src/content/blog/zh/introducing-ocr-blog.md
+  h_1dd1fcf24cf03b 1-140
+open-code-review-1.8.6/pages/src/content/docs/en/architecture.md
+  h_1dd1fcf24cf03b 1-374
+open-code-review-1.8.6/pages/src/content/docs/en/cli-reference.md
+  h_1dd1fcf24cf03b 1-494
+open-code-review-1.8.6/pages/src/content/docs/en/configuration.md
+  h_1dd1fcf24cf03b 1-183
+open-code-review-1.8.6/pages/src/content/docs/en/contributing.md
+  h_1dd1fcf24cf03b 1-220
+open-code-review-1.8.6/pages/src/content/docs/en/faq.md
+  h_1dd1fcf24cf03b 1-368
+open-code-review-1.8.6/pages/src/content/docs/en/installation.md
+  h_1dd1fcf24cf03b 1-188
+open-code-review-1.8.6/pages/src/content/docs/en/integrations/agent-skill.md
+  h_1dd1fcf24cf03b 1-117
+open-code-review-1.8.6/pages/src/content/docs/en/integrations/ci.md
+  h_1dd1fcf24cf03b 1-475
+open-code-review-1.8.6/pages/src/content/docs/en/integrations/claude-code.md
+  h_1dd1fcf24cf03b 1-113
+open-code-review-1.8.6/pages/src/content/docs/en/integrations/delegate.md
+  h_1dd1fcf24cf03b 1-163
+open-code-review-1.8.6/pages/src/content/docs/en/mcp.md
+  h_1dd1fcf24cf03b 1-116
+open-code-review-1.8.6/pages/src/content/docs/en/quickstart.md
+  h_1dd1fcf24cf03b 1-100
+open-code-review-1.8.6/pages/src/content/docs/en/review-rules.md
+  h_1dd1fcf24cf03b 1-276
+open-code-review-1.8.6/pages/src/content/docs/en/telemetry.md
+  h_1dd1fcf24cf03b 1-312
+open-code-review-1.8.6/pages/src/content/docs/en/tools.md
+  h_1dd1fcf24cf03b 1-389
+open-code-review-1.8.6/pages/src/content/docs/en/viewer.md
+  h_1dd1fcf24cf03b 1-182
+open-code-review-1.8.6/pages/src/content/docs/index.ts
+  h_1dd1fcf24cf03b 1-226
+open-code-review-1.8.6/pages/src/content/docs/ja/architecture.md
+  h_1dd1fcf24cf03b 1-258
+open-code-review-1.8.6/pages/src/content/docs/ja/cli-reference.md
+  h_1dd1fcf24cf03b 1-445
+open-code-review-1.8.6/pages/src/content/docs/ja/configuration.md
+  h_1dd1fcf24cf03b 1-181
+open-code-review-1.8.6/pages/src/content/docs/ja/contributing.md
+  h_1dd1fcf24cf03b 1-205
+open-code-review-1.8.6/pages/src/content/docs/ja/faq.md
+  h_1dd1fcf24cf03b 1-340
+open-code-review-1.8.6/pages/src/content/docs/ja/installation.md
+  h_1dd1fcf24cf03b 1-183
+open-code-review-1.8.6/pages/src/content/docs/ja/integrations/agent-skill.md
+  h_1dd1fcf24cf03b 1-84
+open-code-review-1.8.6/pages/src/content/docs/ja/integrations/ci.md
+  h_1dd1fcf24cf03b 1-378
+open-code-review-1.8.6/pages/src/content/docs/ja/integrations/claude-code.md
+  h_1dd1fcf24cf03b 1-85
+open-code-review-1.8.6/pages/src/content/docs/ja/integrations/delegate.md
+  h_1dd1fcf24cf03b 1-149
+open-code-review-1.8.6/pages/src/content/docs/ja/mcp.md
+  h_1dd1fcf24cf03b 1-113
+open-code-review-1.8.6/pages/src/content/docs/ja/quickstart.md
+  h_1dd1fcf24cf03b 1-100
+open-code-review-1.8.6/pages/src/content/docs/ja/review-rules.md
+  h_1dd1fcf24cf03b 1-231
+open-code-review-1.8.6/pages/src/content/docs/ja/telemetry.md
+  h_1dd1fcf24cf03b 1-257
+open-code-review-1.8.6/pages/src/content/docs/ja/tools.md
+  h_1dd1fcf24cf03b 1-353
+open-code-review-1.8.6/pages/src/content/docs/ja/viewer.md
+  h_1dd1fcf24cf03b 1-151
+open-code-review-1.8.6/pages/src/content/docs/md.d.ts
+  h_1dd1fcf24cf03b 1-4
+open-code-review-1.8.6/pages/src/content/docs/ru/installation.md
+  h_1dd1fcf24cf03b 1-186
+open-code-review-1.8.6/pages/src/content/docs/ru/quickstart.md
+  h_1dd1fcf24cf03b 1-100
+open-code-review-1.8.6/pages/src/content/docs/ru/review-rules.md
+  h_1dd1fcf24cf03b 1-278
+open-code-review-1.8.6/pages/src/content/docs/zh/architecture.md
+  h_1dd1fcf24cf03b 1-328
+open-code-review-1.8.6/pages/src/content/docs/zh/cli-reference.md
+  h_1dd1fcf24cf03b 1-469
+open-code-review-1.8.6/pages/src/content/docs/zh/configuration.md
+  h_1dd1fcf24cf03b 1-168
+open-code-review-1.8.6/pages/src/content/docs/zh/contributing.md
+  h_1dd1fcf24cf03b 1-201
+open-code-review-1.8.6/pages/src/content/docs/zh/faq.md
+  h_1dd1fcf24cf03b 1-317
+open-code-review-1.8.6/pages/src/content/docs/zh/installation.md
+  h_1dd1fcf24cf03b 1-180
+open-code-review-1.8.6/pages/src/content/docs/zh/integrations/agent-skill.md
+  h_1dd1fcf24cf03b 1-101
+open-code-review-1.8.6/pages/src/content/docs/zh/integrations/ci.md
+  h_1dd1fcf24cf03b 1-420
+open-code-review-1.8.6/pages/src/content/docs/zh/integrations/claude-code.md
+  h_1dd1fcf24cf03b 1-97
+open-code-review-1.8.6/pages/src/content/docs/zh/integrations/delegate.md
+  h_1dd1fcf24cf03b 1-149
+open-code-review-1.8.6/pages/src/content/docs/zh/mcp.md
+  h_1dd1fcf24cf03b 1-107
+open-code-review-1.8.6/pages/src/content/docs/zh/quickstart.md
+  h_1dd1fcf24cf03b 1-100
+open-code-review-1.8.6/pages/src/content/docs/zh/review-rules.md
+  h_1dd1fcf24cf03b 1-255
+open-code-review-1.8.6/pages/src/content/docs/zh/telemetry.md
+  h_1dd1fcf24cf03b 1-257
+open-code-review-1.8.6/pages/src/content/docs/zh/tools.md
+  h_1dd1fcf24cf03b 1-353
+open-code-review-1.8.6/pages/src/content/docs/zh/viewer.md
+  h_1dd1fcf24cf03b 1-151
+open-code-review-1.8.6/pages/src/hooks/useCommandSearch.ts
+  h_1dd1fcf24cf03b 1-89
+open-code-review-1.8.6/pages/src/hooks/useCopyToast.ts
+  h_1dd1fcf24cf03b 1-35
+open-code-review-1.8.6/pages/src/hooks/useResponsive.ts
+  h_1dd1fcf24cf03b 1-28
+open-code-review-1.8.6/pages/src/hooks/useResponsiveStyle.ts
+  h_1dd1fcf24cf03b 1-30
+open-code-review-1.8.6/pages/src/i18n/context.tsx
+  h_1dd1fcf24cf03b 1-67
+open-code-review-1.8.6/pages/src/i18n/en.ts
+  h_1dd1fcf24cf03b 1-296
+open-code-review-1.8.6/pages/src/i18n/index.ts
+  h_1dd1fcf24cf03b 1-2
+open-code-review-1.8.6/pages/src/i18n/ja.ts
+  h_1dd1fcf24cf03b 1-300
+open-code-review-1.8.6/pages/src/i18n/ru.ts
+  h_1dd1fcf24cf03b 1-298
+open-code-review-1.8.6/pages/src/i18n/types.ts
+  h_1dd1fcf24cf03b 1-5
+open-code-review-1.8.6/pages/src/i18n/zh.ts
+  h_1dd1fcf24cf03b 1-300
+open-code-review-1.8.6/pages/src/index.tsx
+  h_1dd1fcf24cf03b 1-24
+open-code-review-1.8.6/pages/src/pages/BenchmarkPage.tsx
+  h_1dd1fcf24cf03b 1-19
+open-code-review-1.8.6/pages/src/pages/BlogPage.tsx
+  h_1dd1fcf24cf03b 1-431
+open-code-review-1.8.6/pages/src/pages/DocsPage.tsx
+  h_1dd1fcf24cf03b 1-651
+open-code-review-1.8.6/pages/src/pages/FeaturesPage.tsx
+  h_1dd1fcf24cf03b 1-39
+open-code-review-1.8.6/pages/src/pages/FeaturesRoutePage.tsx
+  h_1dd1fcf24cf03b 1-19
+open-code-review-1.8.6/pages/src/pages/QuickStartPage.tsx
+  h_1dd1fcf24cf03b 1-19
+open-code-review-1.8.6/pages/src/styles/blog.css
+  h_1dd1fcf24cf03b 1-131
+open-code-review-1.8.6/pages/src/styles/docs-markdown.css
+  h_1dd1fcf24cf03b 1-279
+open-code-review-1.8.6/pages/src/styles/index.css
+  h_1dd1fcf24cf03b 1-156
+open-code-review-1.8.6/pages/src/utils/extractHeadings.ts
+  h_1dd1fcf24cf03b 1-27
+open-code-review-1.8.6/pages/src/utils/headingId.ts
+  h_1dd1fcf24cf03b 1-16
+open-code-review-1.8.6/pages/tailwind.config.cjs
+  h_1dd1fcf24cf03b 1-54
+open-code-review-1.8.6/pages/tsconfig.json
+  h_1dd1fcf24cf03b 1-16
+open-code-review-1.8.6/pages/vitest.config.ts
+  h_1dd1fcf24cf03b 1-11
+open-code-review-1.8.6/pages/vitest.setup.ts
+  h_1dd1fcf24cf03b 1
+open-code-review-1.8.6/pages/webpack.config.cjs
+  h_1dd1fcf24cf03b 1-112
+open-code-review-1.8.6/plugins/open-code-review/.codex-plugin/plugin.json
+  h_1dd1fcf24cf03b 1-34
+open-code-review-1.8.6/plugins/open-code-review/.cursor-plugin/plugin.json
+  h_1dd1fcf24cf03b 1-27
+open-code-review-1.8.6/plugins/open-code-review/CODEX.ko-KR.md
+  h_1dd1fcf24cf03b 1-108
+open-code-review-1.8.6/plugins/open-code-review/README.md
+  h_1dd1fcf24cf03b 1-71
+open-code-review-1.8.6/plugins/open-code-review/claude-code/.claude-plugin/plugin.json
+  h_1dd1fcf24cf03b 1-6
+open-code-review-1.8.6/plugins/open-code-review/claude-code/commands/delegate-review.md
+  h_1dd1fcf24cf03b 1-48
+open-code-review-1.8.6/plugins/open-code-review/claude-code/commands/review.md
+  h_1dd1fcf24cf03b 1-36
+open-code-review-1.8.6/plugins/open-code-review/opencode/.gitignore
+  h_1dd1fcf24cf03b 1-3
+open-code-review-1.8.6/plugins/open-code-review/opencode/README.md
+  h_1dd1fcf24cf03b 1-86
+open-code-review-1.8.6/plugins/open-code-review/opencode/open-code-review.ts
+  h_1dd1fcf24cf03b 1-355
+open-code-review-1.8.6/plugins/open-code-review/opencode/package.json
+  h_1dd1fcf24cf03b 1-16
+open-code-review-1.8.6/plugins/open-code-review/opencode/test/open-code-review.test.mjs
+  h_1dd1fcf24cf03b 1-407
+open-code-review-1.8.6/plugins/open-code-review/opencode/tsconfig.json
+  h_1dd1fcf24cf03b 1-18
+open-code-review-1.8.6/plugins/open-code-review/skills/open-code-review-delegate/SKILL.md
+  h_1dd1fcf24cf03b 1-160
+open-code-review-1.8.6/plugins/open-code-review/skills/open-code-review/SKILL.md
+  h_1dd1fcf24cf03b 1-239
+open-code-review-1.8.6/scripts/github-actions/check-translation-sync.js
+  h_1dd1fcf24cf03b 1-367
+open-code-review-1.8.6/scripts/github-actions/check-translation-sync.test.js
+  h_1dd1fcf24cf03b 1-298
+open-code-review-1.8.6/scripts/github-actions/post-review-comments.js
+  h_1dd1fcf24cf03b 1-2115
+open-code-review-1.8.6/scripts/github-actions/post-review-comments.test.js
+  h_1dd1fcf24cf03b 1-3189
+open-code-review-1.8.6/scripts/install.js
+  h_1dd1fcf24cf03b 1-268
+open-code-review-1.8.6/scripts/platform.js
+  h_1dd1fcf24cf03b 1-66
+open-code-review-1.8.6/scripts/publish/.env.example
+  h_1dd1fcf24cf03b 1-20
+open-code-review-1.8.6/scripts/publish/_common.sh
+  h_1dd1fcf24cf03b 1-64
+open-code-review-1.8.6/scripts/publish/publish-platform.sh
+  h_1dd1fcf24cf03b 1-115
+open-code-review-1.8.6/scripts/publish/publish.sh
+  h_1dd1fcf24cf03b 1-283
+open-code-review-1.8.6/scripts/update.js
+  h_1dd1fcf24cf03b 1-181
+open-code-review-1.8.6/skills/open-code-review-delegate/SKILL.md
+  h_1dd1fcf24cf03b 1-155
+open-code-review-1.8.6/skills/open-code-review/SKILL.md
+  h_1dd1fcf24cf03b 1-234
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "7f5d428938f3b2352a07ac9f4ea77972a6661e38",
+  "prompts": {},
+  "humans": {
+    "h_1dd1fcf24cf03b": {
+      "author": "paul.王群 <paul.wangqun@ksher.com>"
+    }
+  }
+}
