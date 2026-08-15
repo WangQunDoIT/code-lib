@@ -1,0 +1,225 @@
+<h1>2. 实现原理：本地启动与进程模型</h1>
+
+<h2>2.1 桌面启动链</h2>
+
+<p>桌面入口是 <code>apps/desktop/electron/main.mjs</code>。Electron 读取 workspace store，选择当前本地工作区，然后调用 <code>runtimeManager.engineStart()</code>。这个名字看似只启动引擎，实际会先在 Electron 主进程中动态导入 <code>apps/server/dist/embedded.js</code>，以 in-process 方式启动 OpenWork Server；OpenWork Server 再以 child process 方式执行 <code>opencode serve</code>。</p>
+
+<ol>
+  <li seq="auto">Electron 读取选中工作区；如果选中项是远程工作区，则跳过本地运行时启动。</li>
+  <li seq="auto">Runtime Manager 创建工作区目录与最小 OpenCode 配置，并清理上次异常退出遗留的 sidecar。</li>
+  <li seq="auto">Embedded OpenWork Server 解析 server config、token、运行时数据库与工作区注册表。</li>
+  <li seq="auto">Server 生成受管 <code>runtime-opencode-config.json</code>，再用随机 Basic Auth、动态端口启动 OpenCode。</li>
+  <li seq="auto">OpenCode 报告监听地址后，Server 建立代理；Electron 获取 OpenWork Server 的 owner/client token，随后加载 React 页面。</li>
+</ol>
+
+<p>这里最重要的实现变化是：OpenWork Server 被嵌入 Electron 主进程，而 OpenCode 保持独立子进程。这样可以降低桌面端额外 sidecar 数量，同时仍可在 OpenCode 崩溃、升级或重载时单独管理其生命周期。</p>
+
+<h2>2.2 运行时防竞态机制</h2>
+
+<p>启动代码对桌面应用常见的端口与重入问题做了明确防护：运行时操作通过串行生命周期包装；健康实例会被复用；端口选择有 sticky preference；Node HTTP 绑定遇到 <code>EADDRINUSE</code> 会回退到系统分配端口；退出时先显示 shutdown screen，再优雅停止 OpenCode，超时后升级到强制终止。该设计说明项目把“进程可恢复性”视为产品能力，而非仅靠开发脚本。</p>
+
+<h1>3. 一次 Agent 任务如何运行</h1>
+
+<h2>3.1 从提示词到结果</h2>
+
+<ol>
+  <li seq="auto"><b>输入。</b>React Composer 将文本、附件、命令、Agent、模型与 reasoning effort 组合成 OpenCode SDK 参数。</li>
+  <li seq="auto"><b>建会话。</b>如果当前没有 session，客户端先创建会话；OpenWork Server 也提供工作区级 session facade，用于远程客户端与统一读模型。</li>
+  <li seq="auto"><b>提交。</b>普通任务调用 <code>session.promptAsync</code>；斜杠命令调用 <code>session.command</code>；shell 模式走 session shell 能力。</li>
+  <li seq="auto"><b>代理。</b>请求携带 OpenWork bearer token 进入 <code>/workspace/:id/opencode/*</code>。Server 校验 scope，移除客户端传来的上游凭据，再注入内部 OpenCode auth 与 <code>x-opencode-directory</code>。</li>
+  <li seq="auto"><b>执行。</b>OpenCode 运行 Agent loop，选择模型提供商，读取工作区上下文与 skill，调用内置工具、插件或 MCP；文件和 shell 的实际副作用发生在这一层。</li>
+  <li seq="auto"><b>人工介入。</b>当 OpenCode 发出 permission/question 事件，UI 显示确认面板；答复通过 OpenCode API 回传，任务继续执行。</li>
+  <li seq="auto"><b>流式回传。</b>OpenCode 通过 SSE 发送 session、message、part、todo、permission、question 等事件，OpenWork Server 透明转发。</li>
+  <li seq="auto"><b>状态收敛。</b>React 将事件归一化并写入 TanStack Query/Zustand；结束后再用 snapshot 对账，避免短暂断线或事件乱序留下脏状态。</li>
+</ol>
+
+<h2>3.2 流式性能与一致性</h2>
+
+<p><code>session-sync.ts</code> 不是简单地“收到一个 token 就 setState”。它按 animation frame 合并 <code>message.part.delta</code>，同一 part 的增量先合并、同一 session 每帧只提交一次 cache；如果 delta 早于 part declaration 到达，则暂存在 <code>pendingDeltas</code>，待类型明确后再落为 text 或 reasoning。连接中断使用指数退避重连，并用 30 秒 stale-stream watchdog 主动重建订阅。</p>
+
+<p>快照与实时流采用双轨一致性：实时事件保证低延迟，session snapshot 提供权威基线；revert cursor、message removal、permission/question snapshot seeding 都有专门的合并逻辑。这是 OpenWork 能同时支持长会话、多标签与 split workbench 的关键。</p>
+
+<h1>4. 核心模块实现</h1>
+
+<h2>4.1 React Workbench：路由即工作区身份</h2>
+
+<p><code>apps/app</code> 是 React 19 + Vite 应用，桌面、普通 Web 与托管 Web 共用同一 UI。其内部采用明确分层：<code>app/</code> 是无 React 的协议与客户端层；<code>react-app/kernel</code> 管 server、全局 SDK、全局同步与本地偏好；<code>domains</code> 按 session、workspace、settings、connections、cloud、onboarding 划分；<code>shell</code> 负责 provider 组合和路由。</p>
+
+<p>活动工作区与主 session 以 URL 为权威状态，例如 <code>/workspace/:workspaceId/session/:sessionId</code>，localStorage 只做恢复提示。额外的多标签、分屏与焦点状态由 workbench store 保存。这个设计避免“界面选中的 session 与请求使用的 workspace 不一致”，也使浏览器刷新和深链可复现。</p>
+
+<h2>4.2 Electron Shell：特权能力的窄桥</h2>
+
+<p>Electron 创建启用 <code>contextIsolation</code>、禁用 <code>nodeIntegration</code> 的 BrowserWindow，渲染层经 preload 暴露的命令白名单访问本地能力。主进程负责终端 PTY、文件选择、系统权限、深链、更新、通知、浏览器面板、computer-use helper 与运行时生命周期。渲染进程因此保持 Web 应用模型，绝大多数业务仍通过 HTTP API 完成。</p>
+
+<p>此外，桌面端会启动私有 localhost UI Control bridge，并写入带 bearer token 的 discovery 信息。<code>openwork-ui-mcp</code> 可把外部 MCP 调用转换为语义化 UI query/command，再由 bridge 调用 renderer 中的 <code>window.__openworkControl</code>；它不是基于截图坐标的脆弱自动化。</p>
+
+<h2>4.3 OpenWork Server：产品治理与协议适配层</h2>
+
+<table>
+  <colgroup><col width="180"/><col width="220"/><col width="330"/></colgroup>
+  <thead><tr><th background-color="light-gray">能力组</th><th background-color="light-gray">典型入口</th><th background-color="light-gray">实现作用</th></tr></thead>
+  <tbody>
+    <tr><td>工作区与会话</td><td><code>/workspaces</code>、<code>/workspace/:id/sessions</code></td><td>本地/远程工作区注册、激活、展示名、会话读模型与 session group。</td></tr>
+    <tr><td>OpenCode 代理</td><td><code>/workspace/:id/opencode/*</code></td><td>鉴权、scope 校验、目录绑定、内部凭据注入与流式响应转发。</td></tr>
+    <tr><td>文件与产物</td><td><code>/files/sessions/*</code>、<code>/artifacts</code></td><td>带租约的文件 session、批量读写、inbox/outbox、artifact 解析与路径安全。</td></tr>
+    <tr><td>能力配置</td><td>skills、plugins、MCP、provider、env</td><td>把 UI 操作转换成可持久化配置，生成 reload 事件并同步到引擎。</td></tr>
+    <tr><td>治理</td><td>tokens、approvals、audit、diagnostics</td><td>viewer/collaborator/owner scope、宿主权限、审批与可观测诊断。</td></tr>
+  </tbody>
+</table>
+
+<p>Server 的 HTTP 核心使用 Web 标准 <code>Request/Response</code>；桌面内嵌时由 Node <code>http</code> 适配器承载，独立 CLI 可由 Bun 启动。也就是说，路由与业务逻辑不绑定 Electron 或特定 Web 框架，便于同一服务器被桌面、容器和远程主机复用。</p>
+
+<h2>4.4 OpenCode：真正的执行引擎</h2>
+
+<p>OpenCode 负责项目/会话、消息与 part、模型提供商、工具、MCP、LSP、VCS 和权限协议。OpenWork 通过 <code>@opencode-ai/sdk</code> 调用它，而不是复制这些能力。Server 为每个工作区解析连接信息，并用 <code>x-opencode-directory</code> 让单一受管 OpenCode 实例服务多个工作区目录。</p>
+
+<p>受管模式启动命令为 <code>opencode serve --hostname 127.0.0.1 --port &lt;dynamic&gt; --cors *</code>，同时生成高熵 username/password；这些内部凭据不会透传给普通客户端。OpenWork Server 对外只暴露自己的 scoped token，再在代理层替换认证头。</p>
+
+<h1>5. 能力扩展机制</h1>
+
+<h2>5.1 运行时配置：数据库是真相，JSON 是派生物</h2>
+
+<p>OpenWork 遵守“server-managed runtime config 单写者”规则：用户自己的 <code>opencode.json/jsonc</code> 仍归用户；OpenWork 管理的 plugin、MCP、provider、disabled provider、external-directory permission 等写入 <code>runtime.sqlite</code>。每次写入后，Server 从数据库重建 <code>runtime-opencode-config.json</code>，使用临时文件 + rename 原子替换，并通过 <code>OPENCODE_CONFIG</code> 交给引擎。</p>
+
+<p>这解决了 spawn-time 环境变量快照的缺陷：OpenCode 在 instance dispose/rebuild 时重新读文件，配置不会回退。文件写入按路径串行化，旧的慢写不能覆盖新的配置。需要重建引擎的变化会生成 reload event，由 UI 协调重载。</p>
+
+<h2>5.2 Skill、Command、Plugin、MCP 与 Provider</h2>
+
+<table>
+  <colgroup><col width="130"/><col width="230"/><col width="370"/></colgroup>
+  <thead><tr><th background-color="light-gray">扩展类型</th><th background-color="light-gray">主要载体</th><th background-color="light-gray">运行原理</th></tr></thead>
+  <tbody>
+    <tr><td><b>Skill</b></td><td><code>.opencode/skills/*/SKILL.md</code></td><td>以可发现的指令包注入 Agent 上下文；支持项目级与全局目录。</td></tr>
+    <tr><td><b>Command</b></td><td><code>.opencode/commands/*.md</code></td><td>YAML frontmatter + prompt template，由 Composer 解析并调用 session command。</td></tr>
+    <tr><td><b>Plugin</b></td><td>npm spec 或本地 plugin 文件</td><td>进入 OpenCode plugin 列表，挂接上下文、消息、工具或 provider 适配逻辑。</td></tr>
+    <tr><td><b>MCP</b></td><td>local command / remote URL + auth</td><td>OpenCode 建立 MCP 连接并把远端工具纳入 Agent tool registry；OpenWork 管配置、认证引导与健康检查。</td></tr>
+    <tr><td><b>Provider</b></td><td>运行时 provider map + 凭据</td><td>模型目录与凭据同步到引擎；云托管凭据可经 Den/Inference Gateway 下发。</td></tr>
+  </tbody>
+</table>
+
+<p>OpenWork 默认在派生配置中注入 <code>openwork</code> primary agent，以及 extensions preview、capabilities knowledge、office attachments、Anthropic thinking/schema adapter、Chrome DevTools 等内置插件，再与用户配置合并。这使“产品能力”仍通过 OpenCode 的标准扩展点落地。</p>
+
+<h1>6. 数据与状态分层</h1>
+
+<table>
+  <colgroup><col width="180"/><col width="200"/><col width="350"/></colgroup>
+  <thead><tr><th background-color="light-gray">状态位置</th><th background-color="light-gray">生命周期</th><th background-color="light-gray">保存内容</th></tr></thead>
+  <tbody>
+    <tr><td>React Query / Zustand</td><td>渲染进程内存</td><td>消息流、session 状态、todo、permission/question、workbench 与活动指示。</td></tr>
+    <tr><td>浏览器 localStorage</td><td>设备级持久化</td><td>UI 偏好、最近连接、默认模型、Den 登录辅助状态；不作为路由身份的权威源。</td></tr>
+    <tr><td>Electron userData</td><td>桌面设备级</td><td>workspace store、bootstrap/branding、连接与更新元数据、UI Control discovery。</td></tr>
+    <tr><td>OpenWork <code>runtime.sqlite</code></td><td>本地 Server 持久化</td><td>受管运行配置、workspace KV、session group 等 server-owned 状态。</td></tr>
+    <tr><td>工作区目录</td><td>项目级、可共享</td><td>用户文件、<code>.opencode/skills</code>、commands、agents 与用户自有配置。</td></tr>
+    <tr><td>OpenCode 自身存储</td><td>引擎级</td><td>session、message、part 与执行状态；OpenWork 通过 SDK/snapshot 读取。</td></tr>
+    <tr><td>Den MySQL（可选）</td><td>组织级云持久化</td><td>身份、组织/团队、策略、连接、市场、Worker、订阅、遥测与能力授权。</td></tr>
+  </tbody>
+</table>
+
+<h1>7. 安全与权限边界</h1>
+
+<p>本地 Server 的路由显式声明 <code>none</code>、<code>client</code>、<code>host</code>、<code>host-token</code> 四种 auth mode；client token 再按 viewer、collaborator、owner 分级。viewer 不能进行写操作或答复权限请求。代理 OpenCode 时，Server 删除外部 Authorization/host token 等头，只注入可信的内部凭据。</p>
+
+<p>文件 API 会把请求约束在授权工作区与文件 session 范围内，关键变更可经过 approval service，并写 audit。Electron 通过 context isolation 与 preload 白名单收窄 renderer 权限；远程 Den 侧则使用 Better Auth/OAuth、组织成员与团队授权、MCP grant 和连接级凭据策略。</p>
+
+<callout emoji="❗" background-color="light-yellow" border-color="yellow">
+  <p><b>边界提示：</b>本地权限确认与路径治理不等同于操作系统级强沙箱。OpenCode 的 shell、文件和 MCP 工具仍可能产生真实副作用；安全性取决于工作区授权、permission policy、用户确认及运行环境隔离。Electron renderer 也设置了 <code>sandbox: false</code>，因此 preload/API 边界必须持续审计。</p>
+</callout>
+
+<h1>8. Den 云控制面</h1>
+
+<h2>8.1 组织与能力分发</h2>
+
+<p><code>ee/apps/den-web</code> 是组织管理界面，<code>ee/apps/den-api</code> 是 Hono 服务，底层通过 Drizzle 访问 MySQL。Den 管理用户、组织、团队、角色、桌面策略、市场、插件、LLM provider、外部 MCP 连接、Google/Microsoft 等原生连接与审计。桌面端登录后读取 desktop config 和资源快照，再把允许的 provider、plugin/MCP 和策略同步到本地 OpenWork Server 的受管运行配置。</p>
+
+<h2>8.2 面向 Agent 的“两工具”网关</h2>
+
+<p>Den 的 <code>/mcp/agent</code> 有意只暴露 <code>search_capabilities</code> 与 <code>execute_capability</code>。前者跨原生 API、外部 MCP、市场 skill/command 和管理员能力进行授权过滤与检索；后者只执行搜索返回的精确 capability name。这样可以把百余个潜在工具压缩为稳定的二级目录，减少模型 tool schema 负担，同时保留组织授权、成员凭据与 provider 错误语义。</p>
+
+<h2>8.3 远程 Worker 与推理</h2>
+
+<p>Den 可通过 provisioner/Daytona 等实现创建云 Worker，Worker Proxy 负责远程 OpenWork Server 的路由与访问，Inference 服务负责组织级模型策略、凭据与用量入口。桌面 UI 对本地工作区和远程工作区使用同一产品模型：差异主要落在 base URL、token 与工作区归属，而会话 UI 尽量保持一致。</p>
+
+<h1>9. 设计评价</h1>
+
+<h2>9.1 主要优势</h2>
+
+<ul>
+  <li><b>复用成熟执行内核：</b>OpenWork 专注产品体验和治理，不重复实现 Agent loop、模型和工具协议。</li>
+  <li><b>本地优先但不锁定桌面：</b>同一 Server 可嵌入 Electron、独立运行或部署远端，React UI 也支持桌面/Web。</li>
+  <li><b>扩展统一：</b>Skill、Command、Plugin、MCP、Provider 最终都汇入 OpenCode 配置与工具注册表。</li>
+  <li><b>状态恢复认真：</b>对 SSE 乱序、长会话性能、断线重连、快照对账、进程退出和端口竞态都有专门机制。</li>
+  <li><b>云与本地解耦：</b>Den 是可选控制面；本地核心在未登录云端时仍能工作。</li>
+</ul>
+
+<h2>9.2 复杂度与风险</h2>
+
+<table>
+  <colgroup><col width="190"/><col width="260"/><col width="290"/></colgroup>
+  <thead><tr><th background-color="light-gray">风险点</th><th background-color="light-gray">形成原因</th><th background-color="light-gray">现有缓解</th></tr></thead>
+  <tbody>
+    <tr><td>双 API 面</td><td>既有 OpenWork 业务 API，又有 OpenCode 透明代理。</td><td>统一 workspace id、目录 header、Server client 封装与 session read model。</td></tr>
+    <tr><td>配置最终一致</td><td>DB、派生 JSON、引擎内存之间存在刷新链。</td><td>单写者、原子文件、写监听、reload event 与 reconcile。</td></tr>
+    <tr><td>事件流复杂</td><td>token 级 SSE、多 session、多标签、事件可能乱序。</td><td>rAF 合并、pending delta、snapshot reconciliation、watchdog 与退避。</td></tr>
+    <tr><td>生命周期耦合</td><td>Electron 内嵌 Server，Server 再管理 OpenCode child。</td><td>串行 lifecycle、健康复用、粘性端口、fallback workspace、优雅退出。</td></tr>
+    <tr><td>权限面较宽</td><td>桌面、shell、文件、MCP 和云连接都可产生副作用。</td><td>scoped token、approval/audit、路径约束、OpenCode permission 与组织策略。</td></tr>
+    <tr><td>Den 领域庞大</td><td>身份、组织、计费、市场、连接、Worker、推理集中在控制面。</td><td>Hono 路由模块化、共享 schema、能力网关与独立 worker/inference 服务。</td></tr>
+  </tbody>
+</table>
+
+<h1>10. 术语与专有名词说明</h1>
+
+<table>
+  <colgroup><col width="180"/><col width="560"/></colgroup>
+  <thead><tr><th background-color="light-gray">术语</th><th background-color="light-gray">含义及在 OpenWork 中的作用</th></tr></thead>
+  <tbody>
+    <tr><td><b>Monorepo</b></td><td>把多个应用与共享包放在同一代码仓库统一版本化。OpenWork 的 React、Electron、Server、Den 与公共 packages 都在一个仓库内。</td></tr>
+    <tr><td><b>pnpm workspace</b></td><td>pnpm 的多包工作区机制，负责包发现、依赖复用和 workspace 内部引用，例如 <code>workspace:*</code>。</td></tr>
+    <tr><td><b>Turborepo</b></td><td>面向 JavaScript/TypeScript monorepo 的任务编排与缓存工具。OpenWork 用根目录 <code>turbo.json</code> 描述 build/dev 的依赖关系和产物，避免每次都重复构建全部包；它不参与应用运行时。</td></tr>
+    <tr><td><b>Electron</b></td><td>用 Chromium 渲染 Web UI、用 Node.js 主进程访问操作系统能力的桌面框架。OpenWork 用它承载窗口、IPC、终端、通知与本地 runtime 生命周期。</td></tr>
+    <tr><td><b>Renderer / Main Process</b></td><td>Electron 的渲染进程负责 React UI；主进程持有更高系统权限。两者通过 preload 暴露的窄 IPC 桥通信。</td></tr>
+    <tr><td><b>Preload IPC</b></td><td>在页面加载前注入的受控进程间通信接口。它让 React 调用白名单桌面功能，而不直接开放完整 Node.js API。</td></tr>
+    <tr><td><b>Sidecar</b></td><td>由主应用伴随启动、独立运行的辅助进程。OpenWork 将 <code>opencode serve</code> 作为受管 sidecar，因此引擎可独立重启、升级与回收。</td></tr>
+    <tr><td><b>OpenCode</b></td><td>OpenWork 复用的 Agent 执行引擎，负责会话、模型、工具、MCP、权限与流式事件；OpenWork 在其外层增加产品 UI 与治理能力。</td></tr>
+    <tr><td><b>SDK</b></td><td>Software Development Kit。这里主要指 <code>@opencode-ai/sdk</code>，为 OpenCode HTTP/SSE 接口提供类型化客户端。</td></tr>
+    <tr><td><b>SSE</b></td><td>Server-Sent Events，服务器向客户端持续单向推送事件的 HTTP 流。OpenCode 用它发送 token 增量、会话状态、权限请求和工具结果。</td></tr>
+    <tr><td><b>MCP</b></td><td>Model Context Protocol，模型/Agent 与外部工具、数据源通信的标准协议。OpenWork 同时支持本地 MCP、远程 MCP 与 Den 的云能力 MCP。</td></tr>
+    <tr><td><b>Skill / Command / Plugin</b></td><td>Skill 是可发现的操作说明包；Command 是带参数的提示词模板；Plugin 是能挂接引擎生命周期、上下文或工具的代码扩展。</td></tr>
+    <tr><td><b>Model Provider</b></td><td>提供模型目录与推理 API 的服务方，例如 OpenAI、Anthropic 或组织自管网关。OpenWork 管理选择与凭据，OpenCode 发起实际模型调用。</td></tr>
+    <tr><td><b>TanStack Query / Zustand</b></td><td>前者管理服务端数据缓存、失效和异步状态；后者保存轻量客户端状态。OpenWork 用二者收敛 SSE 快照、会话活动与 workbench 状态。</td></tr>
+    <tr><td><b>Hono</b></td><td>轻量 TypeScript Web 框架。Den API 使用 Hono 组织路由、中间件与 MCP HTTP endpoint。</td></tr>
+    <tr><td><b>Better Auth</b></td><td>身份认证框架。Den 用它处理登录、会话、OAuth/SSO 等身份链路，再叠加组织和团队授权。</td></tr>
+    <tr><td><b>Drizzle ORM</b></td><td>类型安全的 TypeScript 数据库访问层。OpenWork 本地 runtime 与 Den 云数据库都使用 Drizzle 描述/访问部分表结构。</td></tr>
+    <tr><td><b>SQLite / MySQL</b></td><td>SQLite 是单文件嵌入式数据库，适合本地 runtime 状态；MySQL 用于 Den 的多用户、组织级云数据。</td></tr>
+    <tr><td><b>Control Plane / Data Plane</b></td><td>控制面决定身份、策略、配置和资源分配；数据面执行具体会话、模型与工具调用。Den 偏控制面，OpenCode 偏执行数据面，OpenWork Server 位于两者之间。</td></tr>
+    <tr><td><b><code>OPENCODE_CONFIG</code></b></td><td>OpenCode 读取受管配置文件的环境变量。OpenWork 将数据库中的运行配置原子生成 JSON，再通过它注入引擎。</td></tr>
+    <tr><td><b><code>x-opencode-directory</code></b></td><td>OpenWork Server 代理请求时添加的工作区目录 header，用于让一个 OpenCode 服务按请求切换正确项目上下文。</td></tr>
+  </tbody>
+</table>
+
+<h1>11. 关键源码索引</h1>
+
+<table>
+  <colgroup><col width="330"/><col width="420"/></colgroup>
+  <thead><tr><th background-color="light-gray">源码位置</th><th background-color="light-gray">阅读价值</th></tr></thead>
+  <tbody>
+    <tr><td><code>apps/app/src/react-app/ARCHITECTURE.md</code></td><td>React 分层、依赖约束、路由与 workbench 状态原则。</td></tr>
+    <tr><td><code>apps/app/src/index.react.tsx</code></td><td>UI 启动与 Provider/Router 组合入口。</td></tr>
+    <tr><td><code>apps/app/src/react-app/kernel/global-sdk-provider.tsx</code></td><td>OpenCode SDK client 与全局 SSE 订阅/事件合并。</td></tr>
+    <tr><td><code>apps/app/src/react-app/domains/session/sync/session-sync.ts</code></td><td>会话流、增量合并、权限/问题状态、重连与快照收敛。</td></tr>
+    <tr><td><code>apps/desktop/electron/main.mjs</code></td><td>Electron 窗口、IPC、桌面特权能力与 runtime bootstrap。</td></tr>
+    <tr><td><code>apps/desktop/electron/runtime.mjs</code></td><td>OpenWork Server/OpenCode 生命周期、端口、token 与 sidecar 管理。</td></tr>
+    <tr><td><code>apps/server/src/embedded.ts</code></td><td>嵌入式 Server 启动和 managed OpenCode 装配。</td></tr>
+    <tr><td><code>apps/server/src/server.ts</code></td><td>HTTP 路由总装、鉴权、OpenCode proxy 与核心治理逻辑。</td></tr>
+    <tr><td><code>apps/server/src/managed-opencode.ts</code></td><td><code>opencode serve</code> 的动态端口、随机凭据与进程关闭机制。</td></tr>
+    <tr><td><code>apps/server/src/openwork-runtime-config.ts</code></td><td>OpenWork agent/内置插件注入，以及 DB→原子 JSON 派生。</td></tr>
+    <tr><td><code>apps/server/src/routes/files.ts</code></td><td>文件 session、artifact、inbox/outbox 与路径安全。</td></tr>
+    <tr><td><code>ee/apps/den-api/src/mcp/agent.ts</code></td><td>云端 <code>search_capabilities</code>/<code>execute_capability</code> 两工具网关。</td></tr>
+    <tr><td><code>ee/packages/den-db/src/schema/</code></td><td>组织、团队、连接、市场、Worker、推理与遥测数据模型。</td></tr>
+  </tbody>
+</table>
+
+<h1>12. 总结</h1>
+
+<p>OpenWork 0.18.13 的实现可以概括为：<b>用 OpenCode 执行，用 OpenWork Server 治理，用 React/Electron 产品化，用 Den 组织化。</b>本地路径保持短而可控：UI → OpenWork Server → OpenCode → 模型/工具/文件；云路径则在旁路提供策略、能力目录、远程连接与 Worker，不替代本地执行核心。</p>
+
+<p>这套架构最值得借鉴的不是某个框架，而是边界划分：把 Agent runtime 当作可替换内核，把文件、鉴权、配置、审批、审计、远程访问和组织分发放到独立控制面；再通过标准 HTTP、SSE、MCP 和派生配置连接各层。代价是状态同步与生命周期管理显著复杂，但源码已经围绕这些高风险点建立了明确的恢复与对账机制。</p>

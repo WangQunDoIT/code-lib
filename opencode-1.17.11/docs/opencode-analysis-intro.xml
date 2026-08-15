@@ -1,0 +1,25 @@
+<h1>OpenCode 1.17.11 实现原理与架构分析</h1>
+
+<p><b>分析对象：</b><code>opencode-1.17.11</code> 本地源码；<b>分析日期：</b>2026-08-15；<b>范围：</b>客户端、服务端、会话执行、模型适配、工具与权限、事件与持久化、扩展机制。</p>
+
+<callout emoji="💡" background-color="light-blue" border-color="blue" text-color="blue">
+  <p><b>核心结论：</b>OpenCode 不是“把提示词发给模型”的薄壳，而是一个以本地服务端为控制中枢、以会话状态机为执行核心、以工具调用完成真实代码操作、以事件流同步多客户端的开发 Agent 平台。1.17.11 正处于双代际架构收敛期：V1 承担成熟交互链路，V2 把输入接纳、执行协调、事件日志和 SQLite 投影改造成更耐故障、可重放的持久化模型。</p>
+</callout>
+
+<p>本文从一条真实请求的生命周期展开：客户端提交 Prompt 后，服务端如何解析工作区上下文、选择 Agent 与模型、构造系统上下文、流式调用模型、执行工具、处理权限、持久化结果，再通过 SSE 把增量状态推回界面。对于仍在迁移中的模块，本文会明确区分“当前稳定链路”“V2 新链路”和“尚未完成的边界”，避免把路线图当成已完成能力。</p>
+
+<h2>1. 总体架构与系统边界</h2>
+
+<p>架构图将客户端面、HTTP 控制面、V1/V2 两条会话执行路径、能力层、事件与数据层，以及外部模型/MCP/文件系统边界放在同一视图中。实线表示主要调用或数据流，虚线表示事件回流、扩展注入或迁移桥接；图中强调的“Location / Instance”边界表示服务按目录或工作区隔离，而数据库、应用工具注册和进程级事件设施可以跨 Location 复用。</p>
+
+<table>
+  <colgroup><col width="150"/><col width="260"/><col width="420"/></colgroup>
+  <thead><tr><th background-color="light-gray">层面</th><th background-color="light-gray">代表模块</th><th background-color="light-gray">职责</th></tr></thead>
+  <tbody>
+    <tr><td>客户端面</td><td>TUI、Web、Desktop、CLI、ACP、SDK</td><td>收集用户意图、展示时间线/权限/终端状态；不直接执行模型或文件操作。</td></tr>
+    <tr><td>控制面</td><td>Effect HttpApi、工作区路由、InstanceStore</td><td>认证、路由、目录/工作区解析、实例生命周期、REST/SSE/WebSocket 协议。</td></tr>
+    <tr><td>执行面</td><td>SessionPrompt / SessionRunner</td><td>组织多轮模型调用、工具结算、续跑、压缩、重试与中断。</td></tr>
+    <tr><td>能力面</td><td>Agent、System Context、Tool Registry、Permission、MCP、Plugin</td><td>决定模型看见什么、能调用什么、哪些副作用需要用户批准。</td></tr>
+    <tr><td>数据面</td><td>EventV2、Projector、SQLite/Drizzle、Snapshot</td><td>记录事件、生成会话读模型、保存上下文与输入队列、支持回放和变更追踪。</td></tr>
+  </tbody>
+</table>

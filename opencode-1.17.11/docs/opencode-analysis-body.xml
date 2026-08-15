@@ -1,0 +1,263 @@
+<h2>2. 仓库组织与运行时拓扑</h2>
+
+<p>仓库根目录是一个 Bun Workspace，多数包通过 <code>workspace:*</code> 相互引用；Turborepo 负责把 <code>build</code>、<code>typecheck</code> 和各包测试组织成任务图。它的价值不在运行时，而在于让协议、核心领域、服务端、SDK、界面和桌面壳可以独立构建，同时共享统一版本与依赖目录。</p>
+
+<table>
+  <colgroup><col width="210"/><col width="300"/><col width="390"/></colgroup>
+  <thead><tr><th background-color="light-gray">包/目录</th><th background-color="light-gray">定位</th><th background-color="light-gray">关键实现</th></tr></thead>
+  <tbody>
+    <tr><td><code>packages/opencode</code></td><td>当前产品运行时与兼容层</td><td>CLI、成熟的 V1 Session、服务器装配、Provider、MCP、Plugin、LSP、项目实例生命周期。</td></tr>
+    <tr><td><code>packages/core</code></td><td>V2 领域核心</td><td>Location、Session V2、EventV2、PermissionV2、规范化 Tool、SQLite Schema、文件/进程能力。</td></tr>
+    <tr><td><code>packages/llm</code></td><td>原生模型协议内核</td><td>统一 LLMRequest/LLMEvent、Provider Facade、Protocol/Endpoint/Auth/Framing/Transport 组合。</td></tr>
+    <tr><td><code>packages/server</code></td><td>V2 HTTP API</td><td><code>/api/*</code> 的 Effect HttpApi 契约与 Handler，随后并入产品服务器路由树。</td></tr>
+    <tr><td><code>packages/protocol</code></td><td>跨端协议定义</td><td>以 Schema 描述请求、响应、错误与路由，作为 OpenAPI 和 SDK 生成的事实来源。</td></tr>
+    <tr><td><code>packages/app</code></td><td>Web 应用</td><td>SolidJS 状态树、SDK 请求、SSE 同步、会话时间线、权限/问题/终端交互。</td></tr>
+    <tr><td><code>packages/desktop</code></td><td>桌面壳</td><td>Electron 主进程、preload IPC、内嵌/外接服务器、文件选择、更新与系统集成。</td></tr>
+    <tr><td><code>packages/tui</code></td><td>终端界面</td><td>OpenTUI + Solid 驱动的交互界面；通过 SDK/事件源连接内嵌或外部服务端。</td></tr>
+  </tbody>
+</table>
+
+<p>这种拆分体现了明确的依赖方向：界面依赖 SDK/协议，服务端依赖领域服务，产品运行时负责把旧链路和新链路装配在同一进程中；低层 <code>packages/llm</code> 不感知 Session、权限或插件。这样可以在不一次性改写所有客户端的前提下迁移核心执行模型。</p>
+
+<h2>3. 启动、服务器与工作区隔离</h2>
+
+<h3>3.1 CLI 入口与按需加载</h3>
+
+<p><code>packages/opencode/src/index.ts</code> 使用 yargs 注册 TUI、run、serve、web、ACP、MCP、模型、导入导出等命令。全局中间件只设置日志、纯净模式与进程标识；服务器、TUI 和具体命令通过动态 <code>import()</code> 延迟加载，避免每次执行轻量命令都初始化完整运行图。</p>
+
+<p><code>opencode serve</code> 启动无界面的 HTTP 服务；默认端口为 4096，显式传入 0 时会先尝试 4096，再退回随机可用端口。TUI 的默认模式更特别：它创建 Worker 承载后端，通过 RPC 适配出内部 <code>fetch</code> 和事件源，不必开放 TCP 端口；只有传入网络参数时才真正监听端口。这减少了本地模式的暴露面，也隔离了界面渲染与后端任务。</p>
+
+<h3>3.2 Effect HttpApi 控制面</h3>
+
+<p>产品服务器基于 Effect 的 Node HTTP Server 与 HttpApi。路由被拆为根控制路由、实例路由、事件 SSE、PTY WebSocket、V2 <code>/api/*</code> 路由、OpenAPI 文档和 Web UI 回退，然后在一个 Layer 图中合并。认证、CORS、压缩、Schema 错误、全局错误和请求 fence 都由中间件集中处理；Handler 只获取稳定服务并完成领域到 HTTP 错误的翻译。</p>
+
+<p>服务器同时公开 V1 与 V2 契约是 1.17.11 的关键事实：旧接口继续支撑成熟客户端，V2 接口开始承载新的持久化 Session 能力。OpenAPI 生成阶段还包含兼容性修正，以保持既有 SDK 的字段可空性、错误模型和 SSE 描述稳定。</p>
+
+<h3>3.3 Workspace Routing、Instance 与 Location</h3>
+
+<p>请求的执行目录可以来自 URL 中的 <code>directory</code>、<code>workspace</code>、Session 记录，或 <code>x-opencode-directory</code> Header。Workspace Routing 先把请求解析成 Local、Remote、MissingWorkspace 或 InvalidWorkspace 计划：本地请求注入目录/工作区上下文；远端 Workspace 请求则被代理到目标运行时，并用 fence 等待同步边界。</p>
+
+<p>V1 的 <code>InstanceStore</code> 用目录作为缓存键，以 Deferred 合并并发启动，只初始化一次配置、插件、LSP、Git、快照等实例服务；释放时统一执行清理并发出 <code>server.instance.disposed</code>。V2 的 <code>LocationServiceMap</code> 使用相同思想，但把 Location 明确定义为“目录 + 可选 workspaceID + 项目解析结果”，按 Location 构建权限、工具、文件系统、模型解析和 SessionRunner，空闲 60 分钟后可回收。进程级 Database、EventV2、ApplicationTools 等服务则被多个 Location 共享。</p>
+
+<h2>4. V1：当前成熟的会话 Agent 循环</h2>
+
+<p>V1 是现有产品交互最完整的链路。一次 Prompt 先生成并持久化用户消息，然后进入 <code>SessionPrompt.loop()</code>。<code>SessionRunState</code> 确保同一 Session 不会被两个循环同时推进；循环每一轮重新读取经过压缩筛选的消息，而不是只相信内存中的上一步结果。</p>
+
+<table>
+  <colgroup><col width="90"/><col width="240"/><col width="560"/></colgroup>
+  <thead><tr><th background-color="light-gray">阶段</th><th background-color="light-gray">核心对象</th><th background-color="light-gray">实现原理</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>SessionPrompt</td><td>读取最新用户/助手消息与待办任务；如果已正常结束且没有未结工具调用，则退出循环。</td></tr>
+    <tr><td>2</td><td>Agent + Provider</td><td>解析 Agent、步数上限、模型与变体；处理子任务、显式压缩和上下文溢出。</td></tr>
+    <tr><td>3</td><td>SessionTools</td><td>按 Agent、模型、权限、Plugin、MCP 和当前消息动态生成本轮工具集合。</td></tr>
+    <tr><td>4</td><td>System / Instruction</td><td>组装环境、AGENTS.md/CLAUDE.md、用户配置指令、Skill、MCP instructions 和结构化输出约束。</td></tr>
+    <tr><td>5</td><td>SessionProcessor</td><td>消费统一 LLMEvent 流，增量写入文本、推理、工具状态、用量与错误；管理重试、快照和 patch。</td></tr>
+    <tr><td>6</td><td>Tool execution</td><td>工具调用完成后把结果写回历史；若 Finish Reason 表示仍需调用工具，循环重新构造上下文并进入下一轮模型请求。</td></tr>
+  </tbody>
+</table>
+
+<p>结束条件并非单纯检查模型返回的 <code>stop</code>。代码会同时检查助手消息是否包含本地工具调用、调用是否被中断标记、结构化输出是否真正产生、内容过滤是否截断，以及当前处理器是否要求压缩。这样可以避免“模型说结束，但工具结果还没回给模型”的半完成状态。</p>
+
+<h3>4.1 SessionProcessor：把模型流变成可恢复状态</h3>
+
+<p><code>SessionProcessor</code> 是 V1 的事件归一化与落盘边界。它在请求模型前先捕获文件快照；收到 <code>text-*</code>、<code>reasoning-*</code>、<code>tool-*</code>、<code>step-*</code> 或 <code>provider-error</code> 后，更新 Message/Part 表和会话状态。工具调用从 pending 进入 running，再进入 completed 或 error；Step 结束时累计 tokens/cost、捕获新快照、生成文件 patch，并触发摘要任务。</p>
+
+<p>重试由 <code>SessionRetry.policy</code> 控制，重试期间状态变为 retry 并包含次数、原因和下一次时间。达到上下文阈值后处理器返回 compact，外层循环创建压缩任务再继续。连续出现相同工具和相同输入达到阈值时，还会触发 <code>doom_loop</code> 权限询问，防止模型无休止重复副作用。</p>
+
+<h2>5. V2：持久输入、串行协调与显式续跑</h2>
+
+<p>V2 的目标不是把旧循环换一个类名，而是把“收到 Prompt”和“真正调用模型”拆成两个可独立确认的阶段。<code>SessionV2.prompt()</code> 首先发布 durable 的 <code>PromptAdmitted</code> 事件，并在 <code>session_input</code> 表生成一条未提升记录；只有接纳成功后才发送 advisory wake。即使 wake 丢失，输入仍然存在，不会因为进程内 Promise 消失而丢失用户意图。</p>
+
+<h3>5.1 幂等接纳与 steer / queue</h3>
+
+<p>客户端可指定 message ID。重复使用同一 ID 时，仅当 Session、Prompt 内容和 delivery 完全一致才被视为精确重试；否则返回冲突。<code>steer</code> 是默认投递方式，会在下一个安全的 provider-turn 边界批量提升，用于给正在运行的 Agent 补充方向；<code>queue</code> 会等当前 Session 本来要空闲时只提升一个，再重新判断是否需要继续。提升后才发布 <code>Prompted</code> 并进入模型可见历史。</p>
+
+<h3>5.2 SessionExecution 与 RunCoordinator</h3>
+
+<p><code>SessionExecution</code> 只接收 Session ID。它从 SessionStore 找到 Location，再把 Runner 放进对应的 Location Service Layer。<code>SessionRunCoordinator</code> 为每个 Session 保存一个 owner Fiber：同 Session 的显式 resume 会加入正在运行的任务，多个 wake 会合并为一次后续 drain；不同 Session 使用不同 key，可以并行运行。interrupt 只终止本进程当前持有的 Fiber，空闲或不在本进程的 Session 是 no-op。</p>
+
+<h3>5.3 SessionRunner 的一轮模型执行</h3>
+
+<p>Runner 每一轮都会重新读取 Session、选择 Agent、初始化或更新 System Context Epoch、解析模型、加载压缩边界后的历史、物化工具定义，并构造规范化 LLMRequest。源码刻意要求“每个 provider turn 只调用一次 <code>llm.stream(request)</code>”：工具执行、历史写入和是否继续下一轮由产品 Runner 管理，底层 LLM 包不偷偷维护 Agent 循环。</p>
+
+<p>流式事件先由 Publisher 持久化。遇到本地 tool-call 时，Runner 先记录调用，再通过当前 Tool Materialization 启动结算 Fiber；多个工具可以并发执行，所有结算完成后才决定续跑。工具结果写入后，Runner重新加载投影历史并发起下一次显式模型调用。达到 Agent 步数上限时，工具定义被移除、toolChoice 设为 none，并追加 MAX_STEPS 提示，让最后一轮只能生成总结性回答。</p>
+
+<p>上下文溢出有两层处理：请求前根据估算主动压缩；provider 在还未开始输出前报告 overflow 时，再执行一次溢出压缩并重建请求。为了防止递归失控，压缩后的尝试不会再次进入同一恢复分支。</p>
+
+<h2>6. 模型抽象与多 Provider 适配</h2>
+
+<h3>6.1 统一 LLMEvent</h3>
+
+<p>V1 的 <code>LLM.Service</code> 是模型运行时选择边界。默认路径使用 Vercel AI SDK 的 <code>streamText()</code>，再由 <code>ai-sdk.ts</code> 把 <code>fullStream</code> 事件转换成 <code>@opencode-ai/llm</code> 的 LLMEvent；实验性的 Native 路径先判断 provider、认证方式和模型是否受支持，支持则直接调用 LLMClient，不支持就记录原因并回退到 AI SDK。下游 SessionProcessor 因此不需要知道事件来自哪套 SDK。</p>
+
+<p>统一事件包含文本、推理、工具输入增量、工具调用、工具结果、Step、Usage、Finish 和 Provider Error。Provider 托管工具会标记 <code>providerExecuted</code>，本地运行时据此跳过重复执行，只把结果纳入历史。</p>
+
+<h3>6.2 原生 LLM Core 的四轴 Route</h3>
+
+<p><code>packages/llm</code> 用 Effect Schema 定义唯一的 LLMRequest、Message、ToolDefinition、LLMEvent 和 LLMResponse。真正可执行的 Route 由四个正交部件组成：</p>
+
+<table>
+  <colgroup><col width="150"/><col width="280"/><col width="450"/></colgroup>
+  <thead><tr><th background-color="light-gray">部件</th><th background-color="light-gray">回答的问题</th><th background-color="light-gray">职责</th></tr></thead>
+  <tbody>
+    <tr><td>Protocol</td><td>请求/响应语义是什么？</td><td>构造 provider 原生 Body、校验 Schema、把流式帧推进为统一 LLMEvent 状态机。</td></tr>
+    <tr><td>Endpoint</td><td>请求发到哪里？</td><td>维护 base URL、path 和 query，可按模型或请求字段动态构造路径。</td></tr>
+    <tr><td>Auth</td><td>每次请求如何认证？</td><td>Bearer/Header 或请求级签名，例如 AWS SigV4。</td></tr>
+    <tr><td>Framing / Transport</td><td>字节如何变成事件帧？</td><td>SSE、AWS event-stream、HTTP JSON 或 WebSocket 等传输与分帧。</td></tr>
+  </tbody>
+</table>
+
+<p>OpenAI-compatible Provider 可以复用同一个 OpenAI Chat Protocol，只替换 Endpoint、Auth 和默认配置；Anthropic、Gemini、OpenAI Responses、Bedrock 则实现各自 Protocol。这样协议解析 Bug 的修复能同时惠及多个兼容服务，不必复制数百行 Provider 适配代码。</p>
+
+<h2>7. 工具系统与权限模型</h2>
+
+<h3>7.1 V1 动态工具集合</h3>
+
+<p>V1 ToolRegistry 初始化 shell/read/glob/grep/edit/write/apply_patch/task/webfetch/websearch/todo/skill/question 等内置工具，同时扫描配置目录下的 <code>tool(s)/*.ts|js</code>，并加载 Plugin 提供的工具。工具定义可以被 <code>tool.definition</code> Hook 修改；不同模型还会在 apply_patch 与 edit/write 之间选择更合适的编辑接口。SessionTools 再将 Registry、MCP、Agent 和会话权限合成为“这一轮实际可见”的工具集合。</p>
+
+<h3>7.2 V2 规范化工具与结算快照</h3>
+
+<p>V2 只保留一种不透明的 <code>Tool.make</code> 表示，输入/输出都由 Effect Schema 验证。ApplicationTools 是进程级注册，Location Tools 是 Location 级注册，后者覆盖前者；注册的生命周期由 Scope 管理，关闭后会自动露出上一层同名实现。</p>
+
+<p><code>materialize()</code> 会在模型请求前冻结当前有效工具及其身份。模型稍后回传调用时，如果同名工具已经被重新注册，结算会返回 Stale tool call，而不是误执行新实现。Registry 负责统一验证、调用和输出限界；具体工具叶子负责路径解析、权限与副作用顺序。大输出会被 ToolOutputStore 截断，并把完整内容保存在托管路径中。</p>
+
+<h3>7.3 权限不是一个布尔开关</h3>
+
+<p>V1/V2 都使用“动作 + 资源模式 + 效果”的规则集，支持 allow、ask、deny，通配匹配后以最后一条命中规则为准，未匹配默认 ask。工具在真正执行副作用前调用 Permission Service；ask 会发布事件并等待 Deferred，界面通过 SSE 展示请求，用户回复 once、always 或 reject 后再解锁 Fiber。</p>
+
+<p>V2 把 <code>always</code> 许可按项目写入数据库，后续同资源可自动通过；但显式 deny 始终优先于已保存 allow。工具“是否向模型展示”和“调用时是否授权”是两层边界：目录过滤只能减少模型看到的工具，最终副作用仍必须由工具叶子执行权限检查。</p>
+
+<h2>8. MCP、Plugin、LSP 与终端扩展</h2>
+
+<h3>8.1 MCP</h3>
+
+<p>MCP Service 按 Instance 管理客户端。Local Server 通过 stdio 子进程连接；Remote Server 优先尝试 Streamable HTTP，并兼容 SSE Transport。远端可走 OAuth，状态被区分为 connected、disabled、failed、needs_auth 和 needs_client_registration。连接成功后缓存 tools、prompts、resources、resource templates 和 server instructions；收到 tools/list_changed 通知时重新拉取定义并发布变更事件。</p>
+
+<p>工具名会带 Server 命名空间，避免多个 MCP Server 冲突。实例释放时客户端被关闭，本地 stdio Server 的子进程树也会清理。资源读取还设置了 MIME 与大小边界，防止不受控二进制内容直接进入模型上下文。</p>
+
+<h3>8.2 Plugin</h3>
+
+<p>Plugin 系统同时加载内置认证插件和配置指定的外部包。插件接收 SDK Client、项目/工作树/目录、Bun shell 与 Workspace Adapter 注册入口，可提供工具、认证和多个生命周期 Hook。Hook 按插件顺序串行触发，保证注册与变换顺序可预测；实例销毁时调用 <code>dispose</code>。<code>--pure</code> 可禁用外部插件，便于排障或缩小可信代码面。</p>
+
+<h3>8.3 LSP、PTY 与 ACP</h3>
+
+<p>LSP Service 启动语言服务器并把诊断或符号能力暴露给工具；PTY 通过 WebSocket 提供可交互终端，连接前可发放短期 ticket；ACP 命令把 OpenCode 暴露为 Agent Client Protocol Server，便于支持该协议的编辑器/宿主复用同一会话后端。这些能力都位于模型之外，真正的代码读取、进程创建和终端 IO 始终发生在 OpenCode 控制的本地或远程 Workspace 中。</p>
+
+<h2>9. EventV2、SQLite 投影与客户端同步</h2>
+
+<h3>9.1 Durable Event + Projector</h3>
+
+<p>EventV2 为每个 aggregate（Session 是最典型的 aggregate）维护单调递增 seq。发布 durable 事件时，系统在 SQLite immediate transaction 中依次运行对应 Projector、更新 <code>event_sequence</code> 并写入 <code>event</code>；任何一步失败都会使事务回滚。这样“事件已存在但读模型未更新”或“读模型更新但事件丢失”的裂缝被限制在同一事务内。</p>
+
+<p>Projector 把 Prompt、Agent/Model 切换、文本、推理、工具、Step、压缩与 revert 事件映射为 <code>session</code>、<code>session_input</code>、<code>session_message</code> 等表。V1 的 Message/Part 事件也投影到同一数据库，并在实验事件系统开启时临时 dual-write V2 事件，为迁移提供可比较的状态。</p>
+
+<h3>9.2 历史 + 实时无缝事件流</h3>
+
+<p><code>EventV2.durable()</code> 先读取 after seq 之后的历史事件，再订阅该 aggregate 的轻量 wake PubSub；每次被唤醒后继续从数据库读取新的 seq。SSE 接口另外提供进程内全局事件流，用于 Web/TUI/Desktop 实时刷新。客户端建立连接后会收到 <code>server.connected</code>，旧接口还发送 10 秒 heartbeat；断线或页面恢复时客户端重连。</p>
+
+<p>Web 应用把连续 delta 在约 16ms 的刷新帧内合并，并让 <code>message.part.updated</code> 覆盖已经过时的增量；15 秒未收到事件则主动重建连接。这个策略同时减少 SolidJS Store 的更新次数和长流被代理静默断开的风险。</p>
+
+<h3>9.3 SQLite 运行参数</h3>
+
+<p>数据库通过 Drizzle Schema 与 Effect SQLite Adapter 访问。启动时启用 WAL、<code>synchronous=NORMAL</code>、5 秒 busy timeout、外键约束和 64MiB 负 cache_size，并自动应用迁移。WAL 允许读取与写入更好地并行；每个 Session 的事件 seq 与唯一索引提供确定的顺序和幂等冲突检测。</p>
+
+<h2>10. 上下文、压缩、快照与回退</h2>
+
+<p>V1 从环境信息、项目指令、AGENTS.md/CLAUDE.md、配置中的 instructions、Skill、MCP Server instructions 和模型特定 Prompt 组装 System Prompt。读取具体文件时还会向上寻找邻近指令文件，并避免在同一消息中重复注入。</p>
+
+<p>V2 将这套逻辑抽象为 System Context Source。每个 Source 有稳定 key、Schema Codec、load、baseline、update 和可选 removed 文本；多个 Source 可以组合成一份基线和结构化 Snapshot。Session Context Epoch 把“当时模型看见的系统上下文”连同 baseline seq 持久化。新一轮若环境、日期、指令或 Guidance 发生变化，可以生成按时间顺序生效的系统更新；暂时不可用的 Source 不会被误判为已删除。</p>
+
+<p>Compaction 通过摘要消息切断过长历史，SessionHistory 从最近压缩边界和 Context Epoch 基线读取 Runner 所需消息。Snapshot 在模型轮次前后记录文件状态，生成 patch 与变更文件列表；revert 分为 stage、clear、commit，commit 会截断边界之后的消息与输入，并重置 Context Epoch。它不是简单的 Git reset，而是会话历史与工作区快照协同的回退协议。</p>
+
+<h2>11. 客户端如何保持“薄而实时”</h2>
+
+<p>Web 与 Desktop 的业务界面主要复用 <code>packages/app</code>。SolidJS Store 保存 Session、Message、Part、Permission、Question、MCP 和 PTY 状态；初始数据通过 SDK 并发拉取，之后由全局 SSE Reducer 增量更新。界面发起 Prompt 或权限回复，但不直接调用 Provider，也不持有文件系统执行权。</p>
+
+<p>Electron Desktop 的主进程负责窗口、preload IPC、文件选择、剪贴板、通知、更新、CLI 安装和 Sidecar 生命周期；Renderer 只能通过 <code>window.api</code> 访问这些能力。TUI 通过 Worker/RPC 承载内嵌服务器，Web/Desktop 则可连接本机或远端服务器。共同的 SDK、协议和事件模型让多种前端只需要实现不同的交互外壳。</p>
+
+<h2>12. 设计评价与当前边界</h2>
+
+<table>
+  <colgroup><col width="190"/><col width="355"/><col width="355"/></colgroup>
+  <thead><tr><th background-color="light-gray">设计点</th><th background-color="light-gray">收益</th><th background-color="light-gray">代价/边界</th></tr></thead>
+  <tbody>
+    <tr><td>本地 Server 中枢</td><td>所有客户端共享一套权限、工具、Session 与事件协议；可无缝切换 TUI/Web/Desktop/远端。</td><td>需要管理端口、认证、Workspace 路由和实例清理；未设置 Server Password 时服务会警告为不安全。</td></tr>
+    <tr><td>Effect Layer</td><td>依赖、Scope、并发、错误类型和清理路径显式；Location 服务可按目录隔离。</td><td>学习曲线较高，迁移期间 V1 Promise/ALS 与 Effect 边界需要 Bridge。</td></tr>
+    <tr><td>Event + Projector</td><td>输入、模型流和工具结果可审计、可回放；读模型与日志同事务。</td><td>事件 Schema、版本、投影兼容和双写迁移都需要严格治理。</td></tr>
+    <tr><td>双 LLM Runtime</td><td>AI SDK 保持广泛 Provider 兼容，Native Core 获得更强类型与协议复用。</td><td>Native 仍受实验开关和 Provider/认证条件限制，行为一致性需要持续测试。</td></tr>
+    <tr><td>工具叶子授权</td><td>即使目录过滤失误，最终副作用仍经过权限门；同名工具热替换可检测 stale call。</td><td>权限、路径规范化和输出保留规则分散在工具实现，需要一致的审查纪律。</td></tr>
+  </tbody>
+</table>
+
+<p><b>V2 尚未完成的能力。</b>源码明确标记了若干缺口：Session 执行所有权仍是单进程本地的，尚未实现集群租约；崩溃后自动恢复 provider work 仍需单独设计；durable busy/retry/idle 状态、完整的重试/重复调用上限、MCP/Plugin/结构化输出工具物化、进度事件与后处理仍在推进。<code>session.compact</code>、<code>wait</code>、<code>shell</code> 和 <code>skill</code> 的部分 V2 API 当前会返回 unavailable。因而 1.17.11 应被理解为“可运行的 V2 核心切片 + 完整 V1 产品链路”，而不是 V2 已全面替代 V1。</p>
+
+<p><b>安全边界。</b>高风险面主要包括未认证的网络监听、外部 Plugin 任意代码、MCP Server、shell/文件写入以及远端 Workspace 代理。现有防线包括 Basic Auth、CORS、目录/Location 隔离、Permission allow/ask/deny、工具输入 Schema、外部目录检查、受控输出路径和实例 Scope 清理。部署到非环回地址时，应强制设置 Server Password，并只加载可信 Plugin/MCP 配置。</p>
+
+<h2>13. 专有名词与关键概念说明</h2>
+
+<table>
+  <colgroup><col width="190"/><col width="710"/></colgroup>
+  <thead><tr><th background-color="light-gray">术语</th><th background-color="light-gray">在本项目中的含义</th></tr></thead>
+  <tbody>
+    <tr><td>Turborepo</td><td>JavaScript/TypeScript Monorepo 任务编排器。它根据包依赖和任务图安排 build/typecheck/test，并可复用缓存；不参与 OpenCode 的线上请求处理。</td></tr>
+    <tr><td>Bun Workspace</td><td>Bun 提供的多包依赖管理与脚本运行机制。根 <code>package.json</code> 的 workspaces 让各包用 <code>workspace:*</code> 引用本仓库版本。</td></tr>
+    <tr><td>Effect</td><td>TypeScript 的类型化副作用运行时。OpenCode 用 Effect 描述依赖注入、并发 Fiber、Stream、Scope 清理、重试和可区分错误。</td></tr>
+    <tr><td>Effect Layer</td><td>服务依赖图和生命周期容器。Layer 构建一次服务并提供给 Handler/Runner；Location Layer 则为每个目录创建隔离的能力集合。</td></tr>
+    <tr><td>Effect Schema</td><td>同时用于 TypeScript 类型、运行时校验、编码/解码和 OpenAPI Schema 的统一模型，降低“类型声明正确但网络数据错误”的风险。</td></tr>
+    <tr><td>OpenAPI</td><td>描述 HTTP 路径、参数、请求、响应和错误的标准。OpenCode 从 HttpApi/Protocol Schema 生成 OpenAPI，再生成 SDK。</td></tr>
+    <tr><td>SSE</td><td>Server-Sent Events，服务器到客户端的单向长连接文本流。OpenCode 用它推送 Session、Message、Permission、MCP 和状态变化。</td></tr>
+    <tr><td>WebSocket</td><td>双向长连接。PTY 需要客户端持续发送输入、服务端持续返回终端输出，因此使用 WebSocket；部分 Provider Transport 也可用它。</td></tr>
+    <tr><td>PTY</td><td>Pseudo Terminal，伪终端。它让 shell 进程拥有类似真实终端的交互行为，而不是一次性命令的 stdout/stderr。</td></tr>
+    <tr><td>MCP</td><td>Model Context Protocol。它规定 Agent 客户端如何连接外部工具、Prompt 和资源服务；OpenCode 支持本地 stdio 与远端 HTTP/SSE，并处理 OAuth。</td></tr>
+    <tr><td>ACP</td><td>Agent Client Protocol。用于编辑器或宿主与编码 Agent 交互；OpenCode 可作为 ACP Server 暴露会话能力。</td></tr>
+    <tr><td>LSP</td><td>Language Server Protocol。语言服务器提供诊断、符号和代码智能；OpenCode 将其能力作为本地开发上下文或工具使用。</td></tr>
+    <tr><td>AI SDK</td><td>Vercel 的模型调用 SDK。1.17.11 的 V1 默认用它适配大量 Provider，再将事件转成统一 LLMEvent。</td></tr>
+    <tr><td>LLMEvent</td><td>OpenCode 内部的 Provider 无关事件协议，统一文本、推理、工具、用量、结束原因和错误，使 Session 层不依赖某家 API 的流格式。</td></tr>
+    <tr><td>Provider Facade</td><td>原生 LLM Core 中配置认证、Endpoint 与产品差异的轻量门面；模型选择后携带可执行 Route。</td></tr>
+    <tr><td>Event Sourcing</td><td>以事件作为状态变更依据。OpenCode V2 保存 durable event，并由 Projector 构造 Session 等查询表；并非所有旧模块都已完全事件溯源化。</td></tr>
+    <tr><td>Projector</td><td>把事件确定性写入读模型的函数。它与 durable event 在同一 SQLite 事务中提交。</td></tr>
+    <tr><td>Drizzle ORM</td><td>TypeScript SQL Schema/查询层。OpenCode 用它声明 SQLite 表、索引、外键与类型化查询。</td></tr>
+    <tr><td>SQLite WAL</td><td>Write-Ahead Logging 模式。写入先进入 WAL 文件，读取可继续访问稳定快照，适合本地多并发读和单写者模式。</td></tr>
+    <tr><td>Location / Instance</td><td>某个目录/Workspace 对应的运行环境边界。配置、Plugin、MCP、工具、LSP 和文件系统状态不应在无关目录间泄漏。</td></tr>
+    <tr><td>System Context Epoch</td><td>一代已被模型接纳的系统上下文基线及其结构化快照。环境变化时生成有顺序的更新，压缩或回退时可重建一致上下文。</td></tr>
+    <tr><td>steer / queue</td><td>V2 Prompt 的两种投递语义：steer 在下一安全轮次边界注入方向；queue 等当前任务趋于空闲后逐条处理。</td></tr>
+    <tr><td>Compaction</td><td>把较早会话压缩为摘要，减少上下文 token，同时保留后续消息和必要的系统更新。</td></tr>
+    <tr><td>Snapshot / Patch</td><td>模型轮次前后的文件状态快照及差异，用于展示改动、生成摘要、回退会话与追踪副作用。</td></tr>
+    <tr><td>Worktree</td><td>Git 工作树。一个仓库可有多个独立工作目录；OpenCode 用它隔离并行 Workspace，同时保留共同仓库历史。</td></tr>
+  </tbody>
+</table>
+
+<h2>14. 关键源码索引</h2>
+
+<table>
+  <colgroup><col width="430"/><col width="470"/></colgroup>
+  <thead><tr><th background-color="light-gray">源码</th><th background-color="light-gray">阅读重点</th></tr></thead>
+  <tbody>
+    <tr><td><code>packages/opencode/src/index.ts</code></td><td>CLI 命令注册、全局运行标识与错误出口。</td></tr>
+    <tr><td><code>packages/opencode/src/server/server.ts</code></td><td>Node HTTP Listener、端口回退、Scope 与强制关闭。</td></tr>
+    <tr><td><code>packages/opencode/src/server/routes/instance/httpapi/server.ts</code></td><td>V1/V2 路由合并、中间件、LayerNode 应用图。</td></tr>
+    <tr><td><code>packages/opencode/src/project/instance-store.ts</code></td><td>按目录去重启动、Reload/Dispose 与实例事件。</td></tr>
+    <tr><td><code>packages/opencode/src/session/prompt.ts</code></td><td>V1 Agent 主循环、结束条件、压缩与工具续跑。</td></tr>
+    <tr><td><code>packages/opencode/src/session/processor.ts</code></td><td>LLMEvent 消费、消息/工具状态、重试、Snapshot/Patch。</td></tr>
+    <tr><td><code>packages/opencode/src/session/llm.ts</code></td><td>AI SDK 默认路径、Native Gate、统一事件适配。</td></tr>
+    <tr><td><code>packages/core/src/session.ts</code></td><td>V2 Session API、Prompt 幂等接纳、resume/interrupt/revert。</td></tr>
+    <tr><td><code>packages/core/src/session/input.ts</code></td><td>session_input 生命周期、steer/queue 提升算法。</td></tr>
+    <tr><td><code>packages/core/src/session/run-coordinator.ts</code></td><td>同 Session 串行、跨 Session 并行、wake 合并。</td></tr>
+    <tr><td><code>packages/core/src/session/runner/llm.ts</code></td><td>V2 每轮一次模型调用、工具并发结算、显式续跑与压缩。</td></tr>
+    <tr><td><code>packages/core/src/event.ts</code></td><td>Durable Event、原子 Projector、历史 + 实时 Stream。</td></tr>
+    <tr><td><code>packages/core/src/session/projector.ts</code></td><td>Session 事件到 SQLite 读模型的映射。</td></tr>
+    <tr><td><code>packages/core/src/location-layer.ts</code></td><td>Location 级服务图、工具/权限/Runner 的生命周期。</td></tr>
+    <tr><td><code>packages/core/src/tool/registry.ts</code></td><td>规范化工具注册、物化、stale call 与输出限界。</td></tr>
+    <tr><td><code>packages/core/src/permission.ts</code></td><td>V2 权限规则、等待/回复、项目级永久许可。</td></tr>
+    <tr><td><code>packages/llm/src/route/*</code></td><td>Protocol、Endpoint、Auth、Framing、Transport 与 Executor。</td></tr>
+    <tr><td><code>packages/opencode/src/mcp/index.ts</code></td><td>stdio/HTTP/SSE Transport、OAuth、Catalog 与生命周期。</td></tr>
+    <tr><td><code>packages/opencode/src/plugin/index.ts</code></td><td>内置/外部 Plugin、Hook 顺序与销毁。</td></tr>
+    <tr><td><code>packages/app/src/context/server-sdk.tsx</code></td><td>SSE 重连、心跳、事件合并与 Solid 更新节流。</td></tr>
+  </tbody>
+</table>
+
+<h2>15. 总结</h2>
+
+<p>OpenCode 1.17.11 的核心竞争力来自“执行系统”而非单一模型：它把多客户端、工作区定位、模型协议、Agent 循环、工具副作用、权限确认、事件同步和持久化组织成明确边界。V1 已具备完整产品体验；V2 正把关键状态从内存循环迁移到 durable input、per-Session coordinator、原子事件投影和 Location-scoped Runner。理解这一点，就能解释为何 OpenCode 既能像本地 CLI 一样直接操作仓库，又能以 Server/SDK/ACP 方式被其他界面和宿主复用。</p>
+
+<p>从工程演进角度看，最重要的方向是继续消除双写和双工具模型，补齐 V2 的崩溃恢复、集群所有权、MCP/Plugin 工具注册与 durable 状态，再让现有客户端逐步切换到 <code>/api/*</code>。在此之前，评估行为或排查问题时应先确认请求走的是 V1 还是 V2，模型走的是 AI SDK 还是 Native Runtime，以及副作用发生在哪个 Instance/Location 中。</p>

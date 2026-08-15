@@ -1,0 +1,29 @@
+<p><b>版本：</b>OpenWork 0.18.13　　<b>分析对象：</b>源码仓库　　<b>分析日期：</b>2026-08-15</p>
+
+<callout emoji="💡" background-color="light-blue" border-color="blue">
+  <p><b>核心结论：</b>OpenWork 本身不是新的 Agent 推理引擎。它以 OpenCode 为真正的会话、模型与工具执行内核，在外层提供 React 工作台、Electron 桌面能力、OpenWork Server 治理 API，以及可选的 Den 云控制面。其关键设计是“本地执行、统一代理、配置注入、事件收敛、云端分发”。</p>
+</callout>
+
+<h1>1. 架构总览</h1>
+
+<p>OpenWork 采用 pnpm workspace 与 Turborepo 组织多应用、多包代码。开源本地核心由 <code>apps/app</code>、<code>apps/desktop</code>、<code>apps/server</code> 组成；企业与云能力集中在 <code>ee/</code>。桌面形态下，Electron 主进程在本机嵌入启动 OpenWork Server，并由该服务器拉起受管 OpenCode sidecar。React 渲染进程只通过 HTTP/SSE 与受限 IPC 访问能力，不直接承担 Agent 执行。</p>
+
+<table>
+  <colgroup><col width="150"/><col width="185"/><col width="360"/></colgroup>
+  <thead><tr><th background-color="light-gray">层级</th><th background-color="light-gray">主要实现</th><th background-color="light-gray">职责边界</th></tr></thead>
+  <tbody>
+    <tr><td><b>交互层</b></td><td>React 19、Vite、TanStack Query、Zustand</td><td>工作区、会话、消息流、权限确认、文件与扩展管理；不直接执行模型或工具。</td></tr>
+    <tr><td><b>桌面宿主层</b></td><td>Electron 35、Preload IPC、node-pty</td><td>窗口、终端、系统权限、深链、更新、浏览器面板，以及本地服务生命周期。</td></tr>
+    <tr><td><b>本地治理层</b></td><td>OpenWork Server、Node HTTP/Bun、SQLite</td><td>工作区注册、鉴权、文件 API、配置与扩展管理、审计、审批、OpenCode 代理。</td></tr>
+    <tr><td><b>执行引擎层</b></td><td>OpenCode Server、OpenCode SDK</td><td>Agent 循环、模型调用、会话持久化、工具/MCP 执行、权限请求与流式事件。</td></tr>
+    <tr><td><b>云控制面（可选）</b></td><td>Den Web/API、Hono、Better Auth、Drizzle/MySQL</td><td>组织/团队、策略、市场、连接、远程能力、云 Worker 与推理路由。</td></tr>
+  </tbody>
+</table>
+
+<h2>1.1 系统定位</h2>
+
+<p>从调用关系看，OpenWork Server 是产品边界，OpenCode 是执行边界。客户端永远优先消费 OpenWork Server 暴露的工作区级 API；需要模型、会话或工具功能时，再经 <code>/workspace/:id/opencode/*</code> 或挂载式 <code>/opencode</code> 代理进入 OpenCode。这样既复用 OpenCode 的完整能力，又能在外层增加 token scope、工作区隔离、审计、审批、远程访问和云端配置同步。</p>
+
+<h2>1.2 总体架构图</h2>
+
+<p>下图同时展示桌面本地链路、扩展执行链路与可选 Den 云链路。实线表示主要运行时调用，虚线表示配置/同步或可选连接。</p>

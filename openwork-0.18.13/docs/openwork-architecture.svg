@@ -1,0 +1,381 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">OpenWork 0.18.13 运行时架构</title>
+  <desc id="desc">以本地数据面为主体、Den 可选云控制面为右侧独立区域，强调 OpenWork 是 OpenCode 外层产品控制面，OpenCode 才是真正执行引擎。</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07111F"/>
+      <stop offset="0.55" stop-color="#0A1426"/>
+      <stop offset="1" stop-color="#10142B"/>
+    </linearGradient>
+    <linearGradient id="engine" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0D3A48"/>
+      <stop offset="0.52" stop-color="#102E43"/>
+      <stop offset="1" stop-color="#232454"/>
+    </linearGradient>
+    <linearGradient id="cloud" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#161B3C"/>
+      <stop offset="1" stop-color="#0C1830"/>
+    </linearGradient>
+    <style>
+      .sans { font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; }
+      .title { font-size: 32px; font-weight: 700; fill: #F6FAFF; letter-spacing: 1px; }
+      .subtitle { font-size: 14px; fill: #91A4C2; }
+      .zone { font-size: 18px; font-weight: 700; fill: #EAF2FF; }
+      .card-title { font-size: 20px; font-weight: 700; fill: #F7FBFF; }
+      .card-sub { font-size: 13px; fill: #9FB0C9; }
+      .body { font-size: 14px; fill: #C8D5E7; }
+      .tiny { font-size: 12px; fill: #9CB0CB; }
+      .mono { font-family: "SFMono-Regular", Consolas, monospace; font-size: 12px; fill: #AFC4DC; }
+      .flow { fill: none; stroke: #58A6FF; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+      .sync { fill: none; stroke: #A78BFA; stroke-width: 2; stroke-dasharray: 8 7; stroke-linecap: round; stroke-linejoin: round; }
+      .exec { fill: none; stroke: #35D0BA; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+      .amber { fill: none; stroke: #F4B860; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1600" height="1000" fill="url(#bg)"/>
+  <circle cx="1450" cy="80" r="160" fill="#7357D8" opacity="0.07"/>
+  <circle cx="150" cy="930" r="210" fill="#1CD6B4" opacity="0.05"/>
+  <path d="M0 118 H1600" stroke="#30415C" stroke-width="1" opacity="0.65"/>
+
+  <!-- Header -->
+  <g class="sans">
+    <circle cx="48" cy="52" r="17" fill="#20D6B5" opacity="0.16"/>
+    <path d="M39 52 L47 60 L59 42" fill="none" stroke="#3BE0C3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="78" y="56" class="title">OpenWork 0.18.13 · 运行时架构</text>
+    <text x="80" y="84" class="subtitle">产品控制面包裹执行引擎；会话、权限与体验由 OpenWork 编排，Agent loop 与工具调用由 OpenCode 执行</text>
+
+    <rect x="850" y="36" width="312" height="48" rx="24" fill="#17243A" stroke="#4A6485"/>
+    <circle cx="878" cy="60" r="7" fill="#8EA4C2"/>
+    <text x="896" y="65" font-size="14" font-weight="700" fill="#D8E5F6">OpenWork · 外层产品控制面</text>
+    <path d="M1164 60 H1192" stroke="#516784" stroke-width="2"/>
+    <polygon points="1192,60 1184,55 1184,65" fill="#516784"/>
+    <rect x="1202" y="36" width="316" height="48" rx="24" fill="#0B3A44" stroke="#28CDB3"/>
+    <circle cx="1230" cy="60" r="8" fill="#35D0BA"/>
+    <text x="1248" y="65" font-size="14" font-weight="700" fill="#DBFFF8">OpenCode · 真正执行引擎</text>
+  </g>
+
+  <!-- Main local data-plane outline -->
+  <rect x="180" y="145" width="980" height="715" rx="34" fill="#0B1728" stroke="#314968" stroke-width="2"/>
+  <path d="M180 205 V177 Q180 145 212 145 H300" fill="none" stroke="#35D0BA" stroke-width="4"/>
+  <path d="M1040 145 H1128 Q1160 145 1160 177 V225" fill="none" stroke="#586E92" stroke-width="2"/>
+  <g class="sans">
+    <rect x="206" y="162" width="202" height="34" rx="17" fill="#12313D" stroke="#24596A"/>
+    <circle cx="229" cy="179" r="6" fill="#35D0BA"/>
+    <text x="246" y="185" class="zone">本地数据面</text>
+    <text x="362" y="184" class="tiny" fill="#72E4D0">主体</text>
+    <text x="948" y="178" class="tiny">OpenWork 产品控制边界</text>
+  </g>
+
+  <!-- User entry -->
+  <g class="sans">
+    <circle cx="72" cy="284" r="34" fill="#16253B" stroke="#50729C" stroke-width="2"/>
+    <circle cx="72" cy="274" r="9" fill="#BFD0E7"/>
+    <path d="M54 303 Q72 286 90 303" fill="none" stroke="#BFD0E7" stroke-width="5" stroke-linecap="round"/>
+    <text x="72" y="335" font-size="14" font-weight="700" fill="#F1F6FF" text-anchor="middle">用户</text>
+    <text x="72" y="353" class="tiny" text-anchor="middle">本地交互</text>
+  </g>
+  <path d="M108 284 H215" class="flow"/>
+  <polygon points="228,284 216,277 216,291" fill="#58A6FF"/>
+  <text x="129" y="273" class="sans tiny">任务 / 审批</text>
+
+  <!-- React Workbench -->
+  <g class="sans">
+    <rect x="230" y="220" width="320" height="165" rx="24" fill="#111F34" stroke="#46698F" stroke-width="1.5"/>
+    <circle cx="270" cy="260" r="21" fill="#173D5A" stroke="#58A6FF"/>
+    <circle cx="270" cy="260" r="5" fill="#72C7FF"/>
+    <ellipse cx="270" cy="260" rx="17" ry="7" fill="none" stroke="#72C7FF" transform="rotate(60 270 260)"/>
+    <ellipse cx="270" cy="260" rx="17" ry="7" fill="none" stroke="#72C7FF" transform="rotate(-60 270 260)"/>
+    <ellipse cx="270" cy="260" rx="17" ry="7" fill="none" stroke="#72C7FF"/>
+    <text x="305" y="256" class="card-title">React Workbench</text>
+    <text x="305" y="278" class="card-sub">面向人的产品工作台</text>
+    <path d="M258 305 H522" stroke="#2B4260"/>
+    <circle cx="270" cy="327" r="4" fill="#58A6FF"/>
+    <text x="284" y="332" class="body">会话与事件时间线</text>
+    <circle cx="270" cy="353" r="4" fill="#58A6FF"/>
+    <text x="284" y="358" class="body">权限 / 文件 / 扩展入口</text>
+  </g>
+
+  <!-- Electron Shell -->
+  <g class="sans">
+    <rect x="230" y="440" width="320" height="150" rx="24" fill="#151B35" stroke="#6B62A7" stroke-width="1.5"/>
+    <circle cx="270" cy="480" r="21" fill="#2D2452" stroke="#A78BFA"/>
+    <rect x="260" y="470" width="20" height="17" rx="3" fill="none" stroke="#C4B5FD" stroke-width="2"/>
+    <path d="M260 476 H280" stroke="#C4B5FD" stroke-width="2"/>
+    <circle cx="264" cy="473" r="1.3" fill="#C4B5FD"/>
+    <text x="305" y="476" class="card-title">Electron Shell</text>
+    <text x="305" y="498" class="card-sub">桌面宿主与系统桥</text>
+    <path d="M258 521 H522" stroke="#343559"/>
+    <text x="260" y="547" class="body">窗口 · IPC · 终端 · 系统能力</text>
+    <text x="260" y="571" class="tiny">启动、重启与回收本地服务 / sidecar</text>
+  </g>
+
+  <!-- OpenWork Server -->
+  <g class="sans">
+    <rect x="620" y="220" width="490" height="240" rx="28" fill="#101F32" stroke="#4B7196" stroke-width="1.8"/>
+    <path d="M620 252 Q620 220 652 220 H780" fill="none" stroke="#58A6FF" stroke-width="3"/>
+    <circle cx="664" cy="267" r="22" fill="#183953" stroke="#58A6FF"/>
+    <path d="M654 267 H674 M664 257 V277" stroke="#A8DBFF" stroke-width="2.4" stroke-linecap="round"/>
+    <text x="700" y="262" class="card-title">OpenWork Server</text>
+    <text x="700" y="286" class="card-sub">产品控制面 · HTTP API / 受控代理</text>
+    <rect x="954" y="246" width="128" height="31" rx="15" fill="#1A3347" stroke="#396987"/>
+    <text x="1018" y="266" class="tiny" text-anchor="middle" fill="#9ED7FF">Auth + Workspace</text>
+
+    <rect x="650" y="316" width="132" height="48" rx="16" fill="#152B40"/>
+    <circle cx="672" cy="340" r="7" fill="#58A6FF" opacity="0.9"/>
+    <text x="691" y="344" class="body">鉴权 / 工作区</text>
+    <rect x="796" y="316" width="132" height="48" rx="16" fill="#152B40"/>
+    <circle cx="818" cy="340" r="7" fill="#35D0BA" opacity="0.9"/>
+    <text x="837" y="344" class="body">文件 API</text>
+    <rect x="942" y="316" width="140" height="48" rx="16" fill="#152B40"/>
+    <circle cx="964" cy="340" r="7" fill="#F4B860" opacity="0.9"/>
+    <text x="983" y="344" class="body">配置 / 审计</text>
+
+    <rect x="650" y="378" width="205" height="50" rx="17" fill="#142A3D" stroke="#284B67"/>
+    <text x="752" y="399" class="body" text-anchor="middle">审批与权限守门</text>
+    <text x="752" y="417" class="tiny" text-anchor="middle">owner / editor / viewer</text>
+    <rect x="871" y="378" width="211" height="50" rx="17" fill="#133641" stroke="#237565"/>
+    <text x="977" y="399" class="body" text-anchor="middle" fill="#D9FFF8">OpenCode 代理 / SDK</text>
+    <text x="977" y="417" class="tiny" text-anchor="middle" fill="#7BE6D3">流式透传 + 目录绑定</text>
+  </g>
+
+  <!-- React -> Server: HTTP + SSE -->
+  <path d="M550 285 H590 V245 H607" class="flow"/>
+  <polygon points="620,245 607,238 607,252" fill="#58A6FF"/>
+  <rect x="557" y="257" width="93" height="25" rx="12" fill="#0D2135" stroke="#335B7B"/>
+  <text x="603" y="274" class="sans tiny" text-anchor="middle" fill="#A8D8FF">HTTP / SSE</text>
+  <path d="M550 316 H590 V342 H607" class="flow" opacity="0.55"/>
+  <polygon points="620,342 607,335 607,349" fill="#58A6FF" opacity="0.75"/>
+  <text x="557" y="333" class="sans tiny">命令</text>
+
+  <!-- React <-> Electron IPC -->
+  <path d="M390 385 V428" fill="none" stroke="#A78BFA" stroke-width="2"/>
+  <polygon points="390,440 383,428 397,428" fill="#A78BFA"/>
+  <rect x="404" y="401" width="47" height="24" rx="12" fill="#231F45"/>
+  <text x="427" y="418" class="sans tiny" text-anchor="middle" fill="#C4B5FD">IPC</text>
+
+  <!-- Electron lifecycle -> local services -->
+  <path d="M550 515 H588 V425 H607" fill="none" stroke="#A78BFA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="620,425 607,418 607,432" fill="#A78BFA"/>
+  <text x="565" y="496" class="sans tiny" fill="#C4B5FD" transform="rotate(-90 565 496)">生命周期 / IPC</text>
+
+  <!-- OpenCode engine, deliberately non-card-like -->
+  <g class="sans">
+    <circle cx="872" cy="608" r="168" fill="#1AD2B5" opacity="0.045"/>
+    <circle cx="872" cy="608" r="144" fill="none" stroke="#2AD9BE" opacity="0.12"/>
+    <polygon points="645,510 1085,510 1110,535 1110,675 1085,700 645,700 620,675 620,535" fill="url(#engine)" stroke="#35D0BA" stroke-width="2.6"/>
+    <path d="M644 510 H755 M975 700 H1086" stroke="#A78BFA" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="677" cy="558" r="25" fill="#0A474B" stroke="#35D0BA" stroke-width="2"/>
+    <path d="M664 558 L675 569 L691 546" fill="none" stroke="#B9FFF3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="717" y="554" font-size="27" font-weight="800" fill="#F2FFFC">受管 OpenCode sidecar</text>
+    <text x="718" y="582" font-size="14" fill="#73E6D2">真正执行边界 · OpenWork 启动、托管与代理</text>
+    <path d="M654 605 H1076" stroke="#2C6A70"/>
+    <circle cx="681" cy="636" r="6" fill="#35D0BA"/>
+    <text x="699" y="641" class="body">Agent loop</text>
+    <circle cx="807" cy="636" r="6" fill="#58A6FF"/>
+    <text x="825" y="641" class="body">会话</text>
+    <circle cx="902" cy="636" r="6" fill="#A78BFA"/>
+    <text x="920" y="641" class="body">模型</text>
+    <circle cx="997" cy="636" r="6" fill="#F4B860"/>
+    <text x="1015" y="641" class="body">工具 / MCP</text>
+    <text x="677" y="673" class="tiny" fill="#91BEB9">OpenCode SDK · session/event/provider/tool/permission</text>
+  </g>
+
+  <!-- Server -> OpenCode controlled proxy -->
+  <path d="M865 460 V497" class="exec"/>
+  <polygon points="865,510 858,497 872,497" fill="#35D0BA"/>
+  <rect x="883" y="468" width="205" height="28" rx="14" fill="#0A2C35" stroke="#247B70"/>
+  <text x="985" y="487" class="sans tiny" text-anchor="middle" fill="#B7FFF2">受控代理 / SDK</text>
+  <text x="985" y="504" class="sans mono" text-anchor="middle">x-opencode-directory</text>
+
+  <!-- Local resources: workspace -->
+  <g class="sans">
+    <path d="M230 678 Q230 655 253 655 H333 L355 674 H527 Q550 674 550 697 V812 Q550 832 530 832 H250 Q230 832 230 812 Z" fill="#111F2E" stroke="#527392" stroke-width="1.6"/>
+    <path d="M230 688 H550" stroke="#527392"/>
+    <circle cx="268" cy="724" r="19" fill="#1A3851"/>
+    <path d="M257 714 H269 L274 719 H281 V734 H257 Z" fill="none" stroke="#8ED2FF" stroke-width="2" stroke-linejoin="round"/>
+    <text x="302" y="720" class="card-title">Workspace</text>
+    <text x="302" y="744" class="card-sub">本地文件与可移植行为</text>
+    <text x="260" y="780" class="mono">files / opencode.json</text>
+    <text x="260" y="806" class="mono">.opencode/skills · commands</text>
+  </g>
+
+  <!-- OpenCode -> Workspace -->
+  <path d="M620 628 H582 V730 H563" class="exec"/>
+  <polygon points="550,730 563,723 563,737" fill="#35D0BA"/>
+  <text x="574" y="690" class="sans tiny" fill="#72E4D0" transform="rotate(-90 574 690)">文件 / 工具执行</text>
+
+  <!-- Runtime state + config -->
+  <g class="sans">
+    <rect x="590" y="742" width="286" height="90" rx="23" fill="#201D2A" stroke="#B78A48" stroke-width="1.5"/>
+    <ellipse cx="625" cy="767" rx="17" ry="7" fill="#4A3827" stroke="#F4B860"/>
+    <path d="M608 767 V790 M642 767 V790" stroke="#F4B860"/>
+    <path d="M608 790 Q625 803 642 790" fill="#4A3827" stroke="#F4B860"/>
+    <text x="658" y="769" font-size="16" font-weight="700" fill="#FFF5E3">runtime.sqlite</text>
+    <text x="658" y="791" class="tiny">运行时状态真源</text>
+    <text x="608" y="811" class="mono">atomic temp + rename</text>
+    <text x="608" y="826" class="mono">→ runtime-opencode-config.json</text>
+  </g>
+  <path d="M735 742 V714" stroke="#F4B860" stroke-width="2.2" stroke-dasharray="7 6"/>
+  <polygon points="735,700 728,714 742,714" fill="#F4B860"/>
+  <rect x="752" y="706" width="136" height="25" rx="12" fill="#2A231B"/>
+  <text x="820" y="723" class="sans mono" text-anchor="middle" fill="#FFD997">OPENCODE_CONFIG</text>
+
+  <!-- Model and MCP endpoints -->
+  <g class="sans">
+    <rect x="902" y="748" width="96" height="80" rx="22" fill="#25203A" stroke="#8F7AE0"/>
+    <circle cx="950" cy="773" r="11" fill="#A78BFA" opacity="0.18"/>
+    <path d="M942 773 H958 M950 765 V781" stroke="#C4B5FD" stroke-width="2" stroke-linecap="round"/>
+    <text x="950" y="806" class="body" text-anchor="middle">模型提供商</text>
+    <text x="950" y="821" font-size="10" fill="#9B90CB" text-anchor="middle">Direct / Gateway</text>
+
+    <rect x="1014" y="748" width="126" height="80" rx="22" fill="#0F2D34" stroke="#32A997"/>
+    <circle cx="1047" cy="775" r="9" fill="none" stroke="#57E2CA" stroke-width="2"/>
+    <circle cx="1069" cy="775" r="9" fill="none" stroke="#57E2CA" stroke-width="2"/>
+    <path d="M1056 775 H1060" stroke="#57E2CA" stroke-width="2"/>
+    <text x="1077" y="807" class="body" text-anchor="middle">Local / Remote MCP</text>
+    <text x="1077" y="822" font-size="10" fill="#72B9AE" text-anchor="middle">tools / resources</text>
+  </g>
+  <path d="M915 700 V735 H950" class="amber"/>
+  <polygon points="950,748 943,735 957,735" fill="#F4B860"/>
+  <path d="M1010 700 V730 H1077 V735" class="exec"/>
+  <polygon points="1077,748 1070,735 1084,735" fill="#35D0BA"/>
+  <text x="936" y="720" class="sans tiny" fill="#FFD08A">推理调用</text>
+  <text x="1021" y="721" class="sans tiny" fill="#72E4D0">MCP tools</text>
+
+  <!-- Remote client entry to any OpenWork Server -->
+  <g class="sans">
+    <rect x="20" y="640" width="140" height="82" rx="22" fill="#111F35" stroke="#56759D"/>
+    <circle cx="48" cy="674" r="15" fill="#1C3D5A"/>
+    <path d="M40 671 H56 V680 H40 Z M44 683 H52" fill="none" stroke="#9FD7FF" stroke-width="2" stroke-linejoin="round"/>
+    <text x="70" y="671" font-size="14" font-weight="700" fill="#EDF5FF">远程客户端</text>
+    <text x="70" y="691" class="tiny">Web / Desktop</text>
+    <text x="70" y="708" class="tiny">token + URL</text>
+  </g>
+  <path d="M160 681 H198 V618 H590 V444 H607" class="flow" opacity="0.9"/>
+  <polygon points="620,444 607,437 607,451" fill="#58A6FF"/>
+  <text x="202" y="607" class="sans tiny" fill="#9FD7FF">远程连接 OpenWork Server</text>
+
+  <!-- Cloud control-plane outline -->
+  <rect x="1185" y="145" width="355" height="715" rx="34" fill="url(#cloud)" stroke="#5A4E97" stroke-width="2"/>
+  <path d="M1185 230 V177 Q1185 145 1217 145 H1305" fill="none" stroke="#A78BFA" stroke-width="4"/>
+  <g class="sans">
+    <rect x="1208" y="162" width="248" height="34" rx="17" fill="#2C2453" stroke="#6D5CAD"/>
+    <circle cx="1232" cy="179" r="6" fill="#A78BFA"/>
+    <text x="1249" y="185" class="zone">可选 Den 云控制面</text>
+  </g>
+
+  <!-- External MCP clients, placed above cloud to show independent entry -->
+  <g class="sans">
+    <rect x="1196" y="91" width="333" height="42" rx="21" fill="#171B37" stroke="#63589A"/>
+    <circle cx="1221" cy="112" r="7" fill="#A78BFA"/>
+    <text x="1238" y="117" font-size="13" font-weight="700" fill="#EEE9FF">外部 MCP 客户端</text>
+    <text x="1373" y="117" class="tiny">Codex · Claude · Cursor</text>
+  </g>
+
+  <!-- Den Web/API -->
+  <g class="sans">
+    <rect x="1210" y="220" width="305" height="150" rx="25" fill="#211E42" stroke="#7D68C5" stroke-width="1.5"/>
+    <circle cx="1250" cy="260" r="20" fill="#392E6A" stroke="#A78BFA"/>
+    <path d="M1241 267 Q1250 245 1259 267 M1244 258 H1256" fill="none" stroke="#E1D8FF" stroke-width="2" stroke-linecap="round"/>
+    <text x="1283" y="256" class="card-title">Den Web / API</text>
+    <text x="1283" y="278" class="card-sub">组织级控制与能力目录</text>
+    <path d="M1238 300 H1487" stroke="#453B72"/>
+    <text x="1239" y="327" class="body">组织 / 团队 / 策略</text>
+    <text x="1376" y="327" class="body">市场 / 连接</text>
+    <text x="1239" y="351" class="tiny">成员可见性 · 桌面策略 · 发布分配</text>
+  </g>
+
+  <!-- /mcp/agent -->
+  <g class="sans">
+    <rect x="1210" y="405" width="305" height="118" rx="25" fill="#142A45" stroke="#4C86BE" stroke-width="1.7"/>
+    <rect x="1236" y="426" width="128" height="28" rx="14" fill="#173D5B"/>
+    <text x="1300" y="445" class="mono" text-anchor="middle" fill="#BFE3FF">/mcp/agent</text>
+    <text x="1238" y="483" class="body" fill="#EAF5FF">search_capabilities</text>
+    <text x="1238" y="506" class="body" fill="#EAF5FF">execute_capability</text>
+    <circle cx="1476" cy="468" r="19" fill="#1C4B62"/>
+    <path d="M1468 468 H1484 M1476 460 V476" stroke="#8EDAFF" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- External clients -> /mcp/agent -->
+  <path d="M1518 112 H1531 V464 H1528" class="flow"/>
+  <polygon points="1515,464 1528,457 1528,471" fill="#58A6FF"/>
+  <text x="1520" y="280" class="sans tiny" fill="#9FD7FF" transform="rotate(-90 1520 280)">OAuth · MCP</text>
+
+  <!-- Cloud execution services -->
+  <g class="sans">
+    <rect x="1210" y="572" width="147" height="122" rx="23" fill="#122C38" stroke="#348F83"/>
+    <circle cx="1238" cy="601" r="13" fill="#164B49"/>
+    <path d="M1231 601 H1245 M1238 594 V608" stroke="#76E4D1" stroke-width="2"/>
+    <text x="1260" y="598" font-size="14" font-weight="700" fill="#E7FFFA">云 Worker</text>
+    <text x="1228" y="632" class="body">远程 OpenWork</text>
+    <text x="1228" y="653" class="body">Server</text>
+    <text x="1228" y="678" class="tiny">隔离运行 / 远程工作区</text>
+
+    <rect x="1370" y="572" width="145" height="122" rx="23" fill="#30251E" stroke="#B38243"/>
+    <circle cx="1398" cy="601" r="13" fill="#513922"/>
+    <path d="M1391 602 L1397 608 L1406 594" fill="none" stroke="#FFD58F" stroke-width="2" stroke-linecap="round"/>
+    <text x="1420" y="597" font-size="14" font-weight="700" fill="#FFF5E6">Inference</text>
+    <text x="1420" y="615" font-size="14" font-weight="700" fill="#FFF5E6">Gateway</text>
+    <text x="1388" y="649" class="body">模型路由 / 配额</text>
+    <text x="1388" y="674" class="tiny">托管凭证与推理</text>
+  </g>
+
+  <!-- External SaaS -->
+  <g class="sans">
+    <rect x="1210" y="744" width="305" height="82" rx="24" fill="#121D31" stroke="#4B617E"/>
+    <circle cx="1242" cy="785" r="17" fill="#1C314B"/>
+    <circle cx="1236" cy="783" r="5" fill="none" stroke="#A9C8E8"/>
+    <circle cx="1248" cy="789" r="5" fill="none" stroke="#A9C8E8"/>
+    <path d="M1240 786 L1244 787" stroke="#A9C8E8"/>
+    <text x="1272" y="779" font-size="16" font-weight="700" fill="#ECF4FF">外部 SaaS / MCP</text>
+    <text x="1272" y="805" class="tiny">Google · Microsoft · Jira · 自定义服务</text>
+  </g>
+
+  <!-- Cloud internal flows -->
+  <path d="M1362 370 V392" class="sync"/>
+  <polygon points="1362,405 1355,392 1369,392" fill="#A78BFA"/>
+  <path d="M1275 523 V559" class="exec"/>
+  <polygon points="1275,572 1268,559 1282,559" fill="#35D0BA"/>
+  <path d="M1450 370 V559" class="sync"/>
+  <polygon points="1450,572 1443,559 1457,559" fill="#A78BFA"/>
+  <path d="M1283 694 V731" class="exec"/>
+  <polygon points="1283,744 1276,731 1290,731" fill="#35D0BA"/>
+  <text x="1294" y="549" class="sans tiny" fill="#72E4D0">能力调度</text>
+
+  <!-- Den -> local runtime config: strategy/capability sync -->
+  <path d="M1210 350 H1173 V718 H1160 V846 H850 V837" class="sync"/>
+  <polygon points="850,828 843,840 857,840" fill="#A78BFA"/>
+  <rect x="930" y="833" width="188" height="25" rx="12" fill="#211D3E"/>
+  <text x="1024" y="850" class="sans tiny" text-anchor="middle" fill="#C4B5FD">策略 / 能力 / 连接同步</text>
+
+  <!-- Local MCP -> Den /mcp/agent -->
+  <path d="M1140 785 H1168 V493 H1197" class="exec"/>
+  <polygon points="1210,493 1197,486 1197,500" fill="#35D0BA"/>
+  <text x="1156" y="643" class="sans tiny" fill="#72E4D0" transform="rotate(-90 1156 643)">OpenCode Remote MCP</text>
+
+  <!-- Model providers -> Inference Gateway optional route -->
+  <path d="M998 785 H1175 V714 H1442 V707" class="amber"/>
+  <polygon points="1442,694 1435,707 1449,707" fill="#F4B860"/>
+  <text x="1218" y="708" class="sans tiny" fill="#FFD08A">可选托管推理</text>
+
+  <!-- Bottom interpretation strip -->
+  <g class="sans">
+    <rect x="180" y="888" width="1360" height="78" rx="26" fill="#0C1728" stroke="#2C3F5B"/>
+    <rect x="202" y="907" width="398" height="40" rx="20" fill="#112132"/>
+    <circle cx="226" cy="927" r="7" fill="#8FA3BE"/>
+    <text x="243" y="932" font-size="13" fill="#D5E1F0">OpenWork 决定“可做什么、如何接入与治理”</text>
+    <rect x="616" y="907" width="370" height="40" rx="20" fill="#0B302F" stroke="#1C5D58"/>
+    <circle cx="640" cy="927" r="7" fill="#35D0BA"/>
+    <text x="657" y="932" font-size="13" font-weight="700" fill="#D9FFF8">OpenCode 决定“怎样推理并真正执行”</text>
+
+    <path d="M1020 923 H1070" class="flow"/>
+    <text x="1080" y="928" class="tiny">实线 = 运行时调用</text>
+    <path d="M1210 923 H1260" class="sync"/>
+    <text x="1270" y="928" class="tiny">虚线 = 配置 / 同步</text>
+    <rect x="1412" y="909" width="49" height="28" rx="14" fill="#173C59" stroke="#58A6FF"/>
+    <text x="1437" y="928" class="tiny" text-anchor="middle" fill="#B9E2FF">SSE</text>
+    <text x="1470" y="928" class="tiny">事件流</text>
+  </g>
+</svg>
