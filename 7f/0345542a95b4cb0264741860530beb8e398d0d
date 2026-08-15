@@ -1,0 +1,30 @@
+openwork-0.18.13/docs/openwork-analysis-intro.xml
+  s_3ab4e7cce93257::t_5c0de6239a5076 1-29
+openwork-0.18.13/docs/openwork-architecture.svg
+  s_3ab4e7cce93257::t_c1b16b47be6341 1-216,219-381
+  s_3ab4e7cce93257::t_4f931b291ba085 217-218
+opencode-1.17.11/docs/opencode-analysis-body.xml
+  s_3ab4e7cce93257::t_f65b40a8820b0f 1-263
+openwork-0.18.13/docs/openwork-analysis-body.xml
+  s_3ab4e7cce93257::t_29660211dbb879 2-168,170-171,202-220,222-225
+  s_3ab4e7cce93257::t_d618dd3724117b 1
+  s_3ab4e7cce93257::t_280271443afaa1 169,172-201,221
+opencode-1.17.11/docs/opencode-analysis-intro.xml
+  s_3ab4e7cce93257::t_645affc9f5c509 1-25
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "7f0345542a95b4cb0264741860530beb8e398d0d",
+  "prompts": {},
+  "sessions": {
+    "s_3ab4e7cce93257": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a00532-0b6a-7431-87c9-f166d98b088c",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "paul.王群 <paul.wangqun@ksher.com>"
+    }
+  }
+}
