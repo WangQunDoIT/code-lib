@@ -1,0 +1,96 @@
+<h2>13. 设计 Code Agent 所需的知识地图</h2>
+<p>从 OpenCode 的实现可以提炼出一个关键认识：Code Agent 不是“会写代码的聊天机器人”，而是以大模型为概率决策器、以工具为执行器、以仓库和会话状态为事实来源、以权限和验证为安全边界的闭环软件系统。真正困难的部分通常不是调用模型 API，而是让“理解任务—选择动作—产生副作用—观察结果—继续或停止”这个循环在并发、失败、重试和上下文变化下仍然正确。</p>
+
+<h3>13.1 先建立正确的系统模型</h3>
+<p>一个最小 Code Agent 可以抽象为：用户输入进入 Session；Context Builder 组装模型可见信息；LLM 产生文本或 Tool Call；Tool Runtime 在受控环境执行；Observation 回写历史；Runner 判断继续、重试、压缩还是结束。外围还必须存在权限、持久化、取消、事件流、日志和评测。模型只负责提出下一步动作，Runner 才拥有循环控制权，Tool Runtime 才拥有真实副作用。</p>
+<p>因此，设计者需要同时理解模型行为、编程环境、状态机、操作系统安全、异步系统和产品交互。只懂 Prompt Engineering 往往能做出 Demo，却很难处理重复提交、并发工具调用、断线续传、路径越界、执行中断和模型上下文过期。</p>
+
+<h3>13.2 知识领域与优先级</h3>
+<p>下面的 P0 表示安全可用的 MVP 就应掌握，P1 表示产品化阶段需要，P2 表示远端、集群或多租户阶段再深入。</p>
+<table>
+  <colgroup><col width="150"/><col width="330"/><col width="390"/><col width="80"/></colgroup>
+  <thead>
+    <tr>
+      <th background-color="light-gray" vertical-align="top"><p>知识领域</p></th>
+      <th background-color="light-gray" vertical-align="top"><p>需要掌握的内容</p></th>
+      <th background-color="light-gray" vertical-align="top"><p>必须能够回答的设计问题</p></th>
+      <th background-color="light-gray" vertical-align="top"><p>优先级</p></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td vertical-align="top"><p>LLM 基础</p></td><td vertical-align="top"><p>Token、角色消息、上下文窗口、Tool Calling、结构化输出、流式事件、Finish Reason、用量与缓存</p></td><td vertical-align="top"><p>模型输入输出的稳定契约是什么？Provider 差异在哪里被吸收？</p></td><td vertical-align="top"><p>P0</p></td></tr>
+    <tr><td vertical-align="top"><p>Agent 循环</p></td><td vertical-align="top"><p>状态机、停止条件、工具结算、续跑、重试、取消、steer/queue、最大步数</p></td><td vertical-align="top"><p>谁决定继续？同一动作怎样避免执行两次？</p></td><td vertical-align="top"><p>P0</p></td></tr>
+    <tr><td vertical-align="top"><p>代码与开发环境</p></td><td vertical-align="top"><p>文件系统、Git、Diff/Patch、Shell、进程、构建测试、包管理器、LSP、工作区</p></td><td vertical-align="top"><p>怎样安全修改，并用仓库自己的反馈证明修改正确？</p></td><td vertical-align="top"><p>P0</p></td></tr>
+    <tr><td vertical-align="top"><p>工具工程</p></td><td vertical-align="top"><p>JSON Schema、参数验证、超时、取消、输出截断、错误语义、MCP、PTY</p></td><td vertical-align="top"><p>模型看到的工具定义与真正执行的能力是否一致？</p></td><td vertical-align="top"><p>P0</p></td></tr>
+    <tr><td vertical-align="top"><p>安全与权限</p></td><td vertical-align="top"><p>最小权限、沙箱、路径规范化、审批、密钥保护、Prompt Injection、副作用分级</p></td><td vertical-align="top"><p>哪一步可以产生什么副作用，由谁授权，如何审计？</p></td><td vertical-align="top"><p>P0</p></td></tr>
+    <tr><td vertical-align="top"><p>上下文工程</p></td><td vertical-align="top"><p>指令层级、仓库索引、动态上下文、Token 预算、压缩、摘要、快照与来源标记</p></td><td vertical-align="top"><p>模型现在应该看见什么？信息是否新鲜、可信且足够？</p></td><td vertical-align="top"><p>P0</p></td></tr>
+    <tr><td vertical-align="top"><p>异步与并发</p></td><td vertical-align="top"><p>Promise/Fiber、队列、背压、锁、SSE、WebSocket、取消传播、同 key 串行</p></td><td vertical-align="top"><p>同一 Session 会不会重入？不同 Session 能否并行？</p></td><td vertical-align="top"><p>P0</p></td></tr>
+    <tr><td vertical-align="top"><p>状态与持久化</p></td><td vertical-align="top"><p>事务、幂等、事件、投影、游标、Snapshot、恢复、历史与实时拼接</p></td><td vertical-align="top"><p>进程在任意一步退出后，系统知道已完成到哪里吗？</p></td><td vertical-align="top"><p>P1</p></td></tr>
+    <tr><td vertical-align="top"><p>Provider 适配</p></td><td vertical-align="top"><p>HTTP/WebSocket、SSE Framing、认证、限流、重试、错误归一化、模型能力矩阵</p></td><td vertical-align="top"><p>协议、传输、认证和模型语义能否独立替换？</p></td><td vertical-align="top"><p>P1</p></td></tr>
+    <tr><td vertical-align="top"><p>客户端与协议</p></td><td vertical-align="top"><p>REST/OpenAPI、SDK、事件 Reducer、TUI/Web/IDE、权限交互、断线重连</p></td><td vertical-align="top"><p>客户端是否只是读模型，而不是第二个业务事实来源？</p></td><td vertical-align="top"><p>P1</p></td></tr>
+    <tr><td vertical-align="top"><p>可观测与评测</p></td><td vertical-align="top"><p>结构化日志、Trace、Token/延迟/成本、工具成功率、回归集、沙箱化端到端测试</p></td><td vertical-align="top"><p>怎样判断一次 Agent 执行是“真的完成”，而不只是模型说完成？</p></td><td vertical-align="top"><p>P0</p></td></tr>
+    <tr><td vertical-align="top"><p>分布式运行</p></td><td vertical-align="top"><p>远端工作区、租约、调度、持久执行所有权、容器、配额、多租户隔离</p></td><td vertical-align="top"><p>Session 由哪台机器执行？故障转移会不会重复副作用？</p></td><td vertical-align="top"><p>P2</p></td></tr>
+  </tbody>
+</table>
+
+<h3>13.3 LLM 与 Context：重点是运行契约，不是训练模型</h3>
+<p>设计 Code Agent 通常不需要先掌握模型训练细节，但必须理解推理期契约。需要知道消息角色如何影响行为、Token 如何消耗上下文、Tool Call 参数为何可能不完整、流式事件如何分段、Finish Reason 如何区分完成、长度截断和工具调用，以及不同模型对并行工具、图片、推理文本和结构化输出的支持差异。</p>
+<p>还要能进行上下文预算：系统指令、仓库规则、历史消息、文件片段、工具定义和工具结果会竞争同一个窗口。高质量 Context Engineering 不是把资料尽可能塞进去，而是按任务选择最相关信息，保存来源与版本，在内容变化时生成增量更新，并在接近窗口上限时压缩低价值历史。</p>
+
+<h3>13.4 Agent Runner：把推理循环写成显式状态机</h3>
+<p>Runner 至少要区分 Input Admitted、Prompt Visible、Model Streaming、Tool Pending、Tool Running、Tool Settled、Waiting Permission、Continuing、Completed、Failed 和 Interrupted 等状态。每个状态都应有明确的进入条件、持久化事实和允许的后继状态，而不是依靠一段不断增长的聊天数组隐式判断。</p>
+<p>设计者需要掌握幂等与并发语义：同一个请求重试是否返回原结果；同一 Session 的两个 Prompt 如何排序；运行中的新输入是 steer 当前任务还是 queue 到下一任务；取消是否会传到模型、工具和子进程；达到最大步骤、Token 上限或重复失败时如何停止。OpenCode 的 durable admission、RunCoordinator 和 Provider-turn 边界正是在回答这些问题。</p>
+
+<h3>13.5 代码环境：Agent 必须理解“修改”和“验证”</h3>
+<p>Code Agent 的行动空间不是文本，而是真实仓库。设计者必须理解绝对路径与相对路径、符号链接、编码、文件权限、工作目录和环境变量；理解 Git 工作树、未提交修改、Diff、Patch、冲突和回退；理解编译器、测试框架、Lint、包管理器和 Monorepo 的执行边界。否则一个看似正确的写文件工具，也可能覆盖用户修改、逃逸工作区或在错误目录运行测试。</p>
+<p>代码智能还包括文本搜索、Glob、AST、LSP、符号定义与引用，以及如何在大型仓库中先定位再读取。Agent 的完成标准不应是“生成了补丁”，而应是“补丁满足用户意图，并通过与风险相称的验证”。验证证据可能是测试、类型检查、构建、静态分析、Diff 审查或运行时行为。</p>
+
+<h3>13.6 工具与协议：Schema 只是入口，语义才是契约</h3>
+<p>每个工具都需要稳定名称、明确描述、可验证参数、边界清晰的输出和可判定的错误。工具实现还要处理超时、取消、工作目录、输出大小、二进制数据、敏感字段和部分成功。长输出应截断或外置存储，并返回可继续读取的引用；错误应告诉模型是否可重试、需要修正参数，还是必须请求用户批准。</p>
+<p>MCP 解决工具和资源的标准化接入，LSP 提供语言级代码智能，PTY/WebSocket 承载交互式终端，但协议接入不等于能力安全。远端返回的工具描述、仓库文件和命令输出都应视为不可信输入，不能获得高于当前 Session 的权限。注册、物化和执行分层，可以避免“插件安装了，所以模型自动拥有全部能力”。</p>
+
+<h3>13.7 安全：威胁模型必须覆盖模型之外的世界</h3>
+<p>Code Agent 的攻击面包括用户输入、仓库中的指令文件、网页和 MCP 返回内容、依赖安装脚本、Shell 命令、符号链接、环境变量以及模型自身的错误决策。必须掌握最小权限、目录沙箱、路径 canonicalization、网络策略、密钥隔离和外部副作用分级。尤其要防止 Prompt Injection 把“被读取的数据”升级成“高优先级指令”。</p>
+<p>一个稳健的副作用流程应能区分计划、授权、执行和审计：模型提出动作；策略根据 action 与 resources 求值；需要时展示准确目标供用户批准；执行器只获得完成该动作所需的能力；结果与批准记录写入事件或日志。删除、发布、发送消息、修改权限和访问工作区外文件，不应与只读搜索共享同一风险等级。</p>
+
+<h3>13.8 异步、持久化与实时同步</h3>
+<p>模型流、多个工具、PTY、文件监听和客户端事件天然并发，因此需要掌握队列、背压、取消传播和 keyed serialization。常见正确形态是同一 Session 只有一个 owner，不同 Session 并行；工具可以并行，但继续模型前必须 join；客户端慢或断线不能反向破坏执行状态。</p>
+<p>产品化后还需要事务、幂等键、事件序列、投影和恢复知识。最典型的竞态是客户端先读历史再订阅实时，中间发生的事件可能丢失；解决方法是先建立 wake subscription，再按 cursor 读取历史并持续补读。更高阶的问题是进程在“外部副作用已发生、结果尚未持久化”时崩溃，这需要工具幂等、结果对账或 durable execution，而不只是重启后重新调用模型。</p>
+
+<h3>13.9 可观测性与评测：不能用模型自评代替证据</h3>
+<p>日志应能串起 Session、Message、Provider Turn、Tool Call、Permission 和文件变更，记录延迟、Token、费用、重试、缓存命中和失败原因。事件流和 Trace 既用于排障，也用于离线重放：需要知道模型为什么看见某段 Context、为什么选择某个工具、批准发生在哪一步、最终补丁由哪些动作产生。</p>
+<p>评测至少覆盖三层：单元测试验证 Schema、权限和状态迁移；仓库夹具测试真实搜索、编辑、测试和 Git 行为；端到端任务集衡量任务成功率、补丁正确性、工具调用次数、成本、延迟和安全违规。还应加入故障注入，例如模型中断、工具超时、SSE 重连、重复 Prompt、半完成 Tool Call 和进程重启。评价 Agent 的核心不是回复是否像人，而是结果是否正确、可验证、可恢复且没有越权。</p>
+
+<h3>13.10 推荐的学习与实现顺序</h3>
+<table>
+  <colgroup><col width="90"/><col width="270"/><col width="390"/><col width="260"/></colgroup>
+  <thead>
+    <tr>
+      <th background-color="light-gray" vertical-align="top"><p>阶段</p></th>
+      <th background-color="light-gray" vertical-align="top"><p>可交付能力</p></th>
+      <th background-color="light-gray" vertical-align="top"><p>应掌握的知识</p></th>
+      <th background-color="light-gray" vertical-align="top"><p>暂时不要做</p></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td vertical-align="top"><p>1</p></td><td vertical-align="top"><p>单 Session、单模型、只读仓库问答</p></td><td vertical-align="top"><p>LLM 消息、流式输出、文件读取、搜索、Token 预算、结构化日志</p></td><td vertical-align="top"><p>多 Agent、远端执行、自动写文件</p></td></tr>
+    <tr><td vertical-align="top"><p>2</p></td><td vertical-align="top"><p>受控编辑、Diff 与本地验证</p></td><td vertical-align="top"><p>Patch、Git、构建测试、路径安全、审批和回退</p></td><td vertical-align="top"><p>无人监督发布和工作区外操作</p></td></tr>
+    <tr><td vertical-align="top"><p>3</p></td><td vertical-align="top"><p>完整 Tool Loop 与可恢复 Session</p></td><td vertical-align="top"><p>显式状态机、幂等、工具结算、取消、持久历史、权限等待</p></td><td vertical-align="top"><p>把内存聊天数组当作唯一事实来源</p></td></tr>
+    <tr><td vertical-align="top"><p>4</p></td><td vertical-align="top"><p>多 Provider、MCP/LSP、Web/TUI/IDE</p></td><td vertical-align="top"><p>协议适配、能力矩阵、SSE/WebSocket、SDK 和客户端 Reducer</p></td><td vertical-align="top"><p>在每个客户端复制业务状态机</p></td></tr>
+    <tr><td vertical-align="top"><p>5</p></td><td vertical-align="top"><p>远端工作区、集群与多租户</p></td><td vertical-align="top"><p>调度、租约、容器隔离、配额、故障转移和 durable execution</p></td><td vertical-align="top"><p>在没有幂等副作用设计时自动重放运行</p></td></tr>
+  </tbody>
+</table>
+
+<h3>13.11 架构评审时应回答的十个问题</h3>
+<checkbox done="false">Session 的事实来源是内存消息、数据库行，还是持久事件与投影？</checkbox>
+<checkbox done="false">一次 Provider Turn 的开始、结算和继续边界在哪里？</checkbox>
+<checkbox done="false">同一 Session 的并发 Prompt、resume、wake 和 interrupt 如何排序？</checkbox>
+<checkbox done="false">Tool Call 重试时，怎样避免文件、命令或外部 API 副作用执行两次？</checkbox>
+<checkbox done="false">模型看到的 Context 来自哪里、何时生成、是否过期、能否追溯？</checkbox>
+<checkbox done="false">工具在定义阶段和执行阶段分别经过哪些权限判断？</checkbox>
+<checkbox done="false">取消和超时能否传播到 Provider、Tool、PTY 与子进程，并完成清理？</checkbox>
+<checkbox done="false">进程在任意一步崩溃后，哪些动作可以恢复，哪些必须人工对账？</checkbox>
+<checkbox done="false">客户端如何从历史游标无缝追到实时事件，断线后如何补齐？</checkbox>
+<checkbox done="false">“任务完成”的客观验证是什么，如何进入可重复的回归评测？</checkbox>
+
+<p><b>总结：</b>设计 Code Agent 所需的核心能力可以概括为“模型契约 + Agent 状态机 + 代码执行环境 + 安全权限 + 持久与并发 + 验证评测”。Prompt Engineering 只是其中一层。越接近真实开发环境，系统工程、操作系统、数据库和安全知识的重要性越高；越早把状态、权限和验证边界设计清楚，后续增加模型、工具、客户端和远端执行时的返工越少。</p>
