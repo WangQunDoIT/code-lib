@@ -1,0 +1,44 @@
+<h2>12. 巧妙设计：边界、并发与演进</h2>
+<p>OpenCode 1.17.11 的巧妙之处，主要不在某个孤立算法，而在于它把容易相互污染的状态、容易产生竞态的流程和变化频繁的外部协议，切成了可以独立推演的边界。下面这些设计都同时具备三个特征：源码中存在明确机制；解决的是 Agent 系统中的真实工程问题；并且保留了可解释的演进路径。</p>
+
+<h3>12.1 把 Location 变成依赖注入边界，而不只是路径参数</h3>
+<p><code>LocationServiceMap</code> 以目录和可选的 <code>workspaceID</code> 为键，按需构造一整套 Location-scoped 服务：配置、文件系统、Watcher、PTY、工具注册、权限、模型选择、快照和 SessionRunner 都在同一作用域内。其依赖的数据库、事件总线、凭据、模型目录等则保持进程级共享；闲置 Location 还能通过 60 分钟 TTL 被回收。V1 中的 <code>InstanceState</code> 也采用相似思路，用按目录键控的 <code>ScopedCache</code> 管理需要清理的实例状态。</p>
+<p>巧妙点在于，目录隔离不再依赖每个函数都正确传递 <code>directory</code>，而是由服务图本身表达。执行器只持有 Session ID，真正开始 drain 时才从 SessionStore 读取 Session 的 Location，再取得对应服务层，因此同一进程可以安全承载多个工作区。代价是服务放在哪个作用域变成重要的架构决策：本应 Location-scoped 的服务若误放到全局层，仍可能造成状态串扰。源码落点：<code>packages/core/src/location-layer.ts</code>、<code>packages/opencode/src/effect/instance-state.ts</code>。</p>
+
+<h3>12.2 先持久接纳 Prompt，再异步唤醒执行</h3>
+<p>V2 没有把一次 HTTP Prompt 请求直接等同于一次模型调用。<code>SessionV2.prompt</code> 先发布持久化的 <code>PromptAdmitted</code> 事件并生成 <code>session_input</code> 投影，只有接纳成功后才调用 <code>SessionExecution.wake(sessionID)</code>。客户端重试同一个 message ID 时，只有 Session、Prompt 内容和 delivery 模式完全相同才被视为同一次请求；冲突复用会被明确拒绝。</p>
+<p>这相当于把“请求已被系统接受”和“模型已经开始工作”拆成两个承诺。网络断开、客户端重试或瞬时背压不会轻易制造重复消息；<code>steer</code> 与 <code>queue</code> 也成为持久输入的交付语义，而不是 UI 侧的临时状态。当前限制是 wake 仍属于进程内建议性信号，Provider 工作本身尚没有可跨进程恢复的 durable run identity。源码落点：<code>packages/core/src/session.ts</code>、<code>packages/core/src/session/input.ts</code>、<code>packages/core/src/session/sql.ts</code>。</p>
+
+<h3>12.3 Keyed Coordinator：同一 Session 串行，不同 Session 并行</h3>
+<p><code>SessionRunCoordinator</code> 用 Session ID 作为 key 管理活动执行项。<code>run</code> 在已有执行时加入同一个 Deferred；<code>wake</code> 只设置一个 <code>pendingWake</code>，把短时间内的多次唤醒合并为一次后继 drain；<code>interrupt</code> 则中断 owner fiber 并等待清理。Map 只约束相同 key，所以不同 Session 仍可并行。</p>
+<p>这一小段协调器同时解决了三类问题：防止同一会话出现两个模型循环、避免事件风暴创建无意义任务、允许显式 resume 等待真实结果。它比全局队列吞吐量更高，又比到处加 mutex 更容易解释。代价是所有权目前只在单进程内成立，未来做集群调度时仍需要独立的分布式执行所有权协议。源码落点：<code>packages/core/src/session/run-coordinator.ts</code>、<code>packages/core/src/session/execution/local.ts</code>。</p>
+
+<h3>12.4 把 Provider Turn 设为明确的持久化边界</h3>
+<p>V2 Runner 明确规定每个 Provider turn 只发生一次 <code>llm.stream(request)</code>。当模型要求调用工具时，系统先结算工具生命周期；需要续跑时，不沿用内存中不断修改的 messages 数组，而是重新读取投影后的 Session History，再构造下一次模型请求。新的 steer 只在安全的 turn 边界批量提升，queue 则在会话原本将进入 idle 时一次提升一个。</p>
+<p>这一设计把数据库中的投影历史设为继续执行的事实来源，使权限回复、工具结果、外部事件和新用户输入都能在下一轮被一致看见，也缩短了不可恢复的内存状态跨度。它牺牲了一部分数据库读取成本，却换来更清晰的恢复语义和调试边界。源码落点：<code>packages/core/src/session/runner/llm.ts</code>、<code>packages/core/src/session/history.ts</code>。</p>
+
+<h3>12.5 用 LLMEvent 抹平运行时差异，再把 Route 拆成正交部件</h3>
+<p>会话层只消费统一的 <code>LLMEvent</code>。默认路径由 AI SDK 的 <code>fullStream</code> 适配为该事件流；实验性原生路径则把标准 Session 输入降级为 <code>LLMRequest</code>，交给 <code>LLMClient</code> 执行。原生 LLM Core 又把 Route 拆成 Protocol、Endpoint、Auth、Framing 和 Transport：协议负责请求/事件语义，端点负责地址，认证负责签名或令牌，Framing 负责 SSE 或二进制帧切分，Transport 负责 HTTP 或 WebSocket。</p>
+<p>这种双层解耦让新增 Provider 不必复制整条调用栈：OpenAI-compatible Provider 可以复用协议只覆盖 endpoint；同一 OpenAI Responses 协议可以在 HTTP 与 WebSocket 间切换。原生路径还按请求判断支持能力，不支持时安全回退 AI SDK，因此迁移不是一次性的全局开关。代价是统一事件模型必须足够表达各家 Provider 的特殊语义，否则抽象层会发生信息损失。源码落点：<code>packages/opencode/src/session/llm.ts</code>、<code>packages/opencode/src/session/llm</code>、<code>packages/llm/src/route</code>。</p>
+
+<h3>12.6 工具先注册、再物化、最后执行</h3>
+<p>工具系统没有把“存在一个工具”和“本轮模型可以调用它”混成一件事。Location-scoped 的注册表聚合内建工具、应用工具和扩展工具；materialize 阶段结合 Agent、模型能力和权限规则生成本轮可见定义；真正执行时，工具实现再使用规范化 invocation context 获取 Session、消息、调用 ID 与 Location 服务。完全被 deny 的工具可以在定义阶段就不暴露给模型。</p>
+<p>工具调用的输入、开始、输出或错误会进入可投影的生命周期；互不依赖的调用可以 fan-out 执行，但 Provider continuation 必须等待本轮工具完成结算后再发生。这同时兼顾了并发性能和可重放的对话顺序，也为超大工具输出单独存储、截断和引用留下空间。代价是工具副作用仍需通过权限、幂等和结算状态共同约束，不能仅依赖模型生成的 call ID。源码落点：<code>packages/core/src/tool/registry.ts</code>、<code>packages/core/src/tool/tool.ts</code>、<code>packages/core/src/session/runner/publish-llm-event.ts</code>。</p>
+
+<h3>12.7 权限既参与能力发现，也守住执行入口</h3>
+<p>V2 权限以 action、resources 和规则集表示，而不是一个笼统的 allow/deny 布尔值。求值时先考虑硬性 deny，再合并当前规则与持久化规则；多个资源的结果按“deny 优先、其次 ask、最后 allow”收敛。遇到 ask 时创建可查询的 pending permission，并用 Deferred 挂起执行，用户回复后继续或失败；选择“始终允许”还能沉淀为项目级规则。</p>
+<p>巧妙之处是同一套策略同时控制“模型是否看见工具”和“工具是否真的执行”，减少只在 UI 层隐藏按钮所产生的安全错觉。权限检查被包在不可中断的创建/等待边界中，也降低了请求已经展示但执行纤程提前丢失的竞态。相应风险是通配符、规则优先级和资源规范化都必须保持稳定，否则策略很难被用户预测。源码落点：<code>packages/core/src/permission.ts</code>、<code>packages/core/src/permission/saved.ts</code>、<code>packages/core/src/tool/registry.ts</code>。</p>
+
+<h3>12.8 Durable Event 与本地 Projector 在同一提交边界内协作</h3>
+<p><code>EventV2.publish</code> 不只广播事件。对 durable 事件，它分配 aggregate sequence，并让本地 projector 在事件提交边界内更新 Session、Message、Part、Input 等读模型；提交完成后再通知监听器。读取 durable stream 时，代码先订阅 wake，再读取历史序列，随后每次 wake 都按最新游标补读数据库，从而堵住“读完历史、尚未订阅实时”之间的丢事件窗口。</p>
+<p>这让服务端可以用 Projector 得到高效查询模型，客户端又能凭 aggregate sequence 从历史平滑追到实时。SSE 层额外提供 connected、heartbeat 和 instance disposed 事件，使薄客户端能判断连接与实例生命周期。代价是事件版本、投影器兼容性与 replay 纪律成为长期维护责任。源码落点：<code>packages/core/src/event.ts</code>、<code>packages/core/src/session/projector.ts</code>、<code>packages/opencode/src/server/routes/instance/httpapi/handlers/event.ts</code>。</p>
+
+<h3>12.9 System Context 不是静态字符串，而是可对账的代数</h3>
+<p>System Context 被建模为一组带稳定 key 的类型化 Source。每个 Source 定义 codec、load、baseline、update 和可选 removed 语义；不同类型的 Source 被封装后可以组合，并并发观察。系统将模型可见的 baseline 与结构化 Snapshot 一起持久化，后续 turn 再将当前值与 Snapshot 对账：无变化则不注入文本，可兼容变化只生成增量 update，不兼容变化才建立新的 context epoch。</p>
+<p>最细腻的一点是 <code>unavailable</code> 不等同于“Source 已被删除”。暂时读取失败时，系统保留已接纳快照，避免把网络抖动或插件故障误解释为上下文消失；初始化阶段若关键 Source 不可用，则明确阻塞而不是生成残缺基线。这既减少重复 token，又让配置、技能、文件状态等动态上下文具备确定的演进语义。代价是每种 Context Source 都必须认真维护 codec 和差异文本。源码落点：<code>packages/core/src/system-context/index.ts</code>、<code>packages/core/src/session/context-epoch.ts</code>、<code>packages/core/src/session/sql.ts</code>。</p>
+
+<h3>12.10 EventV2Bridge 让大规模迁移可以逐步发生</h3>
+<p>项目没有要求 V1 在某一天整体切换到 V2。<code>EventV2Bridge</code> 在发布时自动补上当前目录、workspace 和 project 上下文，并把 EventV2 同时桥接到既有 GlobalBus 与新版 sync 事件；V1 SessionProcessor 在关键消息、文本、推理和工具生命周期上暂时 dual-write V2 事件。旧客户端和新投影因此可以并存。</p>
+<p>这是典型的绞杀者迁移思路：先建立稳定的新事件边界，再逐步替换内部生产者和消费者，回归范围远小于一次性重写。它也解释了 1.17.11 为什么同时存在两代 Session 路径。代价同样明确：dual-write 会扩大一致性检查面，桥接层必须是临时结构，待 V2 覆盖完整后应逐步收敛。源码落点：<code>packages/opencode/src/event-v2-bridge.ts</code>、<code>packages/opencode/src/session/processor.ts</code>。</p>
+
+<p><b>总体判断：</b>这些设计共同体现了一条主线：把不可恢复的动作压缩到最小边界，把状态变化转化为可持久、可投影、可订阅的事实，再用 Location、Session 和 Provider Route 三类边界限制变化的传播范围。它使 OpenCode 能在保持现有产品可用性的同时，逐步演进到更可恢复、更适合远端与多工作区场景的 Agent Runtime。</p>
