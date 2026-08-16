@@ -1,0 +1,278 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1250" width="1400" height="1250" role="img" aria-labelledby="title desc">
+  <title id="title">Agent Loop：模型—工具—观察闭环</title>
+  <desc id="desc">展示 Open Design 外层编排边界与外部 Agent Runtime 核心循环边界，以及目标上下文、模型决策、工具执行、观察结果、人工介入和终止守卫。</desc>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#2F7CF6"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#7C4DFF"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#15A878"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#EC8A35"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#DC5A52"/>
+    </marker>
+  </defs>
+
+  <!-- canvas atmosphere -->
+  <rect x="0" y="0" width="1400" height="1250" fill="#F4F7FB"/>
+  <circle cx="1324" cy="80" r="160" fill="#203F72" opacity="0.1"/>
+  <circle cx="84" cy="1160" r="210" fill="#7C4DFF" opacity="0.055"/>
+  <path d="M0 424 C210 330 380 502 590 410 S1000 340 1400 438" fill="none" stroke="#E2EAF7" stroke-width="20" opacity="0.65"/>
+  <path d="M0 1008 C280 920 500 1100 760 1004 S1160 930 1400 1020" fill="none" stroke="#E8E1FF" stroke-width="16" opacity="0.5"/>
+
+  <!-- title -->
+  <path d="M42 34 H1322 Q1360 34 1360 72 V148 H102 Q42 148 42 88 Z" fill="#13233F"/>
+  <path d="M42 119 H1360 V148 H102 Q42 148 42 88 Z" fill="#2F7CF6" opacity="0.24"/>
+  <circle cx="92" cy="80" r="25" fill="#7C4DFF"/>
+  <path d="M78 80 L89 69 L100 80 L89 91 Z M103 80 L110 73 L117 80 L110 87 Z" fill="#FFFFFF"/>
+  <text x="136" y="78" fill="#FFFFFF" font-family="Noto Sans SC, Inter, Arial, sans-serif" font-size="30" font-weight="700">Agent Loop：模型—工具—观察闭环</text>
+  <text x="136" y="112" fill="#BDD2F3" font-family="Noto Sans SC, Inter, Arial, sans-serif" font-size="14">核心循环归外部 Agent Runtime 所有 · Open Design 只负责外层编排、事件归一化与产物呈现</text>
+  <g font-family="Noto Sans SC, Inter, Arial, sans-serif" font-size="10" font-weight="700">
+    <rect x="953" y="58" width="116" height="29" rx="14" fill="#203D68" stroke="#5A98F5"/>
+    <line x1="968" y1="72" x2="990" y2="72" stroke="#2F7CF6" stroke-width="4" marker-end="url(#arrow-blue)"/>
+    <text x="1002" y="76" fill="#E4EEFF">编排 / 输入</text>
+    <rect x="1079" y="58" width="116" height="29" rx="14" fill="#2E2755" stroke="#987CE9"/>
+    <line x1="1094" y1="72" x2="1116" y2="72" stroke="#7C4DFF" stroke-width="4" marker-end="url(#arrow-purple)"/>
+    <text x="1128" y="76" fill="#EEE9FF">Agent Loop</text>
+    <rect x="1205" y="58" width="126" height="29" rx="14" fill="#173E39" stroke="#46BE94"/>
+    <line x1="1220" y1="72" x2="1242" y2="72" stroke="#15A878" stroke-width="4" marker-end="url(#arrow-green)"/>
+    <text x="1254" y="76" fill="#E1FFF5">观察 / 回流</text>
+  </g>
+
+  <!-- boundaries -->
+  <path d="M44 198 Q44 174 68 174 H338 Q362 174 362 198 V1172 Q362 1196 338 1196 H68 Q44 1196 44 1172 Z" fill="#F9FCFF" stroke="#2F7CF6" stroke-width="4"/>
+  <path d="M44 198 Q44 174 68 174 H338 Q362 174 362 198 V240 H44 Z" fill="#DDEBFF"/>
+  <circle cx="78" cy="207" r="17" fill="#2F7CF6"/>
+  <path d="M70 207 H86 M78 199 V215" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="106" y="204" fill="#173E70" font-family="Noto Sans SC, Inter, Arial, sans-serif" font-size="15" font-weight="700">Open Design 外层编排</text>
+  <text x="106" y="225" fill="#557399" font-family="Noto Sans SC, Inter, Arial, sans-serif" font-size="10">不持有模型—工具内部循环</text>
+
+  <path d="M390 198 Q390 174 414 174 H1332 Q1356 174 1356 198 V1172 Q1356 1196 1332 1196 H414 Q390 1196 390 1172 Z" fill="#FCFBFF" stroke="#7C4DFF" stroke-width="4" stroke-dasharray="13 8"/>
+  <path d="M390 198 Q390 174 414 174 H1332 Q1356 174 1356 198 V240 H390 Z" fill="#ECE7FF"/>
+  <polygon points="424,207 439,192 454,207 439,222" fill="#7C4DFF"/>
+  <text x="472" y="204" fill="#3F2C7D" font-family="Noto Sans SC, Inter, Arial, sans-serif" font-size="16" font-weight="700">External Agent CLI / Agent Runtime 边界</text>
+  <text x="472" y="225" fill="#6D6090" font-family="Noto Sans SC, Inter, Arial, sans-serif" font-size="10">Claude · Codex · OpenCode · Devin · 其他 Runtime</text>
+  <rect x="1118" y="191" width="208" height="31" rx="15" fill="#7C4DFF"/>
+  <text x="1222" y="211" text-anchor="middle" fill="#FFFFFF" font-family="Noto Sans SC, Inter, Arial, sans-serif" font-size="11" font-weight="700">CORE LOOP OWNER</text>
+
+  <!-- cross-boundary connectors: behind nodes -->
+  <path d="M320 340 H414 V322 H496" fill="none" stroke="#2F7CF6" stroke-width="6" marker-end="url(#arrow-blue)"/>
+  <path d="M320 520 H420 V609 H666" fill="none" stroke="#2F7CF6" stroke-width="6" marker-end="url(#arrow-blue)"/>
+  <path d="M518 904 H420 V716 H320" fill="none" stroke="#15A878" stroke-width="6" marker-end="url(#arrow-green)"/>
+  <path d="M774 1012 H420 V890 H320" fill="none" stroke="#15A878" stroke-width="6" marker-end="url(#arrow-green)"/>
+  <path d="M320 1050 H420 V1090 H1007" fill="none" stroke="#DC5A52" stroke-width="6" marker-end="url(#arrow-red)"/>
+  <rect x="344" y="312" width="124" height="24" rx="12" fill="#E6F0FF"/>
+  <text x="406" y="329" text-anchor="middle" fill="#2865B6" font-family="Noto Sans SC, Inter, Arial, sans-serif" font-size="9" font-weight="700">Prompt / Context</text>
+  <rect x="345" y="545" width="136" height="24" rx="12" fill="#E6F0FF"/>
+  <text x="413" y="562" text-anchor="middle" fill="#2865B6" font-family="Noto Sans SC, Inter, Arial, sans-serif" font-size="9" font-weight="700">spawn CLI / ACP</text>
+  <rect x="348" y="738" width="111" height="24" rx="12" fill="#DDF8EE"/>
+  <text x="403" y="755" text-anchor="middle" fill="#187D5E" font-family="Noto Sans SC, Inter, Arial, sans-serif" font-size="9" font-weight="700">normalized events</text>
+
+  <!-- Open Design orchestrator nodes -->
+  <g font-family="Noto Sans SC, Inter, Arial, sans-serif">
+    <path d="M78 278 Q78 260 96 260 H304 Q322 260 322 278 V376 Q322 394 304 394 H96 Q78 394 78 376 Z" fill="#F2EEFF" stroke="#9881E8" stroke-width="2"/>
+    <circle cx="112" cy="296" r="18" fill="#7C4DFF"/>
+    <path d="M103 303 L112 287 L121 303 Z" fill="#FFFFFF"/>
+    <text x="141" y="301" fill="#4A3687" font-size="15" font-weight="700">Prompt / Context</text>
+    <text x="104" y="334" fill="#6F638E" font-size="11">目标 · 项目 · 会话 · 文件</text>
+    <text x="104" y="356" fill="#6F638E" font-size="11">Skills / Design System / MCP</text>
+    <text x="104" y="378" fill="#897EA1" font-size="9">编译后输入外部 Agent</text>
+
+    <path d="M78 448 Q78 430 96 430 H304 Q322 430 322 448 V558 Q322 576 304 576 H96 Q78 576 78 558 Z" fill="#EEF5FF" stroke="#72A4EF" stroke-width="2"/>
+    <circle cx="112" cy="467" r="18" fill="#2F7CF6"/>
+    <path d="M103 460 L110 467 L103 474 M115 475 H123" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+    <text x="141" y="472" fill="#214D82" font-size="15" font-weight="700">Spawn / Transport</text>
+    <text x="104" y="505" fill="#60748E" font-size="11">Agent CLI · stdio / JSONL</text>
+    <text x="104" y="527" fill="#60748E" font-size="11">ACP · session resume</text>
+    <text x="104" y="549" fill="#7E8DA0" font-size="9">进程生命周期与协议适配</text>
+
+    <path d="M78 626 Q78 608 96 608 H304 Q322 608 322 626 V760 Q322 778 304 778 H96 Q78 778 78 760 Z" fill="#ECFAF5" stroke="#56BC96" stroke-width="2"/>
+    <circle cx="112" cy="645" r="18" fill="#15A878"/>
+    <path d="M101 645 H123 M112 634 V656" stroke="#FFFFFF" stroke-width="2"/>
+    <text x="141" y="650" fill="#1B674F" font-size="15" font-weight="700">Event Normalization</text>
+    <text x="104" y="684" fill="#58786B" font-size="11">流事件归一化 · SSE 重放</text>
+    <text x="104" y="706" fill="#58786B" font-size="11">run state · progress · errors</text>
+    <text x="104" y="728" fill="#58786B" font-size="11">对 Web / Client 可恢复推送</text>
+    <text x="104" y="753" fill="#7A8D85" font-size="9">不参与 Agent 内部思考</text>
+
+    <path d="M78 814 Q78 796 96 796 H304 Q322 796 322 814 V946 Q322 964 304 964 H96 Q78 964 78 946 Z" fill="#F4FBF8" stroke="#62B99C" stroke-width="2"/>
+    <circle cx="112" cy="833" r="18" fill="#238E70"/>
+    <path d="M103 825 H121 V841 H103 Z M107 821 H117" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+    <text x="141" y="838" fill="#24604E" font-size="15" font-weight="700">Files / Preview</text>
+    <text x="104" y="872" fill="#5C786F" font-size="11">文件写入 · Artifacts · patch</text>
+    <text x="104" y="894" fill="#5C786F" font-size="11">预览 / 导出 · UI 呈现</text>
+    <text x="104" y="916" fill="#5C786F" font-size="11">最终答案与结构化产物</text>
+    <text x="104" y="942" fill="#7B8E87" font-size="9">product-facing results</text>
+
+    <path d="M78 1004 Q78 986 96 986 H304 Q322 986 322 1004 V1110 Q322 1128 304 1128 H96 Q78 1128 78 1110 Z" fill="#FFF1EF" stroke="#DF6A60" stroke-width="2"/>
+    <circle cx="112" cy="1023" r="18" fill="#DC5A52"/>
+    <rect x="105" y="1016" width="14" height="14" rx="2" fill="#FFFFFF"/>
+    <text x="141" y="1028" fill="#8B3934" font-size="15" font-weight="700">Cancel / Stop</text>
+    <text x="104" y="1061" fill="#8D625E" font-size="11">用户取消 · 宿主退出</text>
+    <text x="104" y="1083" fill="#8D625E" font-size="11">转交外部 Runtime 终止</text>
+    <text x="104" y="1105" fill="#A17773" font-size="9">不强行接管循环状态</text>
+  </g>
+  <rect x="79" y="1150" width="242" height="27" rx="13" fill="#DDEBFF"/>
+  <text x="200" y="1168" text-anchor="middle" fill="#2A65B6" font-family="Noto Sans SC, Inter, Arial, sans-serif" font-size="10" font-weight="700">OUTER ORCHESTRATION ONLY</text>
+
+  <!-- main loop connectors, all behind nodes -->
+  <path d="M666 322 H704" fill="none" stroke="#2F7CF6" stroke-width="6" marker-end="url(#arrow-blue)"/>
+  <path d="M1014 338 H1040" fill="none" stroke="#7C4DFF" stroke-width="6" marker-end="url(#arrow-purple)"/>
+  <path d="M1113 384 V448 H1168 V478" fill="none" stroke="#7C4DFF" stroke-width="6" marker-end="url(#arrow-purple)"/>
+  <path d="M1113 384 V430 H1236 V316" fill="none" stroke="#15A878" stroke-width="6" marker-end="url(#arrow-green)"/>
+  <path d="M1168 562 V626" fill="none" stroke="#7C4DFF" stroke-width="6" marker-end="url(#arrow-purple)"/>
+  <path d="M1113 720 V793 H980 V846" fill="none" stroke="#EC8A35" stroke-width="6" marker-end="url(#arrow-orange)"/>
+  <path d="M842 904 H774" fill="none" stroke="#15A878" stroke-width="6" marker-end="url(#arrow-green)"/>
+  <path d="M518 904 H469 V744" fill="none" stroke="#15A878" stroke-width="6" marker-end="url(#arrow-green)"/>
+  <path d="M567 650 V402 H778 V394" fill="none" stroke="#15A878" stroke-width="6" marker-end="url(#arrow-green)"/>
+
+  <!-- orbit / flywheel atmosphere -->
+  <ellipse cx="835" cy="633" rx="318" ry="331" fill="none" stroke="#CFC4FA" stroke-width="18" opacity="0.32"/>
+  <path d="M682 351 H1000 V413" fill="none" stroke="#7C4DFF" stroke-width="8" opacity="0.18" marker-end="url(#arrow-purple)"/>
+  <path d="M1144 502 V746 H1038" fill="none" stroke="#7C4DFF" stroke-width="8" opacity="0.18" marker-end="url(#arrow-purple)"/>
+  <path d="M959 932 H544 V810" fill="none" stroke="#15A878" stroke-width="8" opacity="0.18" marker-end="url(#arrow-green)"/>
+  <path d="M493 691 V376 H669" fill="none" stroke="#15A878" stroke-width="8" opacity="0.18" marker-end="url(#arrow-green)"/>
+
+  <!-- goal / context -->
+  <path d="M496 274 Q496 256 514 256 H648 Q666 256 666 274 V370 Q666 388 648 388 H514 Q496 388 496 370 Z" fill="#EEF5FF" stroke="#79A8ED" stroke-width="2"/>
+  <circle cx="531" cy="290" r="18" fill="#2F7CF6"/>
+  <path d="M522 290 H540 M531 281 V299" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="554" y="295" fill="#214B7D" font-family="Noto Sans SC, Inter, Arial, sans-serif" font-size="13" font-weight="700">Goal / Context</text>
+  <text x="520" y="329" fill="#5D728C" font-family="Noto Sans SC, Inter, Arial, sans-serif" font-size="11">目标、约束、历史</text>
+  <text x="520" y="351" fill="#5D728C" font-family="Noto Sans SC, Inter, Arial, sans-serif" font-size="11">系统指令、可用工具</text>
+  <text x="520" y="372" fill="#7C8C9E" font-family="Noto Sans SC, Inter, Arial, sans-serif" font-size="9">initial working context</text>
+
+  <!-- LLM reasoning -->
+  <path d="M704 266 Q704 246 724 246 H994 Q1014 246 1014 266 V374 Q1014 394 994 394 H724 Q704 394 704 374 Z" fill="#F2EEFF" stroke="#7C4DFF" stroke-width="3"/>
+  <circle cx="746" cy="287" r="22" fill="#7C4DFF"/>
+  <path d="M735 294 C739 276 753 276 757 294 M738 282 H754" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="782" y="286" fill="#3D2A79" font-family="Noto Sans SC, Inter, Arial, sans-serif" font-size="18" font-weight="700">LLM 推理与决策</text>
+  <text x="734" y="324" fill="#675A88" font-family="Noto Sans SC, Inter, Arial, sans-serif" font-size="11">读取当前上下文 · 规划下一步动作</text>
+  <rect x="734" y="341" width="82" height="25" rx="12" fill="#E4DDFF"/>
+  <text x="775" y="358" text-anchor="middle" fill="#5E43B0" font-family="Noto Sans SC, Inter, Arial, sans-serif" font-size="9">最终答案</text>
+  <rect x="826" y="341" width="82" height="25" rx="12" fill="#E4DDFF"/>
+  <text x="867" y="358" text-anchor="middle" fill="#5E43B0" font-family="Noto Sans SC, Inter, Arial, sans-serif" font-size="9">工具调用</text>
+  <rect x="918" y="341" width="66" height="25" rx="12" fill="#E4DDFF"/>
+  <text x="951" y="358" text-anchor="middle" fill="#5E43B0" font-family="Noto Sans SC, Inter, Arial, sans-serif" font-size="9">等待</text>
+
+  <!-- branch decision -->
+  <polygon points="1113,292 1178,338 1113,384 1048,338" fill="#FFFFFF" stroke="#7C4DFF" stroke-width="3"/>
+  <text x="1113" y="333" text-anchor="middle" fill="#493486" font-family="Noto Sans SC, Inter, Arial, sans-serif" font-size="13" font-weight="700">完成?</text>
+  <text x="1113" y="351" text-anchor="middle" fill="#7C7093" font-family="Noto Sans SC, Inter, Arial, sans-serif" font-size="9">answer / act</text>
+
+  <!-- final answer -->
+  <path d="M1172 256 Q1172 238 1190 238 H1312 Q1330 238 1330 256 V316 Q1330 334 1312 334 H1190 Q1172 334 1172 316 Z" fill="#E8F9F2" stroke="#46B98F" stroke-width="2"/>
+  <circle cx="1202" cy="273" r="15" fill="#15A878"/>
+  <path d="M1195 273 L1200 278 L1209 268" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="1228" y="277" fill="#17694F" font-family="Noto Sans SC, Inter, Arial, sans-serif" font-size="14" font-weight="700">最终答案</text>
+  <text x="1195" y="306" fill="#5C796F" font-family="Noto Sans SC, Inter, Arial, sans-serif" font-size="10">结束当前 Agent Loop</text>
+  <rect x="1217" y="341" width="67" height="22" rx="11" fill="#DDF8EE"/>
+  <text x="1250" y="356" text-anchor="middle" fill="#187D5E" font-family="Noto Sans SC, Inter, Arial, sans-serif" font-size="9" font-weight="700">YES</text>
+  <rect x="1130" y="408" width="64" height="22" rx="11" fill="#ECE6FF"/>
+  <text x="1162" y="423" text-anchor="middle" fill="#6548B8" font-family="Noto Sans SC, Inter, Arial, sans-serif" font-size="9" font-weight="700">NO / ACT</text>
+
+  <!-- tool call -->
+  <path d="M1060 478 Q1060 460 1078 460 H1258 Q1276 460 1276 478 V544 Q1276 562 1258 562 H1078 Q1060 562 1060 544 Z" fill="#F3EFFF" stroke="#8F75E7" stroke-width="2"/>
+  <circle cx="1094" cy="494" r="17" fill="#7C4DFF"/>
+  <path d="M1086 487 L1094 495 L1086 503 M1100 504 H1107" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="1122" y="499" fill="#493580" font-family="Noto Sans SC, Inter, Arial, sans-serif" font-size="15" font-weight="700">Tool Call</text>
+  <text x="1086" y="531" fill="#6B6089" font-family="Noto Sans SC, Inter, Arial, sans-serif" font-size="11">工具名 · 参数 · 调用意图</text>
+  <text x="1086" y="550" fill="#887EA0" font-family="Noto Sans SC, Inter, Arial, sans-serif" font-size="9">structured action request</text>
+
+  <!-- permission gate -->
+  <polygon points="1063,646 1090,620 1193,620 1220,646 1220,700 1193,726 1090,726 1063,700" fill="#FFF3E8" stroke="#EC8A35" stroke-width="3"/>
+  <circle cx="1100" cy="650" r="16" fill="#EC8A35"/>
+  <path d="M1093 650 L1098 655 L1107 645" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="1120" y="654" fill="#7A451E" font-family="Noto Sans SC, Inter, Arial, sans-serif" font-size="12" font-weight="700">权限 / 策略检查</text>
+  <rect x="1090" y="674" width="42" height="22" rx="11" fill="#FFE5D1"/>
+  <text x="1111" y="689" text-anchor="middle" fill="#9A5425" font-family="Noto Sans SC, Inter, Arial, sans-serif" font-size="9">allow</text>
+  <rect x="1138" y="674" width="38" height="22" rx="11" fill="#FFF0E3"/>
+  <text x="1157" y="689" text-anchor="middle" fill="#9A5425" font-family="Noto Sans SC, Inter, Arial, sans-serif" font-size="9">ask</text>
+  <rect x="1182" y="674" width="32" height="22" rx="11" fill="#FFE0DC"/>
+  <text x="1198" y="689" text-anchor="middle" fill="#A8453E" font-family="Noto Sans SC, Inter, Arial, sans-serif" font-size="9">deny</text>
+
+  <!-- human branch lines behind node -->
+  <path d="M1220 673 H1250 V782" fill="none" stroke="#EC8A35" stroke-width="5" marker-end="url(#arrow-orange)"/>
+  <path d="M1250 902 V970 H1017" fill="none" stroke="#EC8A35" stroke-width="5" marker-end="url(#arrow-orange)"/>
+  <path d="M1228 842 H1188 V744 H1168 V730" fill="none" stroke="#7C4DFF" stroke-width="4" stroke-dasharray="7 5" marker-end="url(#arrow-purple)"/>
+
+  <!-- human approval / handoff -->
+  <path d="M1228 782 Q1228 764 1246 764 H1318 Q1336 764 1336 782 V902 Q1336 920 1318 920 H1246 Q1228 920 1228 902 Z" fill="#FFF8EF" stroke="#EBA45F" stroke-width="2"/>
+  <circle cx="1282" cy="801" r="18" fill="#EC8A35"/>
+  <circle cx="1282" cy="796" r="6" fill="#FFFFFF"/>
+  <path d="M1271 812 Q1282 803 1293 812" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="1282" y="837" text-anchor="middle" fill="#75431E" font-family="Noto Sans SC, Inter, Arial, sans-serif" font-size="12" font-weight="700">Human</text>
+  <text x="1282" y="856" text-anchor="middle" fill="#75431E" font-family="Noto Sans SC, Inter, Arial, sans-serif" font-size="12" font-weight="700">approval</text>
+  <text x="1282" y="878" text-anchor="middle" fill="#93694A" font-family="Noto Sans SC, Inter, Arial, sans-serif" font-size="9">handoff</text>
+  <text x="1282" y="895" text-anchor="middle" fill="#93694A" font-family="Noto Sans SC, Inter, Arial, sans-serif" font-size="9">resume</text>
+
+  <!-- executor -->
+  <path d="M842 846 Q842 826 862 826 H1000 Q1020 826 1020 846 V950 Q1020 970 1000 970 H862 Q842 970 842 950 Z" fill="#EEF5FF" stroke="#6199EC" stroke-width="3"/>
+  <circle cx="879" cy="866" r="19" fill="#2F7CF6"/>
+  <path d="M869 859 L877 867 L869 875 M883 876 H891" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="903" y="870" fill="#214B7D" font-family="Noto Sans SC, Inter, Arial, sans-serif" font-size="13" font-weight="700">Tool Executor</text>
+  <text x="867" y="904" fill="#5D728C" font-family="Noto Sans SC, Inter, Arial, sans-serif" font-size="11">进程 / 文件 / 网络 / MCP</text>
+  <rect x="867" y="918" width="128" height="27" rx="13" fill="#DDEAFF"/>
+  <text x="931" y="936" text-anchor="middle" fill="#2A63AE" font-family="Noto Sans SC, Inter, Arial, sans-serif" font-size="10" font-weight="700">沙箱 / 隔离执行</text>
+  <text x="931" y="961" text-anchor="middle" fill="#7B8CA1" font-family="Noto Sans SC, Inter, Arial, sans-serif" font-size="9">external side effect</text>
+
+  <!-- observation -->
+  <path d="M518 846 Q518 826 538 826 H754 Q774 826 774 846 V950 Q774 970 754 970 H538 Q518 970 518 950 Z" fill="#EAF9F3" stroke="#48B78E" stroke-width="3"/>
+  <circle cx="555" cy="866" r="19" fill="#15A878"/>
+  <path d="M544 866 C550 856 562 856 568 866 C562 876 550 876 544 866 Z" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="556" cy="866" r="4" fill="#FFFFFF"/>
+  <text x="578" y="870" fill="#1D674F" font-family="Noto Sans SC, Inter, Arial, sans-serif" font-size="12" font-weight="700">Observation / Tool Result</text>
+  <text x="544" y="904" fill="#58786B" font-family="Noto Sans SC, Inter, Arial, sans-serif" font-size="11">stdout / stderr · 文件 diff</text>
+  <text x="544" y="926" fill="#58786B" font-family="Noto Sans SC, Inter, Arial, sans-serif" font-size="11">结构化结果 · 错误 / 状态</text>
+  <text x="544" y="951" fill="#7A8E86" font-family="Noto Sans SC, Inter, Arial, sans-serif" font-size="9">evidence for next turn</text>
+
+  <!-- update context -->
+  <path d="M454 650 Q454 632 472 632 H662 Q680 632 680 650 V726 Q680 744 662 744 H472 Q454 744 454 726 Z" fill="#ECFAF5" stroke="#54B991" stroke-width="2"/>
+  <circle cx="488" cy="669" r="17" fill="#15A878"/>
+  <path d="M478 669 H498 M488 659 V679" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="517" y="674" fill="#1D674F" font-family="Noto Sans SC, Inter, Arial, sans-serif" font-size="15" font-weight="700">更新上下文</text>
+  <text x="480" y="707" fill="#5B786D" font-family="Noto Sans SC, Inter, Arial, sans-serif" font-size="11">追加 observation · 收敛状态</text>
+  <text x="480" y="728" fill="#7A8E86" font-family="Noto Sans SC, Inter, Arial, sans-serif" font-size="9">next turn context</text>
+
+  <!-- central ownership medallion -->
+  <circle cx="840" cy="617" r="120" fill="#F1EDFF" stroke="#B3A3EE" stroke-width="3"/>
+  <circle cx="840" cy="617" r="87" fill="#2E2755"/>
+  <circle cx="840" cy="573" r="23" fill="#7C4DFF"/>
+  <path d="M829 573 H851 M840 562 V584" stroke="#FFFFFF" stroke-width="3"/>
+  <text x="840" y="616" text-anchor="middle" fill="#FFFFFF" font-family="Noto Sans SC, Inter, Arial, sans-serif" font-size="18" font-weight="700">Agent Runtime</text>
+  <text x="840" y="641" text-anchor="middle" fill="#D8D0F8" font-family="Noto Sans SC, Inter, Arial, sans-serif" font-size="12">核心循环所有者</text>
+  <rect x="779" y="658" width="122" height="25" rx="12" fill="#493B82"/>
+  <text x="840" y="675" text-anchor="middle" fill="#EEE9FF" font-family="Noto Sans SC, Inter, Arial, sans-serif" font-size="9" font-weight="700">MODEL ↔ TOOL</text>
+
+  <!-- termination guards -->
+  <path d="M448 1035 Q448 1015 468 1015 H1264 Q1284 1015 1284 1035 V1136 Q1284 1156 1264 1156 H468 Q448 1156 448 1136 Z" fill="#FFF5F2" stroke="#DE6A60" stroke-width="3"/>
+  <text x="476" y="1045" fill="#933E37" font-family="Noto Sans SC, Inter, Arial, sans-serif" font-size="12" font-weight="700">TERMINATION GUARDS · 每轮终止守卫</text>
+  <g font-family="Noto Sans SC, Inter, Arial, sans-serif">
+    <polygon points="482,1070 497,1055 573,1055 588,1070 573,1106 497,1106" fill="#FFE5DF" stroke="#DD6A60"/>
+    <text x="535" y="1078" text-anchor="middle" fill="#8E4039" font-size="11" font-weight="700">max turns</text>
+    <text x="535" y="1096" text-anchor="middle" fill="#A06A65" font-size="9">轮次上限</text>
+    <polygon points="610,1070 625,1055 747,1055 762,1070 747,1106 625,1106" fill="#FFF0DD" stroke="#E99A4D"/>
+    <text x="686" y="1078" text-anchor="middle" fill="#854C20" font-size="11" font-weight="700">token / time budget</text>
+    <text x="686" y="1096" text-anchor="middle" fill="#9A7353" font-size="9">预算耗尽</text>
+    <polygon points="784,1070 799,1055 913,1055 928,1070 913,1106 799,1106" fill="#FFE5DF" stroke="#DD6A60"/>
+    <text x="856" y="1078" text-anchor="middle" fill="#8E4039" font-size="11" font-weight="700">cancel / error</text>
+    <text x="856" y="1096" text-anchor="middle" fill="#A06A65" font-size="9">用户取消 / 不可恢复错误</text>
+    <path d="M964 1061 L984 1053 L1004 1061 V1081 C1004 1095 993 1106 984 1111 C975 1106 964 1095 964 1081 Z" fill="#DC5A52"/>
+    <rect x="977" y="1071" width="14" height="14" rx="2" fill="#FFFFFF"/>
+    <text x="1022" y="1079" fill="#8E4039" font-size="12" font-weight="700">终止并持久化</text>
+    <text x="1022" y="1100" fill="#9C6A65" font-size="9">可恢复状态 / 错误原因 / 最后事件</text>
+  </g>
+  <path d="M588 1081 H606 M762 1081 H780 M928 1081 H960" fill="none" stroke="#DC5A52" stroke-width="3" marker-end="url(#arrow-red)"/>
+  <rect x="718" y="1120" width="248" height="24" rx="12" fill="#FFE0DB"/>
+  <text x="842" y="1137" text-anchor="middle" fill="#99463F" font-family="Noto Sans SC, Inter, Arial, sans-serif" font-size="9" font-weight="700">任一触发 → terminate / handoff / resumable state</text>
+
+  <rect x="456" y="1167" width="864" height="18" rx="9" fill="#EAE4FF"/>
+  <text x="888" y="1180" text-anchor="middle" fill="#5D48A4" font-family="Noto Sans SC, Inter, Arial, sans-serif" font-size="9" font-weight="700">外部 Agent CLI 执行完整模型—工具闭环；Open Design 只观察、编排、取消与呈现</text>
+
+</svg>

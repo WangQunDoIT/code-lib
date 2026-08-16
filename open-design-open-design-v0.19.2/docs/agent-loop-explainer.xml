@@ -1,0 +1,164 @@
+<h1>Agent Loop：从概念源流到 Open Design 的代码边界</h1>
+
+<callout emoji="💡" background-color="light-blue" border-color="blue">
+  <p><b>一句话定义：</b>Agent Loop 是运行时反复执行“模型决策 → 工具执行 → 结果观察 → 更新上下文 → 再次决策”的控制闭环，直到模型给出最终答案，或被人工审批、轮次上限、预算、取消、错误等条件终止。</p>
+</callout>
+
+<h2>1. 到底什么是 Agent Loop</h2>
+
+<p>单次大模型调用只会根据当前输入产生一次输出。Code Agent 之所以能够读代码、搜索文件、修改工程、运行测试并根据失败结果继续修正，不是因为模型一次生成就完成了全部工作，而是因为模型外部有一个运行时不断把“行动结果”重新喂给模型。这个负责推进多轮“思考—行动—观察”的控制结构，就是 Agent Loop。</p>
+
+<p>它的核心不是某个固定类名，也不是简单写一个 <code>while</code> 循环，而是<b>谁拥有下一步控制权</b>：谁调用模型、解析工具请求、执行或拒绝工具、把结果追加到上下文、判断是否继续，并在必要时暂停或终止。只要这些职责形成闭环，即使代码被拆散在多个模块、回调或流式协议中，仍然构成 Agent Loop。</p>
+
+<p>一个典型循环按以下顺序运行：</p>
+
+<ol>
+  <li seq="auto">接收用户目标，并组装系统提示、会话历史、工作区状态、技能和可用工具定义。</li>
+  <li seq="auto">调用大模型，让模型基于当前上下文生成文本、工具调用、转交请求或最终答案。</li>
+  <li seq="auto">解析模型输出；如果已经满足终止条件，则返回最终答案并结束本次 Run。</li>
+  <li seq="auto">如果模型请求工具，则先经过参数校验、权限策略和必要的人工审批，再在受控环境中执行工具。</li>
+  <li seq="auto">把工具结果、错误、文件变化和执行状态作为 Observation / Tool Result 写回上下文。</li>
+  <li seq="auto">再次调用模型，让它根据新观察调整计划；如此循环，直到完成或触发终止守卫。</li>
+</ol>
+
+<h2>2. Agent Loop 核心流程</h2>
+
+<p>图中紫色闭环表示 Agent Runtime 真正拥有的“模型—工具—观察”循环；外围蓝色区域表示 Open Design 的编排职责。Open Design 可以准备上下文、启动进程、转发事件和取消运行，但在主路径上并不替外部 Code Agent 决定下一步该调用哪个工具。</p>
+
+<h2>3. 它和其他“循环”有什么区别</h2>
+
+<table>
+  <colgroup><col width="150"/><col width="320"/><col width="210"/></colgroup>
+  <thead>
+    <tr><th background-color="light-gray">概念</th><th background-color="light-gray">主要职责</th><th background-color="light-gray">与 Agent Loop 的关系</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><b>LLM Call</b></td><td>根据一次输入产生一次输出</td><td>只是循环中的一次决策</td></tr>
+    <tr><td><b>Agent Loop</b></td><td>在模型、工具和观察之间持续推进控制流</td><td>核心闭环</td></tr>
+    <tr><td><b>Chat Loop</b></td><td>管理用户与助手的消息往返、界面状态和流式展示</td><td>可能承载 Agent Loop，但两者不等同</td></tr>
+    <tr><td><b>Workflow / Pipeline</b></td><td>按预定义步骤、DAG 或状态机执行任务</td><td>步骤通常由程序预先规定；Agent Loop 的下一步由模型动态决定</td></tr>
+    <tr><td><b>Run Lifecycle</b></td><td>管理 queued、running、completed、failed、cancelled 等运行状态</td><td>包住一次循环的生命周期</td></tr>
+    <tr><td><b>Tool-loop Guard</b></td><td>识别重复失败或无进展的工具调用并告警、熔断</td><td>观察和约束循环，不负责日常决策</td></tr>
+  </tbody>
+</table>
+
+<p>因此，仓库里出现 <code>tool_use</code>、<code>tool_result</code>、SSE 重连或进程轮询，并不能单独证明它实现了 Agent Loop。必须继续确认：代码是否在工具执行后把结果追加给模型，并重新发起下一轮模型调用。</p>
+
+<h2>4. “Agent Loop”这个名词从哪里来</h2>
+
+<p><b>它不是一个有单一发明人的专有名词。</b>“Agent Loop”更像工程界对智能体控制闭环的描述性简称，思想根源可以追溯到经典智能体的“感知—决策—行动”结构。机器人、游戏 AI、自治系统和强化学习环境都长期使用类似闭环，只是具体名称可能是 sense–plan–act、perceive–decide–act 或 control loop。</p>
+
+<p>在大模型智能体语境中，2022 年发布的 <a href="https://arxiv.org/abs/2210.03629">ReAct：Synergizing Reasoning and Acting in Language Models</a> 是重要的概念来源之一。ReAct 把推理轨迹、行动和环境观察交错起来，使模型能够根据真实反馈修正后续行为。它显著推动了今天常见的“reason → act → observe → repeat”范式，但不宜把“Agent Loop”这个普通术语本身归功于 ReAct 论文。</p>
+
+<p>随后，Agent SDK、工具调用框架和 Code Agent 产品把这个结构工程化。以 <a href="https://openai.github.io/openai-agents-python/running_agents/">OpenAI Agents SDK 的 Running agents 文档</a>为例，其内置运行循环会反复调用模型：最终输出则结束，handoff 则切换 Agent，工具调用则执行并把结果送回模型，同时用最大轮次等机制限制运行。这类公开文档让 “agent loop” 逐渐成为行业通用说法，而不是一项单独的协议标准。</p>
+
+<h2>5. Open Design 代码库里有 Agent Loop 吗</h2>
+
+<p><b>结论是“有这个概念，也有相关代码，但要区分主路径与特例”。</b>Open Design 的主要自治 Code Agent 路径明确把完整循环委托给用户已有的 Agent CLI；仓库自身负责外层编排、协议桥接、事件归一化和运行保护。与此同时，BYOK/API 聊天路径为了媒体生成能力，确实内置了一个范围很窄、最多三轮的工具循环。</p>
+
+<h3>5.1 主路径：完整 Agent Loop 由外部 CLI 持有</h3>
+
+<p><code>docs/agent-adapters.md:5</code> 直接写明：模型调用、工具使用、上下文管理、权限、恢复和取消等完整循环都交给现有 Code Agent CLI。<code>docs/agent-adapters.md:17</code> 又强调 Adapter 不是实现循环的类，而是描述如何启动和解析某个 CLI 的普通数据对象。<code>docs/spec.md:42</code> 把循环所有者定义为 Claude Code、Codex、Cursor Agent、OpenCode 等用户已有 CLI；<code>docs/spec.md:115</code> 将“重新发明 Agent Loop”列为非目标。</p>
+
+<table>
+  <colgroup><col width="280"/><col width="160"/><col width="280"/></colgroup>
+  <thead>
+    <tr><th background-color="light-gray">代码位置</th><th background-color="light-gray">关键实现</th><th background-color="light-gray">它说明了什么</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>apps/daemon/src/runtimes/types.ts:126</code></td><td><code>RuntimeAgentDef</code></td><td>Adapter 是包含 binary、参数构造、流格式、能力标记的数据契约</td></tr>
+    <tr><td><code>apps/daemon/src/runtimes/defs/opencode.ts:45–79</code></td><td>构造 <code>opencode run --format json</code>，通过 stdin 传 Prompt</td><td>Open Design 只声明如何调用 OpenCode；模型和工具闭环在 OpenCode 内部运行</td></tr>
+    <tr><td><code>apps/daemon/src/server.ts:11742</code></td><td>调用 <code>def.buildArgs(...)</code></td><td>把统一上下文转换成目标 CLI 的调用参数</td></tr>
+    <tr><td><code>apps/daemon/src/server.ts:12348</code></td><td><code>spawn(...)</code> 外部进程</td><td>真正的 Agent Runtime 是独立子进程</td></tr>
+    <tr><td><code>apps/daemon/src/server.ts:13426–13438</code></td><td>解析 JSON Event Stream</td><td>将外部运行时事件归一化并转发，而不是自己选择工具</td></tr>
+    <tr><td><code>apps/daemon/src/agent-protocol/acp/session.ts:103–118, 561–572</code></td><td>ACP 握手、<code>session/prompt</code>、更新与权限消息</td><td>协议桥负责通信；ACP Agent 仍拥有内部决策循环</td></tr>
+    <tr><td><code>packages/contracts/src/api/chat.ts:817–824</code></td><td><code>tool_use</code> / <code>tool_result</code></td><td>定义统一事件合同，供 UI、日志和守卫消费</td></tr>
+  </tbody>
+</table>
+
+<h3>5.2 特例：BYOK/API 路径有一个窄化工具循环</h3>
+
+<p><code>apps/daemon/src/routes/chat.ts:1493–1501</code> 明确称其为 daemon-side tool loop：模型返回工具调用后，Daemon 在本地执行媒体工具，把 assistant/tool 消息追加到会话，再次请求模型。Anthropic 路径的循环位于 <code>chat.ts:1983–2013</code>，OpenAI 兼容路径位于 <code>chat.ts:2271–2313</code>，Gemini 也有对应实现；它们都受 <code>MAX_BYOK_TOOL_LOOPS = 3</code> 限制。</p>
+
+<p>这是一个真实的“模型 → 工具 → 结果 → 再调用模型”闭环，但用途主要是为没有 Agent Runtime 脚手架的 BYOK 聊天补齐图片、视频等媒体工具能力。它不等于通用 Code Agent Loop：它不负责完整的代码搜索、编辑、测试、长期上下文、技能执行和多工具自治。</p>
+
+<h3>5.3 守卫：Open Design 能观察并熔断外部循环</h3>
+
+<p><code>apps/daemon/src/tool-loop-guard.ts</code> 会观察所有运行时归一化后的 <code>tool_use</code> / <code>tool_result</code>，识别连续失败和同一动作反复失败。<code>apps/daemon/src/server.ts:12897–12967</code> 把它接入统一事件出口：默认可以告警，配置为 halt 时会中止 ACP 会话并终止外部进程。这个模块很重要，但它是“看门狗 / 熔断器”，不是拥有日常模型决策的 Agent Loop。</p>
+
+<h2>6. Open Design 与外部 Agent Runtime 的职责边界</h2>
+
+<table>
+  <colgroup><col width="250"/><col width="250"/><col width="250"/></colgroup>
+  <thead>
+    <tr><th background-color="light-gray">阶段</th><th background-color="light-gray">Open Design</th><th background-color="light-gray">外部 Code Agent CLI</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>输入准备</td><td>组合用户 brief、Skill、DESIGN.md、工作目录和运行选项</td><td>把输入纳入自己的系统提示和上下文管理</td></tr>
+    <tr><td>模型决策</td><td>主路径不负责</td><td>调用模型并决定回答、调用工具、继续或结束</td></tr>
+    <tr><td>工具执行</td><td>提供进程环境、协议桥、权限策略与外层保护</td><td>选择工具、组织参数、处理结果并继续推理</td></tr>
+    <tr><td>事件与 UI</td><td>把各 CLI 输出归一化为 thinking、text、tool_use、tool_result、usage、error，再通过 SSE 展示</td><td>产生原始流式事件或 ACP 更新</td></tr>
+    <tr><td>生命周期</td><td>启动、恢复、取消、超时、错误映射、重复失败告警或熔断</td><td>维护 Agent 内部轮次和原生会话</td></tr>
+    <tr><td>产物</td><td>记录文件变化、Artifact、预览、版本和导出</td><td>通过读写、Shell 等工具真正修改工作区</td></tr>
+  </tbody>
+</table>
+
+<p>这里的关键设计是<b>控制面与执行面分离</b>：Open Design 是面向多种 Agent 的产品控制面；外部 CLI 是拥有模型—工具闭环的执行面。外层可以观测、限制和终止执行面，但不需要复制每个 Agent 已经成熟的上下文压缩、工具调度和权限交互。</p>
+
+<h2>7. 用伪代码看清“谁拥有循环”</h2>
+
+<pre lang="typescript" caption="通用 Agent Loop"><code>context = buildContext(userGoal, history, tools)
+
+for (turn = 0; turn &lt; maxTurns; turn++) {
+  response = await model.generate(context)
+
+  if (response.isFinal) return response.text
+  if (response.needsApproval) await waitForHuman()
+
+  for (call of response.toolCalls) {
+    policy.check(call)
+    result = await toolExecutor.run(call)
+    context.append(call, result)
+  }
+}
+
+throw new MaxTurnsExceeded()</code></pre>
+
+<p>如果某个模块只做下面这些事，它通常是 Harness / Orchestrator，而不是循环所有者：构造命令参数、<code>spawn</code> 外部 Agent、解析 stdout/JSON-RPC、把事件转成 SSE、显示工具卡片、处理取消和超时。Open Design 的主路径正是这种结构。</p>
+
+<h2>8. 如何判断一个代码库是否真的实现了 Agent Loop</h2>
+
+<p>阅读源码时，不要只搜索 “agent loop” 字符串。更可靠的方法是寻找以下五个闭环证据：</p>
+
+<ol>
+  <li seq="auto"><b>重复模型调用：</b>存在根据上一轮结果再次请求模型的控制路径。</li>
+  <li seq="auto"><b>工具分派：</b>模型产生结构化工具请求，运行时能校验并执行它。</li>
+  <li seq="auto"><b>观察回填：</b>工具结果以 tool/result/observation 消息重新进入模型上下文。</li>
+  <li seq="auto"><b>上下文延续：</b>历史、状态、计划或会话标识能跨轮保留，并处理截断或压缩。</li>
+  <li seq="auto"><b>终止规则：</b>最终答案、最大轮次、预算、取消、审批、错误或熔断能结束或暂停循环。</li>
+</ol>
+
+<p>若模型只被调用一次，后续代码仅把流式输出展示到 UI，那么它不是完整 Agent Loop。若仓库只是启动另一个 Agent 进程并转发事件，则循环存在于系统整体中，但所有权在被启动的外部 Runtime。</p>
+
+<h2>9. 术语补充</h2>
+
+<table>
+  <colgroup><col width="160"/><col width="570"/></colgroup>
+  <thead><tr><th background-color="light-gray">术语</th><th background-color="light-gray">说明</th></tr></thead>
+  <tbody>
+    <tr><td><b>Agent</b></td><td>以目标为导向，能够观察环境、选择行动并持续调整行为的软件实体；LLM 通常是决策组件，而不是完整 Agent 的全部。</td></tr>
+    <tr><td><b>Runtime / Harness</b></td><td>承载模型调用、工具、上下文、权限、循环控制和事件的运行时外壳。不同项目对两词边界并不完全统一。</td></tr>
+    <tr><td><b>Tool Call</b></td><td>模型输出的结构化行动请求，通常包含工具名、调用 ID 和参数。</td></tr>
+    <tr><td><b>Tool Result / Observation</b></td><td>工具执行后的结构化结果，是模型下一轮决策的新证据；错误也属于观察。</td></tr>
+    <tr><td><b>Turn / Run / Session</b></td><td>Turn 通常指一次模型轮次；Run 指从目标开始到完成或终止的一次执行；Session 指可跨多个 Turn 或 Run 延续的会话。具体定义以项目协议为准。</td></tr>
+    <tr><td><b>ReAct</b></td><td>Reasoning and Acting 的组合范式，把推理、行动和环境观察交错进行，是现代 LLM Agent Loop 的重要思想来源。</td></tr>
+    <tr><td><b>ACP</b></td><td>Agent Client Protocol。Open Design 用 JSON-RPC 与支持 ACP 的外部 Agent 交互，包括初始化、创建或恢复会话、发送 Prompt、接收更新和处理权限请求。ACP 是通信协议，不等于 Agent Loop 本身。</td></tr>
+    <tr><td><b>SSE</b></td><td>Server-Sent Events。Open Design 用它把思考、文本、工具调用、结果和状态单向流式推送到 Web UI；SSE 是传输机制，也不等于 Agent Loop。</td></tr>
+  </tbody>
+</table>
+
+<h2>10. 总结</h2>
+
+<p>Agent Loop 是让大模型从“一次回答”升级为“持续行动者”的控制闭环。这个词没有唯一发明人或唯一实现标准；ReAct 等工作为现代 LLM 智能体提供了清晰的“推理—行动—观察”范式，随后被各类 Agent Runtime 工程化。</p>
+
+<p>在 Open Design 中，不能简单回答“有”或“没有”：主产品路径有完整 Agent Loop，但它运行在 Claude Code、Codex、OpenCode 等外部 CLI 内；Open Design 自己实现的是多 Runtime 编排、协议适配、事件归一化、产物管理与循环守卫。只有 BYOK 媒体工具路径内置了一个最多三轮的窄化工具循环。理解这层所有权边界，才能准确判断源码中每个模块究竟是在“驱动智能体”，还是在“承载和治理智能体”。</p>

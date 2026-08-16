@@ -1,0 +1,545 @@
+## opencode-1.17.11 外部依赖与功能说明
+- **@actions/artifact**：GitHub Actions artifact 管理（上传/下载）（版本: 5.0.1 / 4.0.0）
+- **@actions/core**：GitHub Actions 插件运行时与日志/注入（版本: 1.11.1）
+- **@actions/github**：GitHub REST API 客户端（版本: 6.0.1）
+- **@agentclientprotocol/sdk**：Agent 通信协议 SDK（工具调用与会话）（版本: 0.21.0）
+- **@ai-sdk/alibaba**：Vercel AI SDK 的 alibaba 模型接入 provider（版本: 1.0.17）
+- **@ai-sdk/amazon-bedrock**：Vercel AI SDK 的 amazon-bedrock 模型接入 provider（版本: 4.0.112）
+- **@ai-sdk/anthropic**：Vercel AI SDK 的 anthropic 模型接入 provider（版本: 3.0.82）
+- **@ai-sdk/azure**：Vercel AI SDK 的 azure 模型接入 provider（版本: 3.0.49）
+- **@ai-sdk/cerebras**：Vercel AI SDK 的 cerebras 模型接入 provider（版本: 2.0.41）
+- **@ai-sdk/cohere**：Vercel AI SDK 的 cohere 模型接入 provider（版本: 3.0.27）
+- **@ai-sdk/deepinfra**：Vercel AI SDK 的 deepinfra 模型接入 provider（版本: 2.0.41）
+- **@ai-sdk/gateway**：Vercel AI SDK 的 gateway 模型接入 provider（版本: 3.0.104）
+- **@ai-sdk/google**：Vercel AI SDK 的 google 模型接入 provider（版本: 3.0.73）
+- **@ai-sdk/google-vertex**：Vercel AI SDK 的 google-vertex 模型接入 provider（版本: 4.0.128）
+- **@ai-sdk/groq**：Vercel AI SDK 的 groq 模型接入 provider（版本: 3.0.31）
+- **@ai-sdk/mistral**：Vercel AI SDK 的 mistral 模型接入 provider（版本: 3.0.27）
+- **@ai-sdk/openai**：Vercel AI SDK 的 openai 模型接入 provider（版本: 3.0.48 / 3.0.53）
+- **@ai-sdk/openai-compatible**：Vercel AI SDK 的 openai-compatible 模型接入 provider（版本: 2.0.37 / 2.0.41）
+- **@ai-sdk/perplexity**：Vercel AI SDK 的 perplexity 模型接入 provider（版本: 3.0.26）
+- **@ai-sdk/provider**：Vercel AI SDK 的 provider 模型接入 provider（版本: 3.0.8）
+- **@ai-sdk/provider-utils**：Vercel AI SDK 的 provider-utils 模型接入 provider（版本: 4.0.23）
+- **@ai-sdk/togetherai**：Vercel AI SDK 的 togetherai 模型接入 provider（版本: 2.0.41）
+- **@ai-sdk/vercel**：Vercel AI SDK 的 vercel 模型接入 provider（版本: 2.0.39）
+- **@ai-sdk/xai**：Vercel AI SDK 的 xai 模型接入 provider（版本: 3.0.82）
+- **@astrojs/check**：Astro 插件（check）（版本: 0.9.6）
+- **@astrojs/cloudflare**：Astro 插件（cloudflare）（版本: 12.6.3）
+- **@astrojs/markdown-remark**：Astro 插件（markdown-remark）（版本: 6.3.1）
+- **@astrojs/solid-js**：Astro 插件（solid-js）（版本: 5.1.0）
+- **@astrojs/starlight**：Astro 插件（starlight）（版本: 0.34.3）
+- **@aws-sdk/client-athena**：AWS Athena 客户端（版本: 3.933.0）
+- **@aws-sdk/client-firehose**：AWS Firehose 客户端（版本: 3.933.0）
+- **@aws-sdk/client-s3**：AWS S3 客户端（版本: 3.933.0）
+- **@aws-sdk/client-sts**：AWS STS 客户端（版本: 3.782.0）
+- **@aws-sdk/credential-providers**：AWS 凭证链（版本: 3.1057.0）
+- **@babel/core**：Babel 编译器核心（版本: 7.28.4）
+- **@clack/prompts**：交互式终端提示（版本: 1.0.0-alpha.1）
+- **@cloudflare/vite-plugin**：Cloudflare 构建插件（版本: 1.15.2）
+- **@cloudflare/workers-types**：Cloudflare Workers 类型（版本: catalog:）
+- **@effect/opentelemetry**：Effect 运行时生态组件（版本: catalog:）
+- **@effect/platform-node**：Effect 运行时生态组件（版本: catalog: / 4.0.0-beta.83）
+- **@effect/platform-node-shared**：Effect 运行时生态组件（版本: 4.0.0-beta.83）
+- **@effect/sql-sqlite-bun**：Effect 运行时生态组件（版本: catalog:）
+- **@ff-labs/fff-bun**：Bun 文件系统工具（版本: 0.9.4）
+- **@fontsource/ibm-plex-mono**：字体资源（版本: 5.2.5）
+- **@gitlab/opencode-gitlab-auth**：通用第三方库/工具（版本: 1.3.3）
+- **@happy-dom/global-registrator**：测试环境全局注册（版本: 20.0.11）
+- **@hey-api/openapi-ts**：OpenAPI TS 客户端生成（版本: 0.90.10）
+- **@hono/standard-validator**：Hono 验证中间件（版本: catalog:）
+- **@ibm/plex**：字体资源（版本: 6.4.1）
+- **@jsx-email/all**：邮件模板组件（版本: 2.2.3）
+- **@jsx-email/cli**：邮件模板 CLI（版本: 1.4.3）
+- **@jsx-email/render**：邮件渲染（版本: 1.1.1）
+- **@kobalte/core**：Solid UI 组件（版本: catalog:）
+- **@lydell/node-pty**：跨平台 PTY（版本: catalog:）
+- **@lydell/node-pty-darwin-arm64**：通用第三方库/工具（版本: 1.2.0-beta.12）
+- **@lydell/node-pty-darwin-x64**：通用第三方库/工具（版本: 1.2.0-beta.12）
+- **@lydell/node-pty-linux-arm64**：通用第三方库/工具（版本: 1.2.0-beta.12）
+- **@lydell/node-pty-linux-x64**：通用第三方库/工具（版本: 1.2.0-beta.12）
+- **@lydell/node-pty-win32-arm64**：通用第三方库/工具（版本: 1.2.0-beta.12）
+- **@lydell/node-pty-win32-x64**：通用第三方库/工具（版本: 1.2.0-beta.12）
+- **@modelcontextprotocol/sdk**：Model Context Protocol 客户端（版本: 1.29.0）
+- **@npmcli/arborist**：npm 依赖树解析（版本: 9.4.0）
+- **@npmcli/config**：npm 配置（版本: 10.8.1）
+- **@octokit/auth-app**：GitHub SDK 子包（auth-app）（版本: 8.0.1）
+- **@octokit/graphql**：GitHub SDK 子包（graphql）（版本: 9.0.2 / 9.0.1）
+- **@octokit/rest**：GitHub SDK 子包（rest）（版本: catalog:）
+- **@octokit/webhooks-types**：GitHub SDK 子包（webhooks-types）（版本: 7.6.1）
+- **@openauthjs/openauth**：OAuth/OIDC 工具链（版本: 0.0.0-20250322224806 / catalog:）
+- **@openrouter/ai-sdk-provider**：OpenRouter 适配（版本: 2.9.0）
+- **@opentelemetry/api**：可观测性 API（版本: 1.9.0）
+- **@opentelemetry/context-async-hooks**：Async context（版本: 2.6.1）
+- **@opentelemetry/exporter-trace-otlp-http**：Trace OTLP 导出（版本: 0.214.0）
+- **@opentelemetry/sdk-trace-base**：Tracing SDK（版本: 2.6.1）
+- **@opentelemetry/sdk-trace-node**：Node tracing（版本: 2.6.1）
+- **@opentui/core**：终端 UI 框架核心（版本: catalog: / >=0.3.4）
+- **@opentui/keymap**：终端快捷键（版本: catalog: / >=0.3.4）
+- **@opentui/solid**：TUI 与 Solid 的适配（版本: catalog: / >=0.3.4）
+- **@parcel/watcher**：文件系统监听（版本: 2.5.1）
+- **@parcel/watcher-darwin-arm64**：文件监听/打包工具（版本: 2.5.1）
+- **@parcel/watcher-darwin-x64**：文件监听/打包工具（版本: 2.5.1）
+- **@parcel/watcher-linux-arm64-glibc**：文件监听/打包工具（版本: 2.5.1）
+- **@parcel/watcher-linux-arm64-musl**：文件监听/打包工具（版本: 2.5.1）
+- **@parcel/watcher-linux-x64-glibc**：文件监听/打包工具（版本: 2.5.1）
+- **@parcel/watcher-linux-x64-musl**：文件监听/打包工具（版本: 2.5.1）
+- **@parcel/watcher-win32-arm64**：文件监听/打包工具（版本: 2.5.1）
+- **@parcel/watcher-win32-x64**：文件监听/打包工具（版本: 2.5.1）
+- **@pierre/diffs**：文本 diff 工具（版本: catalog:）
+- **@pierre/trees**：树结构工具（版本: 1.0.0-beta.4）
+- **@planetscale/database**：通用第三方库/工具（版本: 1.19.0）
+- **@playwright/test**：浏览器自动化测试（版本: catalog:）
+- **@sentry/solid**：Sentry(前端) 错误追踪（版本: catalog:）
+- **@sentry/vite-plugin**：Vite 下 Sentry 上报插件（版本: catalog:）
+- **@shikijs/stream**：代码高亮流式（版本: catalog:）
+- **@shikijs/transformers**：Shiki 转换器（版本: 3.9.2 / 3.20.0）
+- **@silvia-odwyer/photon-node**：图片处理（版本: 0.3.4）
+- **@slack/bolt**：Slack 应用/机器人框架（版本: ^3.17.1）
+- **@smithy/eventstream-codec**：AWS smithy 运行时（版本: 4.2.7 / 4.2.14）
+- **@smithy/util-utf8**：AWS smithy 编解码（版本: 4.2.0 / 4.2.2）
+- **@solid-primitives/active-element**：Solid 原语（primitive）（版本: 2.1.3）
+- **@solid-primitives/audio**：Solid 原语（版本: 1.4.2）
+- **@solid-primitives/bounds**：Solid 原语（primitive）（版本: 0.1.3）
+- **@solid-primitives/event-bus**：Solid 原语（版本: 1.1.2）
+- **@solid-primitives/event-listener**：Solid 原语（primitive）（版本: 2.4.5）
+- **@solid-primitives/i18n**：Solid 原语（primitive）（版本: 2.2.1）
+- **@solid-primitives/media**：Solid 原语（primitive）（版本: 2.3.3）
+- **@solid-primitives/resize-observer**：Solid 原语（primitive）（版本: 2.1.3 / 2.1.5）
+- **@solid-primitives/scheduled**：Solid 原语（版本: 1.5.2 / 1.5.3）
+- **@solid-primitives/scroll**：Solid 原语（primitive）（版本: 2.1.3）
+- **@solid-primitives/storage**：Solid 原语（primitive）（版本: catalog:）
+- **@solid-primitives/timer**：Solid 原语（primitive）（版本: 1.4.4）
+- **@solid-primitives/websocket**：Solid 原语（primitive）（版本: 1.3.1）
+- **@solidjs/meta**：SolidJS 生态组件/路由/元信息（版本: catalog:）
+- **@solidjs/router**：SolidJS 生态组件/路由/元信息（版本: catalog: / 0.15.4）
+- **@solidjs/start**：SolidJS 生态组件/路由/元信息（版本: catalog:）
+- **@standard-schema/spec**：Schema 规范工具（版本: 1.0.0）
+- **@storybook/addon-a11y**：通用第三方库/工具（版本: ^10.2.13）
+- **@storybook/addon-docs**：通用第三方库/工具（版本: ^10.2.13）
+- **@storybook/addon-links**：通用第三方库/工具（版本: ^10.2.13）
+- **@storybook/addon-onboarding**：通用第三方库/工具（版本: ^10.2.13）
+- **@storybook/addon-vitest**：通用第三方库/工具（版本: ^10.2.13）
+- **@stripe/stripe-js**：Stripe 前端 SDK（版本: 8.6.1）
+- **@tailwindcss/vite**：通用第三方库/工具（版本: catalog:）
+- **@tanstack/solid-query**：远程数据缓存查询（版本: 5.91.4）
+- **@tanstack/solid-virtual**：虚拟列表（版本: catalog:）
+- **@thisbeyond/solid-dnd**：通用第三方库/工具（版本: 0.7.5）
+- **@tsconfig/bun**：通用第三方库/工具（版本: 1.0.9 / catalog:）
+- **@tsconfig/node22**：通用第三方库/工具（版本: 22.0.2 / catalog:）
+- **@types/babel__core**：类型声明（babel__core）（版本: 7.20.5）
+- **@types/bun**：类型声明（bun）（版本: catalog:）
+- **@types/cross-spawn**：类型声明（cross-spawn）（版本: catalog:）
+- **@types/d3-geo**：类型声明（d3-geo）（版本: 3.1.0）
+- **@types/d3-scale**：类型声明（d3-scale）（版本: 4.0.9）
+- **@types/geojson**：类型声明（geojson）（版本: 7946.0.16）
+- **@types/katex**：类型声明（katex）（版本: 0.16.7）
+- **@types/luxon**：类型声明（luxon）（版本: catalog:）
+- **@types/mime-types**：类型声明（mime-types）（版本: 3.0.1）
+- **@types/mocha**：类型声明（mocha）（版本: ^10.0.10）
+- **@types/node**：类型声明（node）（版本: catalog: / 20.x）
+- **@types/npm-package-arg**：类型声明（npm-package-arg）（版本: 6.1.4）
+- **@types/npmcli__arborist**：类型声明（npmcli__arborist）（版本: 6.3.3）
+- **@types/react**：类型声明（react）（版本: 18.0.25）
+- **@types/semver**：类型声明（semver）（版本: ^7.5.8 / catalog:）
+- **@types/topojson-client**：类型声明（topojson-client）（版本: 3.1.5）
+- **@types/topojson-specification**：类型声明（topojson-specification）（版本: 1.0.5）
+- **@types/turndown**：类型声明（turndown）（版本: 5.0.5）
+- **@types/vscode**：类型声明（vscode）（版本: ^1.94.0）
+- **@types/which**：类型声明（which）（版本: 3.0.4）
+- **@types/ws**：类型声明（ws）（版本: 8.18.1）
+- **@types/yargs**：类型声明（yargs）（版本: 17.0.33）
+- **@typescript-eslint/eslint-plugin**：TS ESLint 规则（版本: ^8.31.1）
+- **@typescript-eslint/parser**：TS ESLint 解析器（版本: ^8.31.1）
+- **@typescript/native-preview**：通用第三方库/工具（版本: catalog:）
+- **@upstash/redis**：通用第三方库/工具（版本: 1.38.0）
+- **@valibot/to-json-schema**：通用第三方库/工具（版本: 1.6.0）
+- **@vscode/test-cli**：VSCode 扩展测试工具（版本: ^0.0.11）
+- **@vscode/test-electron**：VSCode 扩展测试环境（版本: ^2.5.2）
+- **@webgpu/types**：WebGPU 类型（版本: 0.1.54）
+- **@zip.js/zip.js**：ZIP 读写（版本: 2.7.62）
+- **ai**：Vercel AI SDK（版本: catalog:）
+- **ai-gateway-provider**：AI 网关适配（版本: 3.1.2）
+- **astro**：Astro 框架（版本: 5.7.13）
+- **aws4fetch**：AWS4 请求签名（版本: 1.0.20 / ^1.0.20）
+- **bonjour-service**：服务发现（版本: 1.3.0）
+- **bun-pty**：Bun PTY（版本: 0.4.8）
+- **chart.js**：图表库（版本: 4.5.1）
+- **chokidar**：文件变更监听（版本: 4.0.3）
+- **clipboardy**：剪贴板（版本: 4.0.0）
+- **cloudflare**：Cloudflare SDK（版本: 5.2.0）
+- **cross-spawn**：跨平台 spawn（版本: catalog:）
+- **d3-geo**：地理坐标变换（版本: 3.1.1）
+- **d3-scale**：比例尺工具（版本: 4.0.2）
+- **decimal.js**：高精度数值（版本: 10.5.0）
+- **diff**：文本差异（版本: catalog:）
+- **dompurify**：HTML 清洗（版本: 3.3.1）
+- **drizzle-kit**：Drizzle 迁移/脚手架（版本: catalog:）
+- **drizzle-orm**：数据库 ORM（版本: catalog:）
+- **effect**：函数式运行时框架（版本: catalog: / 4.0.0-beta.83）
+- **electron**：Electron 运行时（版本: 42.3.3）
+- **electron-builder**：Electron 打包（版本: 26.15.2）
+- **electron-context-menu**：Electron 右键菜单（版本: 4.1.2）
+- **electron-log**：Electron 日志（版本: ^5）
+- **electron-store**：Electron 本地存储（版本: 11.0.2）
+- **electron-updater**：Electron 自动更新（版本: 6.8.9）
+- **electron-vite**：Electron + Vite（版本: ^5）
+- **electron-window-state**：窗口状态持久化（版本: ^5.0.3）
+- **esbuild**：打包器（版本: ^0.25.3）
+- **eslint**：静态检查（版本: ^9.25.1）
+- **fuzzysort**：模糊匹配（版本: 3.1.0 / catalog:）
+- **ghostty-web**：从 GitHub 安装的仓库依赖（版本: github:anomalyco/ghostty-web#main）
+- **gitlab-ai-provider**：GitLab AI（版本: 6.9.3）
+- **glob**：glob 匹配（版本: 13.0.5）
+- **google-auth-library**：Google 认证（版本: 10.5.0）
+- **gray-matter**：FrontMatter 解析（版本: 4.0.3）
+- **heap-snapshot-toolkit**：通用第三方库/工具（版本: 1.1.3）
+- **hono**：轻量 Web 框架（版本: catalog:）
+- **hono-openapi**：Hono OpenAPI 插件（版本: catalog:）
+- **htmlparser2**：HTML 解析（版本: 8.0.2）
+- **husky**：Git hooks 管理（版本: 9.1.7）
+- **i18n-iso-countries**：通用第三方库/工具（版本: 7.14.0）
+- **ignore**：ignore 规则匹配（版本: 7.0.5）
+- **immer**：不可变数据更新（版本: 11.1.4）
+- **jose**：JWT/JWE 工具（版本: 6.0.11）
+- **js-base64**：Base64（版本: 3.7.7）
+- **jsonc-parser**：JSONC 解析（版本: 3.3.1）
+- **katex**：数学公式渲染（版本: 0.16.27）
+- **lang-map**：语言映射（版本: 0.4.0）
+- **luxon**：日期时间（版本: catalog:）
+- **marked**：Markdown 解析（版本: catalog: / ^15）
+- **marked-katex-extension**：Markdown+公式（版本: 5.1.6）
+- **marked-shiki**：Markdown 语法高亮（版本: catalog:）
+- **mime-types**：MIME 推断（版本: 3.0.2）
+- **minimatch**：路径匹配（版本: 10.0.3 / 10.2.5）
+- **morphdom**：DOM 更新（版本: 2.7.8）
+- **motion**：动画（版本: 12.34.5）
+- **motion-dom**：DOM 动画（版本: 12.34.3）
+- **motion-utils**：动画工具（版本: 12.29.2）
+- **mysql2**：MySQL 客户端（版本: 3.14.4）
+- **nitro**：server runtime（版本: 3.0.1-alpha.1）
+- **npm-package-arg**：npm 参数解析（版本: 13.0.2）
+- **open**：打开 URL（版本: 10.1.2）
+- **openai**：OpenAI 官方 SDK（版本: 5.11.0）
+- **opentui-spinner**：终端加载指示（版本: catalog:）
+- **oxlint**：TypeScript linter（版本: 1.60.0）
+- **oxlint-tsgolint**：Oxlint 规则（版本: 0.21.0）
+- **partial-json**：容错 JSON（版本: 0.1.7）
+- **postgres**：PostgreSQL 客户端（版本: 3.4.7）
+- **prettier**：代码格式化（版本: 3.6.2）
+- **react**：React（版本: 18.2.0）
+- **rehype-autolink-headings**：Markdown 标题锚点（版本: 7.1.0）
+- **remeda**：函数式工具（版本: catalog:）
+- **remend**：文本修正辅助（版本: catalog:）
+- **semver**：语义版本（版本: ^7.6.3 / ^7.6.0）
+- **shiki**：语法高亮（版本: catalog:）
+- **solid-js**：Solid（版本: catalog:）
+- **solid-list**：Solid 列表组件（版本: 0.3.0 / catalog:）
+- **solid-stripe**：Stripe for Solid（版本: 0.8.1）
+- **sst**：Serverless Stack（版本: catalog:）
+- **storybook**：组件文档站（版本: ^10.2.13）
+- **storybook-solidjs-vite**：Storybook 插件（版本: ^10.0.9）
+- **strip-ansi**：ANSI 清理（版本: 7.1.2）
+- **stripe**：通用第三方库/工具（版本: 18.0.0）
+- **sury**：编译器辅助（待确认）（版本: 11.0.0-alpha.4）
+- **tailwindcss**：CSS 工具类（版本: catalog:）
+- **toolbeam-docs-theme**：文档站主题（版本: 0.4.8）
+- **topojson-client**：TopoJSON（版本: 3.1.0）
+- **tree-sitter-bash**：bash 解析（版本: 0.25.0）
+- **tree-sitter-powershell**：powershell 解析（版本: 0.25.10）
+- **turbo**：通用第三方库/工具（版本: 2.8.13）
+- **turndown**：HTML 转 Markdown（版本: 7.2.0）
+- **typescript**：TypeScript（版本: catalog: / ^5.8.3 / ^5 / ~5.6.2）
+- **ulid**：ULID 生成（版本: catalog:）
+- **venice-ai-sdk-provider**：Venice AI 适配（版本: 2.0.2）
+- **vite**：Vite（版本: catalog:）
+- **vite-plugin-icons-spritesheet**：图标 sprite 插件（版本: 3.0.1）
+- **vite-plugin-solid**：Vite Solid 插件（版本: catalog:）
+- **vscode-jsonrpc**：JSON-RPC（版本: 8.2.1）
+- **vscode-languageserver-types**：LSP 类型（版本: 3.17.5）
+- **web-tree-sitter**：Web 版 tree-sitter（版本: 0.25.10）
+- **which**：命令路径查找（版本: 6.0.1）
+- **why-is-node-running**：Node 运行诊断（版本: 3.2.2）
+- **world-atlas**：地图底图数据（版本: 2.0.2）
+- **wrangler**：Cloudflare CLI（版本: 4.50.0）
+- **ws**：WebSocket（版本: 8.21.0）
+- **xdg-basedir**：XDG 目录（版本: 5.1.0）
+- **yargs**：CLI 参数解析（版本: 18.0.0）
+- **zod**：运行时校验（版本: catalog:）
+- **zod-openapi**：Zod OpenAPI（版本: 5.4.6）## opencode-1.17.11 外部依赖与功能说明
+- **@actions/artifact**：GitHub Actions artifact 管理（上传/下载）（版本: 5.0.1 / 4.0.0）
+- **@actions/core**：GitHub Actions 插件运行时与日志/注入（版本: 1.11.1）
+- **@actions/github**：GitHub REST API 客户端（版本: 6.0.1）
+- **@agentclientprotocol/sdk**：Agent 通信协议 SDK（工具调用与会话）（版本: 0.21.0）
+- **@ai-sdk/alibaba**：Vercel AI SDK 的 alibaba 模型接入 provider（版本: 1.0.17）
+- **@ai-sdk/amazon-bedrock**：Vercel AI SDK 的 amazon-bedrock 模型接入 provider（版本: 4.0.112）
+- **@ai-sdk/anthropic**：Vercel AI SDK 的 anthropic 模型接入 provider（版本: 3.0.82）
+- **@ai-sdk/azure**：Vercel AI SDK 的 azure 模型接入 provider（版本: 3.0.49）
+- **@ai-sdk/cerebras**：Vercel AI SDK 的 cerebras 模型接入 provider（版本: 2.0.41）
+- **@ai-sdk/cohere**：Vercel AI SDK 的 cohere 模型接入 provider（版本: 3.0.27）
+- **@ai-sdk/deepinfra**：Vercel AI SDK 的 deepinfra 模型接入 provider（版本: 2.0.41）
+- **@ai-sdk/gateway**：Vercel AI SDK 的 gateway 模型接入 provider（版本: 3.0.104）
+- **@ai-sdk/google**：Vercel AI SDK 的 google 模型接入 provider（版本: 3.0.73）
+- **@ai-sdk/google-vertex**：Vercel AI SDK 的 google-vertex 模型接入 provider（版本: 4.0.128）
+- **@ai-sdk/groq**：Vercel AI SDK 的 groq 模型接入 provider（版本: 3.0.31）
+- **@ai-sdk/mistral**：Vercel AI SDK 的 mistral 模型接入 provider（版本: 3.0.27）
+- **@ai-sdk/openai**：Vercel AI SDK 的 openai 模型接入 provider（版本: 3.0.48 / 3.0.53）
+- **@ai-sdk/openai-compatible**：Vercel AI SDK 的 openai-compatible 模型接入 provider（版本: 2.0.37 / 2.0.41）
+- **@ai-sdk/perplexity**：Vercel AI SDK 的 perplexity 模型接入 provider（版本: 3.0.26）
+- **@ai-sdk/provider**：Vercel AI SDK 的 provider 模型接入 provider（版本: 3.0.8）
+- **@ai-sdk/provider-utils**：Vercel AI SDK 的 provider-utils 模型接入 provider（版本: 4.0.23）
+- **@ai-sdk/togetherai**：Vercel AI SDK 的 togetherai 模型接入 provider（版本: 2.0.41）
+- **@ai-sdk/vercel**：Vercel AI SDK 的 vercel 模型接入 provider（版本: 2.0.39）
+- **@ai-sdk/xai**：Vercel AI SDK 的 xai 模型接入 provider（版本: 3.0.82）
+- **@astrojs/check**：Astro 插件（check）（版本: 0.9.6）
+- **@astrojs/cloudflare**：Astro 插件（cloudflare）（版本: 12.6.3）
+- **@astrojs/markdown-remark**：Astro 插件（markdown-remark）（版本: 6.3.1）
+- **@astrojs/solid-js**：Astro 插件（solid-js）（版本: 5.1.0）
+- **@astrojs/starlight**：Astro 插件（starlight）（版本: 0.34.3）
+- **@aws-sdk/client-athena**：AWS Athena 客户端（版本: 3.933.0）
+- **@aws-sdk/client-firehose**：AWS Firehose 客户端（版本: 3.933.0）
+- **@aws-sdk/client-s3**：AWS S3 客户端（版本: 3.933.0）
+- **@aws-sdk/client-sts**：AWS STS 客户端（版本: 3.782.0）
+- **@aws-sdk/credential-providers**：AWS 凭证链（版本: 3.1057.0）
+- **@babel/core**：Babel 编译器核心（版本: 7.28.4）
+- **@clack/prompts**：交互式终端提示（版本: 1.0.0-alpha.1）
+- **@cloudflare/vite-plugin**：Cloudflare 构建插件（版本: 1.15.2）
+- **@cloudflare/workers-types**：Cloudflare Workers 类型（版本: catalog:）
+- **@effect/opentelemetry**：Effect 运行时生态组件（版本: catalog:）
+- **@effect/platform-node**：Effect 运行时生态组件（版本: catalog: / 4.0.0-beta.83）
+- **@effect/platform-node-shared**：Effect 运行时生态组件（版本: 4.0.0-beta.83）
+- **@effect/sql-sqlite-bun**：Effect 运行时生态组件（版本: catalog:）
+- **@ff-labs/fff-bun**：Bun 文件系统工具（版本: 0.9.4）
+- **@fontsource/ibm-plex-mono**：字体资源（版本: 5.2.5）
+- **@gitlab/opencode-gitlab-auth**：通用第三方库/工具（版本: 1.3.3）
+- **@happy-dom/global-registrator**：测试环境全局注册（版本: 20.0.11）
+- **@hey-api/openapi-ts**：OpenAPI TS 客户端生成（版本: 0.90.10）
+- **@hono/standard-validator**：Hono 验证中间件（版本: catalog:）
+- **@ibm/plex**：字体资源（版本: 6.4.1）
+- **@jsx-email/all**：邮件模板组件（版本: 2.2.3）
+- **@jsx-email/cli**：邮件模板 CLI（版本: 1.4.3）
+- **@jsx-email/render**：邮件渲染（版本: 1.1.1）
+- **@kobalte/core**：Solid UI 组件（版本: catalog:）
+- **@lydell/node-pty**：跨平台 PTY（版本: catalog:）
+- **@lydell/node-pty-darwin-arm64**：通用第三方库/工具（版本: 1.2.0-beta.12）
+- **@lydell/node-pty-darwin-x64**：通用第三方库/工具（版本: 1.2.0-beta.12）
+- **@lydell/node-pty-linux-arm64**：通用第三方库/工具（版本: 1.2.0-beta.12）
+- **@lydell/node-pty-linux-x64**：通用第三方库/工具（版本: 1.2.0-beta.12）
+- **@lydell/node-pty-win32-arm64**：通用第三方库/工具（版本: 1.2.0-beta.12）
+- **@lydell/node-pty-win32-x64**：通用第三方库/工具（版本: 1.2.0-beta.12）
+- **@modelcontextprotocol/sdk**：Model Context Protocol 客户端（版本: 1.29.0）
+- **@npmcli/arborist**：npm 依赖树解析（版本: 9.4.0）
+- **@npmcli/config**：npm 配置（版本: 10.8.1）
+- **@octokit/auth-app**：GitHub SDK 子包（auth-app）（版本: 8.0.1）
+- **@octokit/graphql**：GitHub SDK 子包（graphql）（版本: 9.0.2 / 9.0.1）
+- **@octokit/rest**：GitHub SDK 子包（rest）（版本: catalog:）
+- **@octokit/webhooks-types**：GitHub SDK 子包（webhooks-types）（版本: 7.6.1）
+- **@openauthjs/openauth**：OAuth/OIDC 工具链（版本: 0.0.0-20250322224806 / catalog:）
+- **@openrouter/ai-sdk-provider**：OpenRouter 适配（版本: 2.9.0）
+- **@opentelemetry/api**：可观测性 API（版本: 1.9.0）
+- **@opentelemetry/context-async-hooks**：Async context（版本: 2.6.1）
+- **@opentelemetry/exporter-trace-otlp-http**：Trace OTLP 导出（版本: 0.214.0）
+- **@opentelemetry/sdk-trace-base**：Tracing SDK（版本: 2.6.1）
+- **@opentelemetry/sdk-trace-node**：Node tracing（版本: 2.6.1）
+- **@opentui/core**：终端 UI 框架核心（版本: catalog: / >=0.3.4）
+- **@opentui/keymap**：终端快捷键（版本: catalog: / >=0.3.4）
+- **@opentui/solid**：TUI 与 Solid 的适配（版本: catalog: / >=0.3.4）
+- **@parcel/watcher**：文件系统监听（版本: 2.5.1）
+- **@parcel/watcher-darwin-arm64**：文件监听/打包工具（版本: 2.5.1）
+- **@parcel/watcher-darwin-x64**：文件监听/打包工具（版本: 2.5.1）
+- **@parcel/watcher-linux-arm64-glibc**：文件监听/打包工具（版本: 2.5.1）
+- **@parcel/watcher-linux-arm64-musl**：文件监听/打包工具（版本: 2.5.1）
+- **@parcel/watcher-linux-x64-glibc**：文件监听/打包工具（版本: 2.5.1）
+- **@parcel/watcher-linux-x64-musl**：文件监听/打包工具（版本: 2.5.1）
+- **@parcel/watcher-win32-arm64**：文件监听/打包工具（版本: 2.5.1）
+- **@parcel/watcher-win32-x64**：文件监听/打包工具（版本: 2.5.1）
+- **@pierre/diffs**：文本 diff 工具（版本: catalog:）
+- **@pierre/trees**：树结构工具（版本: 1.0.0-beta.4）
+- **@planetscale/database**：通用第三方库/工具（版本: 1.19.0）
+- **@playwright/test**：浏览器自动化测试（版本: catalog:）
+- **@sentry/solid**：Sentry(前端) 错误追踪（版本: catalog:）
+- **@sentry/vite-plugin**：Vite 下 Sentry 上报插件（版本: catalog:）
+- **@shikijs/stream**：代码高亮流式（版本: catalog:）
+- **@shikijs/transformers**：Shiki 转换器（版本: 3.9.2 / 3.20.0）
+- **@silvia-odwyer/photon-node**：图片处理（版本: 0.3.4）
+- **@slack/bolt**：Slack 应用/机器人框架（版本: ^3.17.1）
+- **@smithy/eventstream-codec**：AWS smithy 运行时（版本: 4.2.7 / 4.2.14）
+- **@smithy/util-utf8**：AWS smithy 编解码（版本: 4.2.0 / 4.2.2）
+- **@solid-primitives/active-element**：Solid 原语（primitive）（版本: 2.1.3）
+- **@solid-primitives/audio**：Solid 原语（版本: 1.4.2）
+- **@solid-primitives/bounds**：Solid 原语（primitive）（版本: 0.1.3）
+- **@solid-primitives/event-bus**：Solid 原语（版本: 1.1.2）
+- **@solid-primitives/event-listener**：Solid 原语（primitive）（版本: 2.4.5）
+- **@solid-primitives/i18n**：Solid 原语（primitive）（版本: 2.2.1）
+- **@solid-primitives/media**：Solid 原语（primitive）（版本: 2.3.3）
+- **@solid-primitives/resize-observer**：Solid 原语（primitive）（版本: 2.1.3 / 2.1.5）
+- **@solid-primitives/scheduled**：Solid 原语（版本: 1.5.2 / 1.5.3）
+- **@solid-primitives/scroll**：Solid 原语（primitive）（版本: 2.1.3）
+- **@solid-primitives/storage**：Solid 原语（primitive）（版本: catalog:）
+- **@solid-primitives/timer**：Solid 原语（primitive）（版本: 1.4.4）
+- **@solid-primitives/websocket**：Solid 原语（primitive）（版本: 1.3.1）
+- **@solidjs/meta**：SolidJS 生态组件/路由/元信息（版本: catalog:）
+- **@solidjs/router**：SolidJS 生态组件/路由/元信息（版本: catalog: / 0.15.4）
+- **@solidjs/start**：SolidJS 生态组件/路由/元信息（版本: catalog:）
+- **@standard-schema/spec**：Schema 规范工具（版本: 1.0.0）
+- **@storybook/addon-a11y**：通用第三方库/工具（版本: ^10.2.13）
+- **@storybook/addon-docs**：通用第三方库/工具（版本: ^10.2.13）
+- **@storybook/addon-links**：通用第三方库/工具（版本: ^10.2.13）
+- **@storybook/addon-onboarding**：通用第三方库/工具（版本: ^10.2.13）
+- **@storybook/addon-vitest**：通用第三方库/工具（版本: ^10.2.13）
+- **@stripe/stripe-js**：Stripe 前端 SDK（版本: 8.6.1）
+- **@tailwindcss/vite**：通用第三方库/工具（版本: catalog:）
+- **@tanstack/solid-query**：远程数据缓存查询（版本: 5.91.4）
+- **@tanstack/solid-virtual**：虚拟列表（版本: catalog:）
+- **@thisbeyond/solid-dnd**：通用第三方库/工具（版本: 0.7.5）
+- **@tsconfig/bun**：通用第三方库/工具（版本: 1.0.9 / catalog:）
+- **@tsconfig/node22**：通用第三方库/工具（版本: 22.0.2 / catalog:）
+- **@types/babel__core**：类型声明（babel__core）（版本: 7.20.5）
+- **@types/bun**：类型声明（bun）（版本: catalog:）
+- **@types/cross-spawn**：类型声明（cross-spawn）（版本: catalog:）
+- **@types/d3-geo**：类型声明（d3-geo）（版本: 3.1.0）
+- **@types/d3-scale**：类型声明（d3-scale）（版本: 4.0.9）
+- **@types/geojson**：类型声明（geojson）（版本: 7946.0.16）
+- **@types/katex**：类型声明（katex）（版本: 0.16.7）
+- **@types/luxon**：类型声明（luxon）（版本: catalog:）
+- **@types/mime-types**：类型声明（mime-types）（版本: 3.0.1）
+- **@types/mocha**：类型声明（mocha）（版本: ^10.0.10）
+- **@types/node**：类型声明（node）（版本: catalog: / 20.x）
+- **@types/npm-package-arg**：类型声明（npm-package-arg）（版本: 6.1.4）
+- **@types/npmcli__arborist**：类型声明（npmcli__arborist）（版本: 6.3.3）
+- **@types/react**：类型声明（react）（版本: 18.0.25）
+- **@types/semver**：类型声明（semver）（版本: ^7.5.8 / catalog:）
+- **@types/topojson-client**：类型声明（topojson-client）（版本: 3.1.5）
+- **@types/topojson-specification**：类型声明（topojson-specification）（版本: 1.0.5）
+- **@types/turndown**：类型声明（turndown）（版本: 5.0.5）
+- **@types/vscode**：类型声明（vscode）（版本: ^1.94.0）
+- **@types/which**：类型声明（which）（版本: 3.0.4）
+- **@types/ws**：类型声明（ws）（版本: 8.18.1）
+- **@types/yargs**：类型声明（yargs）（版本: 17.0.33）
+- **@typescript-eslint/eslint-plugin**：TS ESLint 规则（版本: ^8.31.1）
+- **@typescript-eslint/parser**：TS ESLint 解析器（版本: ^8.31.1）
+- **@typescript/native-preview**：通用第三方库/工具（版本: catalog:）
+- **@upstash/redis**：通用第三方库/工具（版本: 1.38.0）
+- **@valibot/to-json-schema**：通用第三方库/工具（版本: 1.6.0）
+- **@vscode/test-cli**：VSCode 扩展测试工具（版本: ^0.0.11）
+- **@vscode/test-electron**：VSCode 扩展测试环境（版本: ^2.5.2）
+- **@webgpu/types**：WebGPU 类型（版本: 0.1.54）
+- **@zip.js/zip.js**：ZIP 读写（版本: 2.7.62）
+- **ai**：Vercel AI SDK（版本: catalog:）
+- **ai-gateway-provider**：AI 网关适配（版本: 3.1.2）
+- **astro**：Astro 框架（版本: 5.7.13）
+- **aws4fetch**：AWS4 请求签名（版本: 1.0.20 / ^1.0.20）
+- **bonjour-service**：服务发现（版本: 1.3.0）
+- **bun-pty**：Bun PTY（版本: 0.4.8）
+- **chart.js**：图表库（版本: 4.5.1）
+- **chokidar**：文件变更监听（版本: 4.0.3）
+- **clipboardy**：剪贴板（版本: 4.0.0）
+- **cloudflare**：Cloudflare SDK（版本: 5.2.0）
+- **cross-spawn**：跨平台 spawn（版本: catalog:）
+- **d3-geo**：地理坐标变换（版本: 3.1.1）
+- **d3-scale**：比例尺工具（版本: 4.0.2）
+- **decimal.js**：高精度数值（版本: 10.5.0）
+- **diff**：文本差异（版本: catalog:）
+- **dompurify**：HTML 清洗（版本: 3.3.1）
+- **drizzle-kit**：Drizzle 迁移/脚手架（版本: catalog:）
+- **drizzle-orm**：数据库 ORM（版本: catalog:）
+- **effect**：函数式运行时框架（版本: catalog: / 4.0.0-beta.83）
+- **electron**：Electron 运行时（版本: 42.3.3）
+- **electron-builder**：Electron 打包（版本: 26.15.2）
+- **electron-context-menu**：Electron 右键菜单（版本: 4.1.2）
+- **electron-log**：Electron 日志（版本: ^5）
+- **electron-store**：Electron 本地存储（版本: 11.0.2）
+- **electron-updater**：Electron 自动更新（版本: 6.8.9）
+- **electron-vite**：Electron + Vite（版本: ^5）
+- **electron-window-state**：窗口状态持久化（版本: ^5.0.3）
+- **esbuild**：打包器（版本: ^0.25.3）
+- **eslint**：静态检查（版本: ^9.25.1）
+- **fuzzysort**：模糊匹配（版本: 3.1.0 / catalog:）
+- **ghostty-web**：从 GitHub 安装的仓库依赖（版本: github:anomalyco/ghostty-web#main）
+- **gitlab-ai-provider**：GitLab AI（版本: 6.9.3）
+- **glob**：glob 匹配（版本: 13.0.5）
+- **google-auth-library**：Google 认证（版本: 10.5.0）
+- **gray-matter**：FrontMatter 解析（版本: 4.0.3）
+- **heap-snapshot-toolkit**：通用第三方库/工具（版本: 1.1.3）
+- **hono**：轻量 Web 框架（版本: catalog:）
+- **hono-openapi**：Hono OpenAPI 插件（版本: catalog:）
+- **htmlparser2**：HTML 解析（版本: 8.0.2）
+- **husky**：Git hooks 管理（版本: 9.1.7）
+- **i18n-iso-countries**：通用第三方库/工具（版本: 7.14.0）
+- **ignore**：ignore 规则匹配（版本: 7.0.5）
+- **immer**：不可变数据更新（版本: 11.1.4）
+- **jose**：JWT/JWE 工具（版本: 6.0.11）
+- **js-base64**：Base64（版本: 3.7.7）
+- **jsonc-parser**：JSONC 解析（版本: 3.3.1）
+- **katex**：数学公式渲染（版本: 0.16.27）
+- **lang-map**：语言映射（版本: 0.4.0）
+- **luxon**：日期时间（版本: catalog:）
+- **marked**：Markdown 解析（版本: catalog: / ^15）
+- **marked-katex-extension**：Markdown+公式（版本: 5.1.6）
+- **marked-shiki**：Markdown 语法高亮（版本: catalog:）
+- **mime-types**：MIME 推断（版本: 3.0.2）
+- **minimatch**：路径匹配（版本: 10.0.3 / 10.2.5）
+- **morphdom**：DOM 更新（版本: 2.7.8）
+- **motion**：动画（版本: 12.34.5）
+- **motion-dom**：DOM 动画（版本: 12.34.3）
+- **motion-utils**：动画工具（版本: 12.29.2）
+- **mysql2**：MySQL 客户端（版本: 3.14.4）
+- **nitro**：server runtime（版本: 3.0.1-alpha.1）
+- **npm-package-arg**：npm 参数解析（版本: 13.0.2）
+- **open**：打开 URL（版本: 10.1.2）
+- **openai**：OpenAI 官方 SDK（版本: 5.11.0）
+- **opentui-spinner**：终端加载指示（版本: catalog:）
+- **oxlint**：TypeScript linter（版本: 1.60.0）
+- **oxlint-tsgolint**：Oxlint 规则（版本: 0.21.0）
+- **partial-json**：容错 JSON（版本: 0.1.7）
+- **postgres**：PostgreSQL 客户端（版本: 3.4.7）
+- **prettier**：代码格式化（版本: 3.6.2）
+- **react**：React（版本: 18.2.0）
+- **rehype-autolink-headings**：Markdown 标题锚点（版本: 7.1.0）
+- **remeda**：函数式工具（版本: catalog:）
+- **remend**：文本修正辅助（版本: catalog:）
+- **semver**：语义版本（版本: ^7.6.3 / ^7.6.0）
+- **shiki**：语法高亮（版本: catalog:）
+- **solid-js**：Solid（版本: catalog:）
+- **solid-list**：Solid 列表组件（版本: 0.3.0 / catalog:）
+- **solid-stripe**：Stripe for Solid（版本: 0.8.1）
+- **sst**：Serverless Stack（版本: catalog:）
+- **storybook**：组件文档站（版本: ^10.2.13）
+- **storybook-solidjs-vite**：Storybook 插件（版本: ^10.0.9）
+- **strip-ansi**：ANSI 清理（版本: 7.1.2）
+- **stripe**：通用第三方库/工具（版本: 18.0.0）
+- **sury**：编译器辅助（待确认）（版本: 11.0.0-alpha.4）
+- **tailwindcss**：CSS 工具类（版本: catalog:）
+- **toolbeam-docs-theme**：文档站主题（版本: 0.4.8）
+- **topojson-client**：TopoJSON（版本: 3.1.0）
+- **tree-sitter-bash**：bash 解析（版本: 0.25.0）
+- **tree-sitter-powershell**：powershell 解析（版本: 0.25.10）
+- **turbo**：通用第三方库/工具（版本: 2.8.13）
+- **turndown**：HTML 转 Markdown（版本: 7.2.0）
+- **typescript**：TypeScript（版本: catalog: / ^5.8.3 / ^5 / ~5.6.2）
+- **ulid**：ULID 生成（版本: catalog:）
+- **venice-ai-sdk-provider**：Venice AI 适配（版本: 2.0.2）
+- **vite**：Vite（版本: catalog:）
+- **vite-plugin-icons-spritesheet**：图标 sprite 插件（版本: 3.0.1）
+- **vite-plugin-solid**：Vite Solid 插件（版本: catalog:）
+- **vscode-jsonrpc**：JSON-RPC（版本: 8.2.1）
+- **vscode-languageserver-types**：LSP 类型（版本: 3.17.5）
+- **web-tree-sitter**：Web 版 tree-sitter（版本: 0.25.10）
+- **which**：命令路径查找（版本: 6.0.1）
+- **why-is-node-running**：Node 运行诊断（版本: 3.2.2）
+- **world-atlas**：地图底图数据（版本: 2.0.2）
+- **wrangler**：Cloudflare CLI（版本: 4.50.0）
+- **ws**：WebSocket（版本: 8.21.0）
+- **xdg-basedir**：XDG 目录（版本: 5.1.0）
+- **yargs**：CLI 参数解析（版本: 18.0.0）
+- **zod**：运行时校验（版本: catalog:）
+- **zod-openapi**：Zod OpenAPI（版本: 5.4.6）
+
+
+### 分类汇总
+- AI/LLM/模型网关（26）：@ai-sdk/alibaba、@ai-sdk/amazon-bedrock、@ai-sdk/anthropic、@ai-sdk/azure、@ai-sdk/cerebras、@ai-sdk/cohere、@ai-sdk/deepinfra、@ai-sdk/gateway、@ai-sdk/google、@ai-sdk/google-vertex、@ai-sdk/groq、@ai-sdk/mistral、@ai-sdk/openai、@ai-sdk/openai-compatible、@ai-sdk/perplexity、@ai-sdk/provider、@ai-sdk/provider-utils、@ai-sdk/togetherai、@ai-sdk/vercel、@ai-sdk/xai、@aws-sdk/credential-providers、@openrouter/ai-sdk-provider、ai、ai-gateway-provider、gitlab-ai-provider、venice-ai-sdk-provider
+- CLI/运行时/系统级能力（34）：@hey-api/openapi-ts、@lydell/node-pty、@lydell/node-pty-darwin-arm64、@lydell/node-pty-darwin-x64、@lydell/node-pty-linux-arm64、@lydell/node-pty-linux-x64、@lydell/node-pty-win32-arm64、@lydell/node-pty-win32-x64、@opentelemetry/api、@opentelemetry/context-async-hooks、@opentelemetry/exporter-trace-otlp-http、@opentelemetry/sdk-trace-base、@opentelemetry/sdk-trace-node、@opentui/core、@opentui/keymap、@opentui/solid、aws4fetch、bun-pty、cross-spawn、electron、electron-builder、electron-context-menu、electron-log、electron-store、electron-updater、electron-vite、electron-window-state、ghostty-web、open、openai、opentui-spinner、web-tree-sitter、ws、zod-openapi
+- 其它工具和框架（106）：@actions/artifact、@actions/core、@agentclientprotocol/sdk、@babel/core、@clack/prompts、@cloudflare/vite-plugin、@cloudflare/workers-types、@ff-labs/fff-bun、@fontsource/ibm-plex-mono、@happy-dom/global-registrator、@ibm/plex、@jsx-email/all、@jsx-email/cli、@jsx-email/render、@kobalte/core、@modelcontextprotocol/sdk、@npmcli/arborist、@npmcli/config、@octokit/graphql、@octokit/rest、@octokit/webhooks-types、@parcel/watcher、@parcel/watcher-darwin-arm64、@parcel/watcher-darwin-x64、@parcel/watcher-linux-arm64-glibc、@parcel/watcher-linux-arm64-musl、@parcel/watcher-linux-x64-glibc、@parcel/watcher-linux-x64-musl、@parcel/watcher-win32-arm64、@parcel/watcher-win32-x64、@pierre/diffs、@pierre/trees、@planetscale/database、@playwright/test、@shikijs/stream、@shikijs/transformers、@silvia-odwyer/photon-node、@slack/bolt、@smithy/eventstream-codec、@smithy/util-utf8、@standard-schema/spec、@stripe/stripe-js、@tanstack/solid-query、@tanstack/solid-virtual、@thisbeyond/solid-dnd、@upstash/redis、@valibot/to-json-schema、@vscode/test-cli、@vscode/test-electron、@webgpu/types、@zip.js/zip.js、bonjour-service、chart.js、chokidar、clipboardy、cloudflare、d3-geo、d3-scale、decimal.js、diff、dompurify、esbuild、fuzzysort、glob、gray-matter、heap-snapshot-toolkit、htmlparser2、i18n-iso-countries、ignore、immer、jose、js-base64、jsonc-parser、lang-map、luxon、marked、marked-shiki、mime-types、minimatch、morphdom、nitro、npm-package-arg、partial-json、rehype-autolink-headings、remeda、remend、semver、sst、strip-ansi、stripe、sury、toolbeam-docs-theme、topojson-client、tree-sitter-bash、tree-sitter-powershell、turndown、ulid、vscode-jsonrpc、vscode-languageserver-types、which、why-is-node-running、world-atlas、wrangler、xdg-basedir、yargs、zod
+- 前端框架与组件（47）：@astrojs/check、@astrojs/cloudflare、@astrojs/markdown-remark、@astrojs/solid-js、@astrojs/starlight、@hono/standard-validator、@solid-primitives/active-element、@solid-primitives/audio、@solid-primitives/bounds、@solid-primitives/event-bus、@solid-primitives/event-listener、@solid-primitives/i18n、@solid-primitives/media、@solid-primitives/resize-observer、@solid-primitives/scheduled、@solid-primitives/scroll、@solid-primitives/storage、@solid-primitives/timer、@solid-primitives/websocket、@solidjs/meta、@solidjs/router、@solidjs/start、@storybook/addon-a11y、@storybook/addon-docs、@storybook/addon-links、@storybook/addon-onboarding、@storybook/addon-vitest、@tailwindcss/vite、astro、hono、hono-openapi、katex、marked-katex-extension、motion、motion-dom、motion-utils、react、shiki、solid-js、solid-list、solid-stripe、storybook、storybook-solidjs-vite、tailwindcss、vite、vite-plugin-icons-spritesheet、vite-plugin-solid
+- 后端/平台/认证与数据库（18）：@actions/github、@aws-sdk/client-athena、@aws-sdk/client-firehose、@aws-sdk/client-s3、@aws-sdk/client-sts、@effect/opentelemetry、@effect/platform-node、@effect/platform-node-shared、@effect/sql-sqlite-bun、@gitlab/opencode-gitlab-auth、@octokit/auth-app、@openauthjs/openauth、drizzle-kit、drizzle-orm、effect、google-auth-library、mysql2、postgres
+- 开发/构建工具（34）：@tsconfig/bun、@tsconfig/node22、@types/babel__core、@types/bun、@types/cross-spawn、@types/d3-geo、@types/d3-scale、@types/geojson、@types/katex、@types/luxon、@types/mime-types、@types/mocha、@types/node、@types/npm-package-arg、@types/npmcli__arborist、@types/react、@types/semver、@types/topojson-client、@types/topojson-specification、@types/turndown、@types/vscode、@types/which、@types/ws、@types/yargs、@typescript-eslint/eslint-plugin、@typescript-eslint/parser、@typescript/native-preview、eslint、husky、oxlint、oxlint-tsgolint、prettier、turbo、typescript
+- 监控与可观测性（2）：@sentry/solid、@sentry/vite-plugin
