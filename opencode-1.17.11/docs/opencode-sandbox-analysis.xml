@@ -1,0 +1,98 @@
+<h2>14. 沙箱实现与安全边界：默认没有 OS 级隔离</h2>
+
+<callout emoji="❗" background-color="light-red" border-color="red">
+  <p><b>核心结论：</b>OpenCode 1.17.11 不会把 Agent 放进操作系统级沙箱。项目的 <code>SECURITY.md</code> 明确将权限系统定义为帮助用户知情与确认的 UX 机制，而不是安全隔离边界；需要真正隔离时，应把整个 OpenCode 进程运行在 Docker 容器或虚拟机中。</p>
+</callout>
+
+<p>OpenCode 确实实现了权限规则、工作区路径校验、符号链接解析、进程超时、输出截断和中止清理，但这些机制保护的是“OpenCode 自己按约定调用工具时”的行为。它们没有限制宿主进程可执行的系统调用，也没有隔离文件系统、网络、进程、环境变量、CPU 或内存。因此，“出现权限弹窗”“路径不能用 <code>../</code> 逃逸”“命令会超时”都不能推出“Agent 已经被沙箱化”。</p>
+
+<h3>14.1 四层机制分别解决什么问题</h3>
+
+<table>
+  <colgroup><col width="190"/><col width="380"/><col width="430"/></colgroup>
+  <thead><tr><th background-color="light-gray">机制</th><th background-color="light-gray">实际提供的能力</th><th background-color="light-gray">不能提供的保证</th></tr></thead>
+  <tbody>
+    <tr><td><b>Permission 规则</b></td><td>按 action 与 resource 计算 <code>allow / ask / deny</code>，必要时等待用户批准，并可保存“本项目始终允许”规则。</td><td>不是不可绕过的 Reference Monitor；一旦允许 Shell、Plugin 或外部 MCP，后者仍可使用宿主权限完成更大的副作用。</td></tr>
+    <tr><td><b>Location / 路径校验</b></td><td>结构化文件工具会规范化路径、解析真实路径并检查相对路径和符号链接是否逃出当前 Location；外部目录可触发单独批准。</td><td>只约束经过这些 API 的协作式工具，不是文件系统 jail；Shell 中的任意路径访问不受这层 API 强制拦截。</td></tr>
+    <tr><td><b>进程生命周期控制</b></td><td>提供超时、取消、进程终止和 stdout / stderr 大小控制，避免命令无限占用一次工具调用或淹没模型上下文。</td><td>不限制系统调用、网络、子进程数量、CPU、内存和宿主凭据，也不能保证所有后代进程都被彻底清理。</td></tr>
+    <tr><td><b>Docker / VM</b></td><td>作为 OpenCode 之外的部署边界，可真正限制可见文件、网络、用户身份和资源配额。</td><td>不是 1.17.11 内建的 Agent 沙箱；隔离强度取决于挂载、网络、Capabilities、用户和密钥配置。</td></tr>
+  </tbody>
+</table>
+
+<h3>14.2 Bash 的真实执行链：审批后仍以宿主用户运行</h3>
+
+<pre lang="text" caption="V2 Bash 调用链"><code>模型产生 bash Tool Call
+  → LocationMutation.resolve(workdir)
+  → 工作目录在外部时检查 external_directory
+  → PermissionV2.assert(action = bash, resource = command)
+  → ChildProcess.make(..., shell, cwd, detached)
+  → AppProcess.run(timeout, output limits)
+  → 宿主操作系统执行命令</code></pre>
+
+<p>V2 的 <code>packages/core/src/tool/bash.ts</code> 在工具描述中直接声明：命令拥有宿主用户的文件系统、进程和网络权限。默认工作目录是当前 Location；显式的外部 <code>workdir</code> 会经过 <code>external_directory</code> 权限判断。随后命令通过 <code>ChildProcess.make</code> 启动，在 POSIX 上默认使用 <code>/bin/sh</code>，在 Windows 上使用 <code>COMSPEC</code> 或 <code>cmd.exe</code>。这不是容器、chroot 或受限解释器，而是普通宿主子进程。</p>
+
+<p>代码还会尽力扫描命令字符串中的绝对路径，并把可疑的外部目录放进 warning；但源码与 V2 规格都强调这是 advisory only：它只提醒，不会据此请求或强制 <code>external_directory</code>。例如动态变量、命令替换、脚本内部路径和新启动进程的行为，都无法靠一次静态字符串扫描完整理解。</p>
+
+<p>V1 的 <code>packages/opencode/src/tool/shell.ts</code> 更进一步，用 Tree-sitter 解析 Bash 或 PowerShell，识别 <code>rm</code>、<code>cp</code>、<code>mv</code>、<code>mkdir</code> 等命令及其静态路径参数，再生成 Shell 与外部目录权限请求。这是很巧妙的“命令理解 + 减少重复审批”设计，但执行阶段仍调用普通 <code>ChildProcess</code>，并继承宿主环境变量以及 Plugin 注入的 Shell 环境；解析器不是安全边界，动态语法也可能超出它的识别能力。</p>
+
+<h3>14.3 PermissionV2 是策略门，不是隔离层</h3>
+
+<p>V2 权限规则由 <code>(action, resource, effect)</code> 三元组组成，支持通配符，effect 为 <code>allow</code>、<code>ask</code> 或 <code>deny</code>；同一请求采用“最后一条匹配规则生效”。没有任何规则命中时默认 <code>ask</code>。<code>permission.assert()</code> 会合并 Agent 规则与项目已保存批准：命中 deny 立即拒绝，命中 ask 则创建 pending request，通过 Deferred 等待用户选择仅本次、始终允许或拒绝。</p>
+
+<p>需要注意的是，V2 默认 Agent 规则集先放置了一条全局 <code>allow</code>，随后才用更具体的后置规则把外部目录和 <code>.env</code> / <code>.env.*</code> 读取改为 <code>ask</code>，并允许 <code>.env.example</code>。因为采用 last-match-wins，普通 Bash 是否弹窗取决于最终有效规则，而不是 <code>permission.assert()</code> 天然强制询问。用户可以配置更严格的 deny/ask，但这些规则仍只约束遵守权限框架的调用路径。</p>
+
+<p>这也是权限系统不能充当安全沙箱的根本原因：如果一个 Bash 调用已被允许，它可以直接调用 <code>curl</code>、读取宿主文件、启动脚本或修改 Git 配置；这些副作用不会再次自动经过 read、write 或 webfetch 工具各自的权限判断。Plugin 在进程内执行，外部 MCP Server 也被项目明确划在信任边界之外。</p>
+
+<h3>14.4 结构化文件工具的路径防护</h3>
+
+<p>对 write、edit、apply_patch 等 V2 结构化修改工具，<code>LocationMutation.resolve()</code> 会先把输入解析为绝对路径。相对路径如果在词法上逃出 Location，会以 <code>relative_escape</code> 拒绝；目标存在时调用 <code>realPath</code>，目标尚不存在时向上寻找最近的真实目录祖先，再拼出 canonical target。若词法上位于工作区内、真实路径却因符号链接指向工作区外，则以 <code>location_escape</code> 拒绝。</p>
+
+<p>绝对外部路径不是一律封死，而是被转换成外部目录资源，例如 <code>/outside/project/*</code>，再单独请求 <code>external_directory</code>。通过批准后，工具还要继续检查自身的 edit 权限；换言之，“进入外部目录”和“执行修改”是两个不同的授权维度。</p>
+
+<p><code>FileMutation</code> 还按 canonical target 使用进程内 KeyedMutex，把比较旧内容与写入新内容放在同一个锁内。edit 因此能检测 StaleContent，避免两个协作式 OpenCode 操作基于过期文本互相覆盖；create 使用 <code>wx</code> 防止覆盖已有文件。apply_patch 会先解析并批准全部目标，再顺序应用，但不是事务，执行中失败可能留下部分修改。</p>
+
+<p>这些设计显著提升了正确性，却仍不是系统调用级沙箱。检查和真正写入之间没有基于目录文件描述符的 <code>openat</code> 式根目录约束，外部不协作进程仍可能制造路径交换类竞态。V2 read 也有一条值得注意的边界：相对路径会检查 Location 与 realpath containment；绝对路径则以其父目录作为 read root，直接进入 read 权限判断，并不统一经过修改工具的 <code>external_directory</code> 解析器。因此 Location 不是覆盖所有能力的“工作区监狱”。</p>
+
+<h3>14.5 超时、取消和输出限制属于运行治理</h3>
+
+<p>V2 Bash 默认超时 2 分钟、最大可请求 10 分钟，stdout 与 stderr 各最多在内存捕获 1 MiB；超时后尝试终止进程，配置了约 3 秒的强制终止窗口。V1 Shell 同样在用户中止或超时后调用 kill，并把超长输出截断或外置保存。这些机制防止一次命令长期占住 Agent 循环，并保护上下文窗口，但它们没有 cgroup 配额、PID 隔离或网络策略，因此准确名称应是“进程生命周期与输出治理”，不是“进程沙箱”。</p>
+
+<h3>14.6 实际信任边界与常见误判</h3>
+
+<table>
+  <colgroup><col width="320"/><col width="680"/></colgroup>
+  <thead><tr><th background-color="light-gray">常见说法</th><th background-color="light-gray">准确理解</th></tr></thead>
+  <tbody>
+    <tr><td>“我只允许了 Bash，没有允许 read/write。”</td><td>Bash 本身拥有宿主用户权限，可以绕过结构化 read/write 工具完成同类操作；权限按工具分组不等于能力不可组合。</td></tr>
+    <tr><td>“Agent 只能访问当前仓库。”</td><td>结构化相对路径通常受 Location 约束，但绝对读取、批准后的外部目录以及 Bash 都不构成统一的工作区 jail。</td></tr>
+    <tr><td>“命令超时就不会留下进程。”</td><td>实现会尽力终止进程或进程组，但源码仍保留进程组清理方面的待办；后台化、再派生或平台差异可能使清理不是绝对保证。</td></tr>
+    <tr><td>“MCP/Plugin 也受同一套沙箱保护。”</td><td>Plugin 是进程内扩展，外部 MCP 的行为被明确排除在项目信任边界之外，应分别审查其代码、凭据和网络权限。</td></tr>
+    <tr><td>“Server Mode 默认是安全入口。”</td><td>Server Mode 是主动开启的能力；未设置 <code>OPENCODE_SERVER_PASSWORD</code> 时可无认证运行并给出警告，部署者必须自行保护监听地址与网络边界。</td></tr>
+  </tbody>
+</table>
+
+<h3>14.7 如果需要真正隔离，应该怎样部署</h3>
+
+<p>更安全的做法是把 OpenCode 本身视为“需要被隔离的高权限自动化程序”，把安全边界放在它之外。容器或虚拟机应只挂载目标仓库，非必要目录使用只读挂载；使用非 root 用户，移除多余 Linux Capabilities，不挂载宿主 Docker Socket；按任务限制网络出口、CPU、内存、PID 和运行时间；只注入本次任务必需的短期密钥，并避免把完整用户环境变量传入；在一次性工作树、快照或可丢弃 VM 中运行，执行后通过 Diff 和测试审查结果。</p>
+
+<p>Docker 并不自动等于强隔离。若把整个主目录、SSH 目录、云凭据或 <code>/var/run/docker.sock</code> 挂入容器，Agent 仍可能获得接近宿主的能力；真正有效的是“最小挂载 + 最小身份 + 最小网络 + 最小密钥 + 资源上限”的组合。多租户或处理不可信仓库时，独立 VM 或 MicroVM 通常比共享宿主进程更合适。</p>
+
+<h3>14.8 关键术语补充</h3>
+
+<table>
+  <colgroup><col width="210"/><col width="790"/></colgroup>
+  <thead><tr><th background-color="light-gray">术语</th><th background-color="light-gray">说明</th></tr></thead>
+  <tbody>
+    <tr><td><b>OS 级沙箱</b></td><td>由操作系统或虚拟化层强制限制进程能看见和能调用的资源，例如 Linux namespaces、seccomp、cgroup、Landlock，或容器 / VM 边界。即使应用代码出错，限制仍应成立。</td></tr>
+    <tr><td><b>Canonicalization</b></td><td>把相对路径、<code>.</code>、<code>..</code> 和符号链接解析为规范真实路径，再进行包含关系判断，避免只比较字符串导致目录逃逸。</td></tr>
+    <tr><td><b>TOCTOU</b></td><td>Time-of-check to time-of-use：检查目标与实际使用目标之间存在时间窗口，攻击者或外部进程可能在窗口内替换路径、符号链接或文件。</td></tr>
+    <tr><td><b>Reference Monitor</b></td><td>所有敏感访问都必须经过、不可绕过且可审计的授权机制。OpenCode Permission 是应用层协作式策略门，不满足“所有宿主访问不可绕过”这一条件。</td></tr>
+    <tr><td><b>Advisory Check</b></td><td>提示性或尽力而为的检查。它能提供警告和 UX 信息，但不负责强制阻止底层操作；V2 Bash 的外部绝对路径扫描就是此类机制。</td></tr>
+  </tbody>
+</table>
+
+<h3>14.9 源码定位与最终判断</h3>
+
+<p>核心证据位于 <code>SECURITY.md</code>、<code>packages/core/src/tool/bash.ts</code>、<code>packages/core/src/permission.ts</code>、<code>packages/core/src/location-mutation.ts</code>、<code>packages/core/src/file-mutation.ts</code>、<code>packages/core/src/process.ts</code>、<code>packages/core/src/tool/read.ts</code>、<code>packages/opencode/src/tool/shell.ts</code> 和 <code>specs/v2/session.md</code>。这些文件共同表明：OpenCode 的内建方案是“权限提示 + 结构化路径防护 + 运行治理”的纵深防误操作体系，而不是恶意代码隔离体系。</p>
+
+<p><b>一句话判断：</b><code>Permission ≠ Sandbox</code>，<code>Path Validation ≠ Filesystem Jail</code>，<code>Timeout ≠ Process Isolation</code>。OpenCode 1.17.11 能帮助用户看见并约束 Agent 的常规动作，但真正的安全边界必须由外部容器、虚拟机、操作系统策略与最小权限部署来提供。</p>
