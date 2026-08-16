@@ -1,0 +1,19 @@
+opencode-1.17.11/docs/opencode-sandbox-analysis.xml
+  s_3ab4e7cce93257::t_a6ba16c61cd0e5 1-98
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "538491967c7ad7bec7df1c464ef624002331137a",
+  "prompts": {},
+  "sessions": {
+    "s_3ab4e7cce93257": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a00532-0b6a-7431-87c9-f166d98b088c",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "paul.王群 <paul.wangqun@ksher.com>"
+    }
+  }
+}
