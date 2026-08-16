@@ -1,0 +1,37 @@
+open-design-open-design-v0.19.2/docs/agent-loop-explainer.xml
+  s_3ab4e7cce93257::t_fa4805c6936093 1-164
+open-design-open-design-v0.19.2/docs/agent-loop-flow.svg
+  s_3ab4e7cce93257::t_61cbc47c93e1e6 146,192,219,230
+  s_3ab4e7cce93257::t_cd0a6c31638b17 1-145,147-191,193-218,220-229,231-278
+open-design-open-design-v0.19.2/docs/open-design-overall-architecture.svg
+  s_3ab4e7cce93257::t_b2ff1be7e2ba58 1-271,274-318
+  s_3ab4e7cce93257::t_c282fd5cffa411 272-273
+open-design-open-design-v0.19.2/docs/open-design-v0.19.2-analysis.xml
+  s_3ab4e7cce93257::t_c9649f30de6684 1-290
+opencode-1.17.11/外部依赖包清单-opencode-1.17.11.md
+  s_eac9cf8dd686da::t_c67c2b13ab7449 1-545
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "74d86db8af2d542019d0311cfa59728372d4a072",
+  "prompts": {},
+  "sessions": {
+    "s_3ab4e7cce93257": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a00532-0b6a-7431-87c9-f166d98b088c",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "paul.王群 <paul.wangqun@ksher.com>"
+    },
+    "s_eac9cf8dd686da": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a00b6c-e227-7083-9aad-50647a77e012",
+        "model": "gpt-5.3-codex-spark"
+      },
+      "human_author": "paul.王群 <paul.wangqun@ksher.com>"
+    }
+  }
+}
