@@ -1,0 +1,27 @@
+.codex-temp/feishu-flowcharts/agent-execution-chain.svg
+  s_d40cdab206ba5f::t_a117d33345a669 1-92
+deepseek-harness-master/deepseek-harness-architecture.svg
+  s_d40cdab206ba5f::t_6cf9d22079f73a 68-70
+  s_d40cdab206ba5f::t_231ea609126979 1-67,71-201
+.codex-temp/feishu-flowcharts/json-schema-pipeline.svg
+  s_d40cdab206ba5f::t_a117d33345a669 1-89
+.codex-temp/feishu-flowcharts/deepseek-adapter-pipeline.svg
+  s_d40cdab206ba5f::t_4cc24e27ed967e 59
+  s_d40cdab206ba5f::t_a117d33345a669 1-58,60-61
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "b3bf575dcfe8984e3dca546b9b4aa65387caa333",
+  "prompts": {},
+  "sessions": {
+    "s_d40cdab206ba5f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019fcb85-e584-7191-b51e-5395df4e1a34",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "paul.王群 <paul.wangqun@ksher.com>"
+    }
+  }
+}
