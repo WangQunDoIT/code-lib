@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="940" viewBox="0 0 1500 940">
+  <rect width="1500" height="940" rx="28" fill="#F7F9FC"/>
+  <rect x="48" y="38" width="1404" height="864" rx="24" fill="#FFFFFF" stroke="#DCE3EE" stroke-width="2"/>
+  <text x="92" y="100" font-family="Noto Sans SC, PingFang SC, Arial, sans-serif" font-size="34" font-weight="700" fill="#162033">OpenCode：工具 Schema 到可靠 Tool Call 的处理链</text>
+  <text x="92" y="142" font-family="Noto Sans SC, PingFang SC, Arial, sans-serif" font-size="18" fill="#68758A">发送侧解决 Provider 兼容；执行侧必须保留权威 Schema 校验，二者共同决定 JSON 正确程度</text>
+
+  <rect x="90" y="190" width="286" height="138" rx="18" fill="#EEF4FF" stroke="#7BA5F8" stroke-width="2"/>
+  <circle cx="122" cy="222" r="18" fill="#2F6FED"/>
+  <text x="122" y="229" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">1</text>
+  <text x="233" y="257" text-anchor="middle" font-family="Noto Sans SC, PingFang SC, Arial, sans-serif" font-size="20" font-weight="700" fill="#193B78">Schema 来源</text>
+  <text x="233" y="290" text-anchor="middle" font-family="Noto Sans SC, PingFang SC, Arial, sans-serif" font-size="16.5" fill="#4B6283">Effect · Zod · MCP inputSchema</text>
+
+  <path d="M376 259 H426" stroke="#8FA0B7" stroke-width="4" fill="none"/>
+  <polygon points="426,259 412,250 412,268" fill="#8FA0B7"/>
+
+  <rect x="436" y="190" width="286" height="138" rx="18" fill="#F1EDFF" stroke="#9A7CF7" stroke-width="2"/>
+  <circle cx="468" cy="222" r="18" fill="#7454D8"/>
+  <text x="468" y="229" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">2</text>
+  <text x="579" y="253" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#4F3698">ToolJsonSchema</text>
+  <text x="579" y="285" text-anchor="middle" font-family="Noto Sans SC, PingFang SC, Arial, sans-serif" font-size="17" fill="#69599C">通用归一化</text>
+
+  <path d="M722 259 H772" stroke="#8FA0B7" stroke-width="4" fill="none"/>
+  <polygon points="772,259 758,250 758,268" fill="#8FA0B7"/>
+
+  <rect x="782" y="190" width="320" height="138" rx="18" fill="#FFF6E8" stroke="#F0AE58" stroke-width="2"/>
+  <circle cx="814" cy="222" r="18" fill="#D98219"/>
+  <text x="814" y="229" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">3</text>
+  <text x="942" y="250" text-anchor="middle" font-family="Arial, sans-serif" font-size="18.5" font-weight="700" fill="#825115">ProviderTransform.schema</text>
+  <text x="942" y="283" text-anchor="middle" font-family="Noto Sans SC, PingFang SC, Arial, sans-serif" font-size="16.5" fill="#8A692F">按 model / provider 选择规则</text>
+
+  <path d="M1102 259 H1152" stroke="#8FA0B7" stroke-width="4" fill="none"/>
+  <polygon points="1152,259 1138,250 1138,268" fill="#8FA0B7"/>
+
+  <rect x="1162" y="190" width="248" height="138" rx="18" fill="#FFF0F2" stroke="#E88996" stroke-width="2"/>
+  <circle cx="1194" cy="222" r="18" fill="#C94D60"/>
+  <text x="1194" y="229" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">4</text>
+  <text x="1286" y="251" text-anchor="middle" font-family="Noto Sans SC, PingFang SC, Arial, sans-serif" font-size="19" font-weight="700" fill="#893544">方言兼容降级</text>
+  <text x="1286" y="283" text-anchor="middle" font-family="Noto Sans SC, PingFang SC, Arial, sans-serif" font-size="16" fill="#8B5860">OpenAI · Kimi · Gemini</text>
+
+  <path d="M1286 328 V405" stroke="#8FA0B7" stroke-width="4" fill="none"/>
+  <polygon points="1286,405 1277,391 1295,391" fill="#8FA0B7"/>
+
+  <rect x="1118" y="415" width="292" height="138" rx="18" fill="#EAF7FB" stroke="#61B5D2" stroke-width="2"/>
+  <circle cx="1150" cy="447" r="18" fill="#1E8CAF"/>
+  <text x="1150" y="454" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">5</text>
+  <text x="1264" y="482" text-anchor="middle" font-family="Noto Sans SC, PingFang SC, Arial, sans-serif" font-size="20" font-weight="700" fill="#17627A">Provider / Gateway</text>
+  <text x="1264" y="515" text-anchor="middle" font-family="Noto Sans SC, PingFang SC, Arial, sans-serif" font-size="16.5" fill="#477588">AI SDK 发送模型可见 Schema</text>
+
+  <path d="M1118 484 H1068" stroke="#8FA0B7" stroke-width="4" fill="none"/>
+  <polygon points="1068,484 1082,475 1082,493" fill="#8FA0B7"/>
+
+  <rect x="756" y="415" width="302" height="138" rx="18" fill="#ECF8ED" stroke="#6DBB73" stroke-width="2"/>
+  <circle cx="788" cy="447" r="18" fill="#348B3E"/>
+  <text x="788" y="454" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">6</text>
+  <text x="907" y="482" text-anchor="middle" font-family="Noto Sans SC, PingFang SC, Arial, sans-serif" font-size="20" font-weight="700" fill="#2D6C34">模型生成 Tool Call</text>
+  <text x="907" y="515" text-anchor="middle" font-family="Arial, sans-serif" font-size="16.5" fill="#507753">tool name + JSON arguments</text>
+
+  <path d="M756 484 H706" stroke="#8FA0B7" stroke-width="4" fill="none"/>
+  <polygon points="706,484 720,475 720,493" fill="#8FA0B7"/>
+
+  <rect x="340" y="415" width="356" height="138" rx="18" fill="#F0F3F8" stroke="#94A2B7" stroke-width="2"/>
+  <circle cx="372" cy="447" r="18" fill="#637086"/>
+  <text x="372" y="454" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">7</text>
+  <text x="518" y="478" text-anchor="middle" font-family="Noto Sans SC, PingFang SC, Arial, sans-serif" font-size="20" font-weight="700" fill="#475469">解析与权威校验</text>
+  <text x="518" y="511" text-anchor="middle" font-family="Noto Sans SC, PingFang SC, Arial, sans-serif" font-size="16.5" fill="#667388">完整原始 Schema · 执行 · 错误回传</text>
+
+  <path d="M340 484 H205 V620" stroke="#348B3E" stroke-width="5" fill="none"/>
+  <polygon points="205,620 196,606 214,606" fill="#348B3E"/>
+  <rect x="90" y="630" width="390" height="94" rx="18" fill="#ECF8ED" stroke="#6DBB73" stroke-width="2"/>
+  <text x="285" y="670" text-anchor="middle" font-family="Noto Sans SC, PingFang SC, Arial, sans-serif" font-size="21" font-weight="700" fill="#2D6C34">校验通过：执行工具</text>
+  <text x="285" y="700" text-anchor="middle" font-family="Noto Sans SC, PingFang SC, Arial, sans-serif" font-size="16.5" fill="#507753">记录语义成功与首轮成功率</text>
+
+  <path d="M518 553 V600 H870 V620" stroke="#C94D60" stroke-width="5" fill="none"/>
+  <polygon points="870,620 861,606 879,606" fill="#C94D60"/>
+  <rect x="660" y="630" width="420" height="94" rx="18" fill="#FFF0F2" stroke="#E88996" stroke-width="2"/>
+  <text x="870" y="670" text-anchor="middle" font-family="Noto Sans SC, PingFang SC, Arial, sans-serif" font-size="21" font-weight="700" fill="#893544">校验失败：结构化错误回传</text>
+  <text x="870" y="700" text-anchor="middle" font-family="Noto Sans SC, PingFang SC, Arial, sans-serif" font-size="16.5" fill="#8B5860">字段路径 · expected · actual · 允许值</text>
+
+  <path d="M1080 677 H1250 V582 H907 V562" stroke="#7454D8" stroke-width="5" fill="none"/>
+  <polygon points="907,562 898,578 916,578" fill="#7454D8"/>
+  <rect x="1122" y="630" width="288" height="94" rx="18" fill="#F1EDFF" stroke="#9A7CF7" stroke-width="2"/>
+  <text x="1266" y="670" text-anchor="middle" font-family="Noto Sans SC, PingFang SC, Arial, sans-serif" font-size="21" font-weight="700" fill="#4F3698">有限次数修复重试</text>
+  <text x="1266" y="700" text-anchor="middle" font-family="Noto Sans SC, PingFang SC, Arial, sans-serif" font-size="16.5" fill="#69599C">重复失败则停止，避免跑飞</text>
+
+  <rect x="90" y="778" width="1320" height="82" rx="18" fill="#FFF8E7" stroke="#E9C46A" stroke-width="2"/>
+  <text x="124" y="812" font-family="Noto Sans SC, PingFang SC, Arial, sans-serif" font-size="19" font-weight="700" fill="#7A5812">关键边界：</text>
+  <text x="230" y="812" font-family="Noto Sans SC, PingFang SC, Arial, sans-serif" font-size="18" fill="#6F603A">Schema 降级提高“Provider 接受请求”的概率，但可能丢失约束；执行端必须用完整 Schema 兜底。</text>
+  <text x="124" y="844" font-family="Noto Sans SC, PingFang SC, Arial, sans-serif" font-size="17" fill="#7B6C45">真正的 JSON 可靠性 = 模型 Tool Calling 能力 × Schema 清晰度 × 方言转换正确性 × 校验与重试策略。</text>
+</svg>

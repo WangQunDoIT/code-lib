@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="600" viewBox="0 0 1500 600">
+  <rect width="1500" height="600" rx="28" fill="#F7F9FC"/>
+  <rect x="48" y="38" width="1404" height="524" rx="24" fill="#FFFFFF" stroke="#DCE3EE" stroke-width="2"/>
+  <text x="92" y="100" font-family="Noto Sans SC, PingFang SC, Arial, sans-serif" font-size="34" font-weight="700" fill="#162033">DeepSeek 原生 Adapter 的流式处理链</text>
+  <text x="92" y="142" font-family="Noto Sans SC, PingFang SC, Arial, sans-serif" font-size="18" fill="#68758A">把 DeepSeek 协议细节隔离在适配层，向 Agent Loop 暴露统一 StreamChunk</text>
+
+  <rect x="80" y="220" width="206" height="150" rx="20" fill="#F1EDFF" stroke="#9A7CF7" stroke-width="2"/>
+  <circle cx="112" cy="252" r="18" fill="#7454D8"/>
+  <text x="112" y="259" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">1</text>
+  <text x="183" y="300" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#4F3698">DeepSeekAdapter</text>
+  <text x="183" y="330" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#69599C">.stream()</text>
+
+  <path d="M286 295 H326" stroke="#8FA0B7" stroke-width="4" fill="none"/>
+  <polygon points="326,295 312,286 312,304" fill="#8FA0B7"/>
+
+  <rect x="336" y="220" width="206" height="150" rx="20" fill="#EEF4FF" stroke="#7BA5F8" stroke-width="2"/>
+  <circle cx="368" cy="252" r="18" fill="#2F6FED"/>
+  <text x="368" y="259" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">2</text>
+  <text x="439" y="300" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#193B78">serializeRequest</text>
+  <text x="439" y="331" text-anchor="middle" font-family="Noto Sans SC, PingFang SC, Arial, sans-serif" font-size="16.5" fill="#4B6283">消息与工具序列化</text>
+
+  <path d="M542 295 H582" stroke="#8FA0B7" stroke-width="4" fill="none"/>
+  <polygon points="582,295 568,286 568,304" fill="#8FA0B7"/>
+
+  <rect x="592" y="220" width="206" height="150" rx="20" fill="#FFF6E8" stroke="#F0AE58" stroke-width="2"/>
+  <circle cx="624" cy="252" r="18" fill="#D98219"/>
+  <text x="624" y="259" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">3</text>
+  <text x="695" y="295" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#825115">POST</text>
+  <text x="695" y="325" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#8A692F">/chat/completions</text>
+
+  <path d="M798 295 H838" stroke="#8FA0B7" stroke-width="4" fill="none"/>
+  <polygon points="838,295 824,286 824,304" fill="#8FA0B7"/>
+
+  <rect x="848" y="220" width="206" height="150" rx="20" fill="#EAF7FB" stroke="#61B5D2" stroke-width="2"/>
+  <circle cx="880" cy="252" r="18" fill="#1E8CAF"/>
+  <text x="880" y="259" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">4</text>
+  <text x="951" y="300" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#17627A">parseSse</text>
+  <text x="951" y="331" text-anchor="middle" font-family="Noto Sans SC, PingFang SC, Arial, sans-serif" font-size="16.5" fill="#477588">增量事件解析</text>
+
+  <path d="M1054 295 H1094" stroke="#8FA0B7" stroke-width="4" fill="none"/>
+  <polygon points="1094,295 1080,286 1080,304" fill="#8FA0B7"/>
+
+  <rect x="1104" y="220" width="150" height="150" rx="20" fill="#ECF8ED" stroke="#6DBB73" stroke-width="2"/>
+  <circle cx="1136" cy="252" r="18" fill="#348B3E"/>
+  <text x="1136" y="259" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">5</text>
+  <text x="1179" y="310" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#2D6C34">translate</text>
+
+  <path d="M1254 295 H1294" stroke="#8FA0B7" stroke-width="4" fill="none"/>
+  <polygon points="1294,295 1280,286 1280,304" fill="#8FA0B7"/>
+
+  <rect x="1304" y="220" width="116" height="150" rx="20" fill="#FFF0F2" stroke="#E88996" stroke-width="2"/>
+  <circle cx="1336" cy="252" r="18" fill="#C94D60"/>
+  <text x="1336" y="259" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">6</text>
+  <text x="1362" y="300" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#893544">通用</text>
+  <text x="1362" y="328" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#8B5860">StreamChunk</text>
+
+  <rect x="92" y="425" width="1316" height="82" rx="18" fill="#FAFBFD" stroke="#DCE3EE" stroke-width="2"/>
+  <text x="124" y="458" font-family="Noto Sans SC, PingFang SC, Arial, sans-serif" font-size="18" font-weight="700" fill="#25324A">适配层保留的 DeepSeek 特性：</text>
+  <text x="480" y="458" font-family="Noto Sans SC, PingFang SC, Arial, sans-serif" font-size="18" fill="#526078">reasoning_content、思考续传、缓存 usage、原生 SSE 语义</text>
+  <text x="124" y="489" font-family="Noto Sans SC, PingFang SC, Arial, sans-serif" font-size="17" fill="#68758A">主循环只消费统一事件，因此无需在每一轮硬编码 DeepSeek 型号判断。</text>
+</svg>
