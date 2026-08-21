@@ -1,0 +1,86 @@
+  <h3>4.2 给 OpenCode 一个任务后：端到端执行流程</h3>
+  <callout emoji="🧭" background-color="light-blue">
+    <p><b>一句话概括：</b>OpenCode 先把用户意图可靠地写成 Session 消息，再由每个 Session 独占的 Runner 反复执行“重建上下文—调用模型—执行工具—把结果写回”的闭环；只有当工具、结构化输出、压缩和错误状态都收束后，循环才真正结束。</p>
+  </callout>
+  <p>下面按真实时间顺序解释“一项任务进入 OpenCode 后到底发生什么”。这里描述的是 <code>packages/opencode/src</code> 中已经承载 CLI、TUI 和 HTTP API 的成熟 V1 路径。1.17.11 在开启 <code>experimentalEventSystem</code> 时会把部分事实同时镜像成 V2 durable events，但执行该任务的权威循环仍然是 <code>SessionPrompt.loop()</code>；不能把镜像写入误读为 V1、V2 两套 Agent Runner 同时推进同一任务。</p>
+
+  <h4>4.2.1 入口先订阅事件，再提交 Prompt</h4>
+  <p>任务可以从 CLI、TUI 或 SDK/HTTP 进入。非交互 CLI 的 <code>run</code> 命令会先调用 <code>client.event.subscribe()</code>，再发送 <code>client.session.prompt(...)</code>；因此模型刚开始生成文本、工具刚进入 pending/running、权限刚发起询问时，终端就能看到增量，而不必等整轮完成。交互界面通常使用 <code>prompt_async</code>：HTTP 层接受输入后在后台 Fiber 中调用同一个 <code>promptSvc.prompt()</code>，立即返回 204，真正的输出仍由事件流推送。同步 <code>prompt</code> 则等待循环收束后返回最后一条 Assistant 消息。</p>
+  <p>这说明“同步或异步”只是 API 等待方式的差异，不是两套 Agent 内核。两者最终都进入 <code>SessionPrompt.prompt()</code>。</p>
+
+  <h4>4.2.2 在调用模型之前，先固定用户意图</h4>
+  <p><code>SessionPrompt.prompt()</code> 首先读取 Session、清理此前的 revert 状态，然后调用 <code>createUserMessage()</code>。Agent 的选择顺序是显式输入优先，否则使用默认 Agent；模型则按“本次输入 → Agent 配置 → Session 最近使用 → Provider 默认值”回退，variant 也在这一阶段确定。若本次请求带有工具开关，开关会被转换为 Session 权限规则。</p>
+  <p>输入不是简单保存一段字符串。文本、文件、目录、MCP Resource 和 Agent 附件会并发解析：可读文本文件和目录通过内部 read 能力转成 synthetic text，媒体保留为 file part，MCP 资源被读取并转换成模型可消费的内容；不支持或过大的二进制会被替换为解释性文本。随后触发 <code>chat.message</code> Plugin hook、规范化图片，并把 User Message 与所有 Parts 写入数据库。只有写入成功后才进入 Agent loop。</p>
+  <callout emoji="💡" background-color="light-green">
+    <p><b>设计精髓：</b>“先落用户消息，后调用模型”把任务意图变成可恢复事实。模型超时、进程中断或 UI 断线时，系统仍知道用户要求了什么；前端也能先渲染输入，再持续拼接后续 Assistant Parts。</p>
+  </callout>
+
+  <h4>4.2.3 每个 Session 只有一个推进器</h4>
+  <p>Prompt 写入后调用 <code>SessionPrompt.loop()</code>，它不会直接裸跑 <code>while (true)</code>，而是先进入 <code>SessionRunState.ensureRunning()</code>。RunState 以 <code>sessionID</code> 保存 Runner：同一个 Session 的多个请求不会并发改写同一段对话；Runner 开始时把状态设为 busy，完全空闲时删除自身并把状态改回 idle。取消操作会同时中断当前 Runner，并沿 parent/session 元数据取消关联的后台子任务。</p>
+  <p>循环的每一轮都重新从持久层读取 <code>MessageV2.filterCompactedEffect(sessionID)</code> 的结果，再计算最近的 User、Assistant、已完成轮次和待处理任务。这样，工具结果、压缩摘要、后台 Task 回填和用户 steer 后的新消息都会在下一轮成为真实输入，循环不依赖一份可能过期的内存数组。</p>
+
+  <whiteboard type="svg" path="@./.codex-temp/opencode-1.17.11-task-flow.svg"></whiteboard>
+
+  <h4>4.2.4 每轮模型调用前的控制态分派</h4>
+  <p>重新读完历史后，循环先做控制态判断，而不是立刻请求大模型：</p>
+  <ol>
+    <li><p>若最新 Assistant 已有 finish、finish 不是 <code>tool-calls</code>、本地没有尚待闭环的 Tool Part，并且它确实晚于最新 User，则本次任务正常退出。</p></li>
+    <li><p>若存在待处理的 subtask，则先由 <code>handleSubtask()</code> 把它包装成 Task 工具调用并执行，结果写回后进入下一轮。</p></li>
+    <li><p>若存在 compaction part，则先运行压缩 Agent；压缩成功后续跑，压缩本身仍溢出或出错则停止。</p></li>
+    <li><p>若上一轮已完成但 token 估算超过模型上下文阈值，则创建自动 compaction 消息，下一轮再处理它。</p></li>
+  </ol>
+  <p>只有以上分支都不成立，系统才解析当前 Agent 和模型，并递增 <code>step</code>。Agent 的 <code>steps</code> 是该次 loop 的轮数上限；到最后一步时 V1 会在模型消息末尾注入 <code>MAX_STEPS_PROMPT</code>，要求模型停止工具调用并给出最终文本。它是一种 Prompt 级收束约束，不是把工具从协议层硬删除。</p>
+
+  <h4>4.2.5 组装 Prompt、动态工具与结构化输出约束</h4>
+  <p>OpenCode 会在模型请求发出前先创建并持久化一个空的 Assistant Message，使之后的文本、推理和工具状态都有稳定的父记录。<code>SessionTools.resolve()</code> 再按 Agent、模型、Session 权限和本轮工具开关构造工具集合：内建工具来自 ToolRegistry，MCP Server 暴露的工具被转换成同一执行接口，Plugin 可以在执行前后修改或观察调用；工具 schema 还会经过模型相关转换，以适配不同 Provider 对 JSON Schema 的支持差异。</p>
+  <p>本轮 system 上下文由多层信息合并：Provider/模型族基础 Prompt、工作目录与 Git 环境、项目指令（例如 AGENTS.md/CLAUDE.md）、用户配置指令、Skill 内容、MCP instructions，以及转换后的历史消息。若用户要求 <code>json_schema</code> 输出，系统会额外注册 <code>StructuredOutput</code> 工具、附加结构化输出指令，并将 <code>toolChoice</code> 设为 required。只有该工具成功回调并获得通过 schema 校验的对象，任务才被视为结构化成功；模型只输出一段“看起来像 JSON”的文本并不算成功。</p>
+
+  <h4>4.2.6 模型流被归一化并逐事件落盘</h4>
+  <p><code>LLM.stream()</code> 解析 Provider、模型、认证和 variant 参数。支持 native 路由的实验模型可以走原生实现，否则走 AI SDK 的 <code>streamText()</code>；两条路径最终都被归一化成统一 <code>LLMEvent</code>。工具名大小写错误若能唯一匹配会被修复，无法识别的调用则重写为 <code>invalid</code> 工具，让错误以工具结果的形式回到模型，而不是让流直接失控。</p>
+  <p><code>SessionProcessor</code> 消费 <code>reasoning-start/delta/end</code>、<code>text-start/delta/end</code>、<code>tool-input-*</code>、<code>tool-call</code>、<code>tool-result</code>、<code>step-finish</code> 和 provider error。它把 Assistant 的文本、推理、工具状态、tokens、cost、文件 snapshot 与 patch 增量写入 Message/Part 表，同时发布事件供 UI 渲染。可重试的 Provider 错误进入 <code>SessionRetry.policy</code>，SessionStatus 暂时变为 retry 并记录次数、原因和下一次尝试时间；重试耗尽才进入错误终态。</p>
+
+  <h4>4.2.7 工具调用不是旁路，而是下一轮模型输入</h4>
+  <p>模型发出 tool call 后，工具 Part 从 pending 变为 running；执行前合并 Agent 权限与 Session 权限，必要时暂停并向用户发出 Permission 请求。Plugin 的 <code>tool.execute.before</code> 和 <code>tool.execute.after</code> 包裹实际执行。成功结果、附件或错误最终都写回同一个 Tool Part。外层 loop 随后重新读历史，Provider 才能看到“刚才的工具返回了什么”，并决定继续调用工具还是生成最终答案。</p>
+  <p><code>Task</code> 工具是特殊但仍遵守同一闭环的工具。它解析 <code>subagent_type</code>，创建带 <code>parentID</code> 的子 Session，推导子 Session 权限，然后在子 Session 内再次调用同一套 <code>prompt → loop</code>。前台 Task 等待子 Session 完成，把子 Agent 最后一段文本包装为父会话的 tool result；实验性的 background Task 则立即返回 running 状态，完成后通过 synthetic User Message 把结果注回父 Session并自动触发续跑。父 Agent 因而不直接共享子 Agent 的瞬时上下文，只通过持久化的任务输入和结果协作。</p>
+
+  <h4>4.2.8 上下文压缩如何让长任务继续</h4>
+  <p>当 <code>SessionProcessor</code> 判断上下文接近或超过模型限制时，它返回 <code>compact</code>，外层创建一个含 compaction part 的 synthetic User Message。下一轮由 compaction Agent 选择较老的历史生成摘要，并保留近期尾部；原历史并未被物理删除，而是通过压缩边界从后续模型视图中隐藏。自动压缩成功后，系统写入“继续下一步；若不确定则询问用户”的 synthetic continue。若溢出来自超大媒体，还会重放原请求的文本部分并把媒体替换成说明，避免无限重复同一个超限请求。</p>
+  <p>压缩不是无条件成功：如果用于生成摘要的上下文本身仍超限，系统把 compaction Assistant 标记为 ContextOverflowError 并停止。循环结束后还会异步 prune 较旧工具结果，进一步降低未来上下文成本。</p>
+
+  <h4>4.2.9 任务何时真正结束</h4>
+  <table>
+    <colgroup><col width="185"/><col width="270"/><col width="520"/></colgroup>
+    <thead>
+      <tr><th><p>状态</p></th><th><p>源码判断</p></th><th><p>控制动作</p></th></tr>
+    </thead>
+    <tbody>
+      <tr><td><p>普通文本完成</p></td><td><p>Assistant 有有效 finish，且晚于 User</p></td><td><p>若没有未闭环本地工具调用，则退出 loop。</p></td></tr>
+      <tr><td><p>模型称已停止，但仍有工具</p></td><td><p>Assistant Parts 中仍存在非 provider-executed、非 interrupted orphan 的 Tool Part</p></td><td><p>忽略 Provider 的 stop，继续一轮，把工具结果送回模型。</p></td></tr>
+      <tr><td><p>结构化输出成功</p></td><td><p>StructuredOutput 工具回调得到 schema 验证后的对象</p></td><td><p>写入 <code>assistant.structured</code>，补 finish=stop 并退出。</p></td></tr>
+      <tr><td><p>结构化输出失败</p></td><td><p>模型结束但没有调用 StructuredOutput</p></td><td><p>记录 StructuredOutputError；不会把普通文本冒充合法 JSON。</p></td></tr>
+      <tr><td><p>需要压缩</p></td><td><p>Processor 返回 compact 或 token 阈值溢出</p></td><td><p>创建压缩任务并继续；只有压缩失败才终止。</p></td></tr>
+      <tr><td><p>权限拒绝 / 问题拒绝</p></td><td><p>Processor 将该轮标为 blocked</p></td><td><p>停止自动推进，保留已写消息与工具状态，等待新的用户输入。</p></td></tr>
+      <tr><td><p>错误或内容过滤</p></td><td><p>不可重试错误、重试耗尽、content-filter</p></td><td><p>错误写入 Assistant 并发布 Session.Error，退出循环。</p></td></tr>
+      <tr><td><p>用户取消</p></td><td><p>AbortSignal / RunState.cancel</p></td><td><p>终结当前 Assistant，取消相关后台子任务，Session 回到 idle。</p></td></tr>
+    </tbody>
+  </table>
+  <callout emoji="⚠️" background-color="light-yellow">
+    <p><b>边界：</b>V1 没有独立的“任务语义验证器”去证明需求已经完全满足。正常完成主要依据是模型 finish、工具闭环和结构化输出协议。因此，对高价值任务应通过测试、lint、构建、JSON Schema 或专门的 review/eval 工具，把“完成”的语义变成可执行证据，而不是只依赖模型自述。</p>
+  </callout>
+
+  <h4>4.2.10 从用户视角看到的完整时序</h4>
+  <ol>
+    <li><p>用户提交任务；客户端已经订阅 Session 事件。</p></li>
+    <li><p>服务解析 Agent、模型、工具开关与附件，持久化 User Message/Parts。</p></li>
+    <li><p>RunState 为该 Session 获取唯一 Runner，状态变为 busy。</p></li>
+    <li><p>loop 重读有效历史并优先处理 subtask、compaction 和溢出。</p></li>
+    <li><p>系统创建 Assistant 占位记录，解析动态工具与权限。</p></li>
+    <li><p>组装 system、项目指令、Skill、MCP、历史和结构化输出要求。</p></li>
+    <li><p>Provider 流式返回统一 LLMEvent，Processor 边收边持久化并推送 UI。</p></li>
+    <li><p>若模型调用工具，工具执行结果写回历史，loop 从步骤 4 开始下一轮。</p></li>
+    <li><p>若模型调用 Task，子 Session 独立运行，结果作为父会话的 Tool Part 或 synthetic message 回填。</p></li>
+    <li><p>若上下文不足，先生成压缩摘要和 synthetic continue，再从步骤 4 续跑。</p></li>
+    <li><p>若满足 finish + 无未闭环工具，或结构化对象已验证成功，则退出；错误、拒绝和取消走各自终态。</p></li>
+    <li><p>异步 prune 旧工具结果，Runner 进入 idle；同步 API 返回最后一条 Assistant，异步 UI 已从事件流获得同样结果。</p></li>
+  </ol>
+  <p><b>关键源码入口：</b><code>packages/opencode/src/server/routes/instance/httpapi/handlers/session.ts</code>（同步/异步 API）、<code>packages/opencode/src/session/prompt.ts</code>（消息接纳与主循环）、<code>packages/opencode/src/session/run-state.ts</code>（Session 串行化与取消）、<code>packages/opencode/src/session/tools.ts</code>（动态工具和权限）、<code>packages/opencode/src/session/llm.ts</code>（Provider 流归一化）、<code>packages/opencode/src/session/processor.ts</code>（事件落盘、重试与工具生命周期）、<code>packages/opencode/src/session/compaction.ts</code>（摘要与续跑）、<code>packages/opencode/src/tool/task.ts</code>（子 Agent Session）。</p>
