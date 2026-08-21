@@ -1,0 +1,2163 @@
+.codex-temp/opencode-1.17.11-task-flow.svg
+  s_d40cdab206ba5f::t_3b27c8446aa2ec 1-156
+.codex-temp/opencode-1.17.11-task-flow.xml
+  s_d40cdab206ba5f::t_4d4991eda62aae 1-86
+pi-0.84.2/.gitattributes
+  s_332fe529577c08::t_5d750de8929431 1-23
+pi-0.84.2/.github/APPROVED_CONTRIBUTORS
+  s_332fe529577c08::t_2174a6103d0a83 1-375
+pi-0.84.2/.github/ISSUE_TEMPLATE/bug.yml
+  s_332fe529577c08::t_b518c1710dfcd0 1-45
+pi-0.84.2/.github/ISSUE_TEMPLATE/config.yml
+  s_332fe529577c08::t_a1fe4683368887 1-5
+pi-0.84.2/.github/ISSUE_TEMPLATE/contribution.yml
+  s_332fe529577c08::t_59942b322d625b 1-36
+pi-0.84.2/.github/ISSUE_TEMPLATE/package-report.yml
+  s_332fe529577c08::t_54a8a5f98f203b 1-49
+pi-0.84.2/.github/workflows/approve-contributor.yml
+  s_332fe529577c08::t_46614593e5c463 1-223
+pi-0.84.2/.github/workflows/build-binaries.yml
+  s_332fe529577c08::t_58f80297cfa931 1-366
+pi-0.84.2/.github/workflows/ci.yml
+  s_332fe529577c08::t_bccec6fe794308 1-42
+pi-0.84.2/.github/workflows/issue-analysis.yml
+  s_332fe529577c08::t_b46529b4400988 1-688
+pi-0.84.2/.github/workflows/issue-gate.yml
+  s_332fe529577c08::t_5ee48da5096adb 1-129
+pi-0.84.2/.github/workflows/issue-triage-labels.yml
+  s_332fe529577c08::t_f1e03f09898c08 1-142
+pi-0.84.2/.github/workflows/npm-audit.yml
+  s_332fe529577c08::t_4ffb5892559133 1-31
+pi-0.84.2/.github/workflows/pr-gate.yml
+  s_332fe529577c08::t_edc3a382be6dfe 1-128
+pi-0.84.2/.github/workflows/publish-model-catalog.yml
+  s_332fe529577c08::t_225a5dacf8e3f9 1-146
+pi-0.84.2/.github/workflows/remove-inprogress-on-close.yml
+  s_332fe529577c08::t_871d39c97d299c 1-31
+pi-0.84.2/.gitignore
+  s_332fe529577c08::t_b8bc1eb4fced07 1-44
+pi-0.84.2/.husky/pre-commit
+  s_332fe529577c08::t_7b60eea48d29e7 1-45
+pi-0.84.2/.npmrc
+  s_332fe529577c08::t_4cd4aad482385f 1-2
+pi-0.84.2/.pi/extensions/import-repro.ts
+  s_332fe529577c08::t_a53979a7421568 1-351
+pi-0.84.2/.pi/extensions/prompt-url-widget.ts
+  s_332fe529577c08::t_fc03d4c5b757e6 1-270
+pi-0.84.2/.pi/extensions/redraws.ts
+  s_332fe529577c08::t_fabbd40329ed39 1-24
+pi-0.84.2/.pi/extensions/tps.ts
+  s_332fe529577c08::t_3bb8d0de3064b4 1-47
+pi-0.84.2/.pi/git/.gitignore
+  s_332fe529577c08::t_d02f4b3d5da6a8 1-2
+pi-0.84.2/.pi/npm/.gitignore
+  s_332fe529577c08::t_0cba1a8527601e 1-2
+pi-0.84.2/.pi/prompts/cl.md
+  s_332fe529577c08::t_ccf0f09668948c 1-54
+pi-0.84.2/.pi/prompts/is.md
+  s_332fe529577c08::t_abfa90fa9ca9e8 1-28
+pi-0.84.2/.pi/prompts/pr.md
+  s_332fe529577c08::t_0237cd7a5fb9b6 1-37
+pi-0.84.2/.pi/prompts/sa.md
+  s_332fe529577c08::t_fea4bb75ebb31a 1-163
+pi-0.84.2/.pi/prompts/wr.md
+  s_332fe529577c08::t_45cc8bbc44dd8f 1-40
+pi-0.84.2/.pi/skills/add-llm-provider.md
+  s_332fe529577c08::t_e3c2e003f907cb 1-57
+pi-0.84.2/AGENTS.md
+  s_332fe529577c08::t_3db41f995d8f7f 1-168
+pi-0.84.2/CONTRIBUTING.md
+  s_332fe529577c08::t_732a4c603832b7 1-102
+pi-0.84.2/LICENSE
+  s_332fe529577c08::t_76b0698c49ab6c 1-21
+pi-0.84.2/README.md
+  s_332fe529577c08::t_561ff69559b554 1-114
+pi-0.84.2/SECURITY.md
+  s_332fe529577c08::t_c966015f212f67 1-87
+pi-0.84.2/biome.json
+  s_332fe529577c08::t_f446e0f016098e 1-41
+pi-0.84.2/package-lock.json
+  s_332fe529577c08::t_6dc334241752c0 1-5764
+pi-0.84.2/package.json
+  s_332fe529577c08::t_46518fe513199f 1-74
+pi-0.84.2/packages/agent/CHANGELOG.md
+  s_332fe529577c08::t_eca2e61bcb7bed 1-677
+pi-0.84.2/packages/agent/README.md
+  s_332fe529577c08::t_617343c3a73482 1-513
+pi-0.84.2/packages/agent/docs/harness.md
+  s_332fe529577c08::t_6dd51abd9aae9c 1-2941
+pi-0.84.2/packages/agent/docs/search.md
+  s_332fe529577c08::t_20ab44f77d8cb6 1-276
+pi-0.84.2/packages/agent/docs/telemetry-schema.md
+  s_332fe529577c08::t_bcc5d9ea8fde46 1-381
+pi-0.84.2/packages/agent/package.json
+  s_332fe529577c08::t_414f99716e104f 1-68
+pi-0.84.2/packages/agent/scripts/generate-telemetry-docs.ts
+  s_332fe529577c08::t_e287fbe0ff8237 1-117
+pi-0.84.2/packages/agent/src/agent-loop.ts
+  s_332fe529577c08::t_aa574505cd311d 1-796
+pi-0.84.2/packages/agent/src/agent.ts
+  s_332fe529577c08::t_9b81c31c4e8334 1-592
+pi-0.84.2/packages/agent/src/harness/agent-harness.ts
+  s_332fe529577c08::t_0450302af87503 1-508
+pi-0.84.2/packages/agent/src/harness/compaction/branch-summarization.ts
+  s_332fe529577c08::t_b170bc4c2aa689 1-280
+pi-0.84.2/packages/agent/src/harness/compaction/compaction.ts
+  s_332fe529577c08::t_04e41396962538 1-848
+pi-0.84.2/packages/agent/src/harness/compaction/utils.ts
+  s_332fe529577c08::t_aba866125c2abf 1-132
+pi-0.84.2/packages/agent/src/harness/env/nodejs.ts
+  s_332fe529577c08::t_d22364c62ff3f3 1-695
+pi-0.84.2/packages/agent/src/harness/events.ts
+  s_332fe529577c08::t_ad6efe64dc9eea 1-102
+pi-0.84.2/packages/agent/src/harness/messages.ts
+  s_332fe529577c08::t_500f077a4ca860 1-168
+pi-0.84.2/packages/agent/src/harness/prompt-templates.ts
+  s_332fe529577c08::t_da33c0b8799a93 1-262
+pi-0.84.2/packages/agent/src/harness/reducer.ts
+  s_332fe529577c08::t_37ef6b6ee2e4e2 1-667
+pi-0.84.2/packages/agent/src/harness/result.ts
+  s_332fe529577c08::t_5423bb06005282 1-63
+pi-0.84.2/packages/agent/src/harness/session/context.ts
+  s_332fe529577c08::t_e928b426f6c9f6 1-100
+pi-0.84.2/packages/agent/src/harness/session/index.ts
+  s_332fe529577c08::t_5ec0d20e7af1c3 1-13
+pi-0.84.2/packages/agent/src/harness/session/jsonl.ts
+  s_332fe529577c08::t_8bb6e4100db2e6 1-9
+pi-0.84.2/packages/agent/src/harness/session/jsonl/codec.ts
+  s_332fe529577c08::t_fadc6e5b78071d 1-240
+pi-0.84.2/packages/agent/src/harness/session/jsonl/errors.ts
+  s_332fe529577c08::t_99480c6a0d46ed 1-27
+pi-0.84.2/packages/agent/src/harness/session/jsonl/repo.ts
+  s_332fe529577c08::t_9c17e5f8570e23 1-247
+pi-0.84.2/packages/agent/src/harness/session/jsonl/storage.ts
+  s_332fe529577c08::t_02eb40a33409a8 1-277
+pi-0.84.2/packages/agent/src/harness/session/jsonl/types.ts
+  s_332fe529577c08::t_3eddaa5c073ab1 1-57
+pi-0.84.2/packages/agent/src/harness/session/memory.ts
+  s_332fe529577c08::t_50e6b787ef36d5 1-192
+pi-0.84.2/packages/agent/src/harness/session/session.ts
+  s_332fe529577c08::t_0b78f39b137173 1-299
+pi-0.84.2/packages/agent/src/harness/session/state.ts
+  s_332fe529577c08::t_d37154abc9d8c1 1-344
+pi-0.84.2/packages/agent/src/harness/session/testing/conformance.ts
+  s_332fe529577c08::t_3c673e9fc2ab8b 1-1016
+pi-0.84.2/packages/agent/src/harness/session/testing/index.ts
+  s_332fe529577c08::t_a33d027bf268b4 1-6
+pi-0.84.2/packages/agent/src/harness/session/testing/types.ts
+  s_332fe529577c08::t_c707f64c2af979 1-16
+pi-0.84.2/packages/agent/src/harness/session/types.ts
+  s_332fe529577c08::t_25ab9595c79aab 1-393
+pi-0.84.2/packages/agent/src/harness/skills.ts
+  s_332fe529577c08::t_6451ba02273423 1-375
+pi-0.84.2/packages/agent/src/harness/system-prompt.ts
+  s_332fe529577c08::t_834aafc3c42a71 1-34
+pi-0.84.2/packages/agent/src/harness/telemetry.ts
+  s_332fe529577c08::t_779a8a0fd4c2a6 1-615
+pi-0.84.2/packages/agent/src/harness/tools/bash.ts
+  s_332fe529577c08::t_507ce33467d06f 1-161
+pi-0.84.2/packages/agent/src/harness/tools/edit-diff.ts
+  s_332fe529577c08::t_fbcc9007892d97 1-500
+pi-0.84.2/packages/agent/src/harness/tools/edit.ts
+  s_332fe529577c08::t_34a7471c5c890d 1-127
+pi-0.84.2/packages/agent/src/harness/tools/file-mutation-queue.ts
+  s_332fe529577c08::t_10534ecccfb326 1-56
+pi-0.84.2/packages/agent/src/harness/tools/image.ts
+  s_332fe529577c08::t_6c470fb20a6651 1-104
+pi-0.84.2/packages/agent/src/harness/tools/index.ts
+  s_332fe529577c08::t_2cf5597589b23d 1-23
+pi-0.84.2/packages/agent/src/harness/tools/path-utils.ts
+  s_332fe529577c08::t_7d82d22555f2ab 1-30
+pi-0.84.2/packages/agent/src/harness/tools/read.ts
+  s_332fe529577c08::t_a4d9ae2dd0a9d8 1-144
+pi-0.84.2/packages/agent/src/harness/tools/tool-context.ts
+  s_332fe529577c08::t_9b0fb34c9882ae 1-6
+pi-0.84.2/packages/agent/src/harness/tools/write.ts
+  s_332fe529577c08::t_fe7045eb34ef2a 1-39
+pi-0.84.2/packages/agent/src/harness/types.ts
+  s_332fe529577c08::t_160c79f3ff39d7 1-315
+pi-0.84.2/packages/agent/src/harness/utils/shell-output.ts
+  s_332fe529577c08::t_62f9eb42b4d746 1-195
+pi-0.84.2/packages/agent/src/harness/utils/truncate.ts
+  s_332fe529577c08::t_7ef54784b485f3 1-350
+pi-0.84.2/packages/agent/src/index.ts
+  s_332fe529577c08::t_e8f112c2adff5f 1-145
+pi-0.84.2/packages/agent/src/node.ts
+  s_332fe529577c08::t_43de5c148c8ab0 1-2
+pi-0.84.2/packages/agent/src/proxy.ts
+  s_332fe529577c08::t_612ec724b92b11 1-370
+pi-0.84.2/packages/agent/src/search/index.ts
+  s_332fe529577c08::t_77892197170712 1-32
+pi-0.84.2/packages/agent/src/search/scanning.ts
+  s_332fe529577c08::t_09c5650947671b 1-176
+pi-0.84.2/packages/agent/src/stream-fn.ts
+  s_332fe529577c08::t_9f6cf491d2a087 1-20
+pi-0.84.2/packages/agent/src/types.ts
+  s_332fe529577c08::t_c8c6f4df71e84d 1-443
+pi-0.84.2/packages/agent/test/agent-loop.test.ts
+  s_332fe529577c08::t_892fa1cb899d3c 1-1607
+pi-0.84.2/packages/agent/test/agent.test.ts
+  s_332fe529577c08::t_c17cb4669074d8 1-810
+pi-0.84.2/packages/agent/test/e2e.test.ts
+  s_332fe529577c08::t_b74ab2f6895ace 1-415
+pi-0.84.2/packages/agent/test/harness/agent-harness-scaffold.test.ts
+  s_332fe529577c08::t_96a65be9674184 1-199
+pi-0.84.2/packages/agent/test/harness/branch-summarization.test.ts
+  s_332fe529577c08::t_419a2bf864178b 1-39
+pi-0.84.2/packages/agent/test/harness/compaction.test.ts
+  s_332fe529577c08::t_a0f6260a31b8a8 1-697
+pi-0.84.2/packages/agent/test/harness/events.test.ts
+  s_332fe529577c08::t_615767d683f7d7 1-65
+pi-0.84.2/packages/agent/test/harness/nodejs-env.test.ts
+  s_332fe529577c08::t_6e61b08adfa698 1-509
+pi-0.84.2/packages/agent/test/harness/prompt-templates.test.ts
+  s_332fe529577c08::t_128c336de14c8d 1-90
+pi-0.84.2/packages/agent/test/harness/reducer.test.ts
+  s_332fe529577c08::t_bf349cd52304ce 1-1127
+pi-0.84.2/packages/agent/test/harness/resource-formatting.test.ts
+  s_332fe529577c08::t_bbea41ced4b353 1-24
+pi-0.84.2/packages/agent/test/harness/session-test-utils.ts
+  s_332fe529577c08::t_e9a266a3788477 1-20
+pi-0.84.2/packages/agent/test/harness/session/context.test.ts
+  s_332fe529577c08::t_a795b8ad5874d5 1-124
+pi-0.84.2/packages/agent/test/harness/session/jsonl-codec.test.ts
+  s_332fe529577c08::t_2a05353811ba12 1-182
+pi-0.84.2/packages/agent/test/harness/session/jsonl-storage.test.ts
+  s_332fe529577c08::t_a6514b29cf5940 1-497
+pi-0.84.2/packages/agent/test/harness/session/jsonl.test.ts
+  s_332fe529577c08::t_039bcea06e69a4 1-766
+pi-0.84.2/packages/agent/test/harness/session/memory.test.ts
+  s_332fe529577c08::t_2cf000ab5fd099 1-38
+pi-0.84.2/packages/agent/test/harness/session/search.test.ts
+  s_332fe529577c08::t_79ef3deb6669a1 1-125
+pi-0.84.2/packages/agent/test/harness/skills.test.ts
+  s_332fe529577c08::t_42261504984742 1-116
+pi-0.84.2/packages/agent/test/harness/system-prompt.test.ts
+  s_332fe529577c08::t_ba5a76da6bb953 1-66
+pi-0.84.2/packages/agent/test/harness/telemetry.test.ts
+  s_332fe529577c08::t_90977fcb7f54e4 1-188
+pi-0.84.2/packages/agent/test/harness/tools.test.ts
+  s_332fe529577c08::t_09c67e0aca3d67 1-622
+pi-0.84.2/packages/agent/test/harness/truncate.test.ts
+  s_332fe529577c08::t_636540207b7294 1-178
+pi-0.84.2/packages/agent/test/proxy.test.ts
+  s_332fe529577c08::t_e082ca3c77aec9 1-79
+pi-0.84.2/packages/agent/test/utils/calculate.ts
+  s_332fe529577c08::t_538c63ee8763e6 1-40
+pi-0.84.2/packages/agent/test/utils/get-current-time.ts
+  s_332fe529577c08::t_ce71f79c2d9be7 1-46
+pi-0.84.2/packages/agent/tsconfig.build.json
+  s_332fe529577c08::t_afba307e4f9181 1-14
+pi-0.84.2/packages/agent/vitest.config.ts
+  s_332fe529577c08::t_4aadc8bd9b3396 1-25
+pi-0.84.2/packages/agent/vitest.harness.config.ts
+  s_332fe529577c08::t_4c07218aa936b2 1-32
+pi-0.84.2/packages/ai/CHANGELOG.md
+  s_332fe529577c08::t_bf9aca222d8a39 1-1975
+pi-0.84.2/packages/ai/README.md
+  s_332fe529577c08::t_4427d0111c9ea9 1-1678
+pi-0.84.2/packages/ai/bedrock-provider.d.ts
+  s_332fe529577c08::t_e6d1a6dd034de3 1
+pi-0.84.2/packages/ai/bedrock-provider.js
+  s_332fe529577c08::t_0cc7f1cdd46ea1 1
+pi-0.84.2/packages/ai/package.json
+  s_332fe529577c08::t_83d76db06b20f3 1-100
+pi-0.84.2/packages/ai/scripts/check-model-data.ts
+  s_332fe529577c08::t_a9a5f6b48c7076 1-16
+pi-0.84.2/packages/ai/scripts/generate-image-models.ts
+  s_332fe529577c08::t_d289aa4a38fa4d 1-162
+pi-0.84.2/packages/ai/scripts/generate-models.ts
+  s_332fe529577c08::t_46f838d1dc767b 1-2943
+pi-0.84.2/packages/ai/scripts/generate-test-image.ts
+  s_332fe529577c08::t_3c7ef150bf3d8a 1-33
+pi-0.84.2/packages/ai/scripts/model-data.ts
+  s_332fe529577c08::t_53210be32630c3 1-280
+pi-0.84.2/packages/ai/scripts/models-dev-reasoning-options.ts
+  s_332fe529577c08::t_552f5f2d710b87 1-30
+pi-0.84.2/packages/ai/src/api/anthropic-messages.lazy.ts
+  s_332fe529577c08::t_1e6e323eaec64a 1-4
+pi-0.84.2/packages/ai/src/api/anthropic-messages.ts
+  s_332fe529577c08::t_b5463d5482b23b 1-1370
+pi-0.84.2/packages/ai/src/api/azure-openai-responses.lazy.ts
+  s_332fe529577c08::t_84f7c7b27a4193 1-4
+pi-0.84.2/packages/ai/src/api/azure-openai-responses.ts
+  s_332fe529577c08::t_00cce3ee783f96 1-330
+pi-0.84.2/packages/ai/src/api/bedrock-converse-stream.lazy.ts
+  s_332fe529577c08::t_f1c3fb01c7047b 1-30
+pi-0.84.2/packages/ai/src/api/bedrock-converse-stream.ts
+  s_332fe529577c08::t_afacc728bbcdc5 1-1188
+pi-0.84.2/packages/ai/src/api/cloudflare-gateway-binding.ts
+  s_332fe529577c08::t_b7fad46c418344 1-192
+pi-0.84.2/packages/ai/src/api/cloudflare.ts
+  s_332fe529577c08::t_ce80bc77922ca0 1-15
+pi-0.84.2/packages/ai/src/api/constrained-sampling.ts
+  s_332fe529577c08::t_e129d9005fc083 1-277
+pi-0.84.2/packages/ai/src/api/github-copilot-headers.ts
+  s_332fe529577c08::t_6435a691b46931 1-37
+pi-0.84.2/packages/ai/src/api/google-generative-ai.lazy.ts
+  s_332fe529577c08::t_1290d16e092246 1-4
+pi-0.84.2/packages/ai/src/api/google-generative-ai.ts
+  s_332fe529577c08::t_0bbdd4644f8681 1-521
+pi-0.84.2/packages/ai/src/api/google-shared.ts
+  s_332fe529577c08::t_64c2325c11e16a 1-419
+pi-0.84.2/packages/ai/src/api/google-vertex.lazy.ts
+  s_332fe529577c08::t_76861754baccef 1-4
+pi-0.84.2/packages/ai/src/api/google-vertex.ts
+  s_332fe529577c08::t_ecf127294d47d9 1-596
+pi-0.84.2/packages/ai/src/api/lazy.ts
+  s_332fe529577c08::t_44b5d237c1d6eb 1-98
+pi-0.84.2/packages/ai/src/api/mistral-conversations.lazy.ts
+  s_332fe529577c08::t_8b303062ddbcb5 1-4
+pi-0.84.2/packages/ai/src/api/mistral-conversations.ts
+  s_332fe529577c08::t_98aa59e5097499 1-931
+pi-0.84.2/packages/ai/src/api/openai-codex-responses.lazy.ts
+  s_332fe529577c08::t_f5a101c8c6bec8 1-4
+pi-0.84.2/packages/ai/src/api/openai-codex-responses.ts
+  s_332fe529577c08::t_dfe76ef558e296 1-1647
+pi-0.84.2/packages/ai/src/api/openai-completions.lazy.ts
+  s_332fe529577c08::t_7ec1dc8b0d2183 1-4
+pi-0.84.2/packages/ai/src/api/openai-completions.ts
+  s_332fe529577c08::t_9e0128c3a42dc2 1-1577
+pi-0.84.2/packages/ai/src/api/openai-prompt-cache.ts
+  s_332fe529577c08::t_781d57090887f1 1-8
+pi-0.84.2/packages/ai/src/api/openai-responses-shared.ts
+  s_332fe529577c08::t_2566477d06f912 1-792
+pi-0.84.2/packages/ai/src/api/openai-responses.lazy.ts
+  s_332fe529577c08::t_b230c84cc0d759 1-4
+pi-0.84.2/packages/ai/src/api/openai-responses.ts
+  s_332fe529577c08::t_a182bf3f61fbc3 1-372
+pi-0.84.2/packages/ai/src/api/openrouter-images.lazy.ts
+  s_332fe529577c08::t_9390dfbf0e9cca 1-10
+pi-0.84.2/packages/ai/src/api/openrouter-images.ts
+  s_332fe529577c08::t_47dd75b90745c1 1-196
+pi-0.84.2/packages/ai/src/api/pi-messages.lazy.ts
+  s_332fe529577c08::t_950dfd68fcd871 1-4
+pi-0.84.2/packages/ai/src/api/pi-messages.ts
+  s_332fe529577c08::t_0ffbc9cccfcb78 1-433
+pi-0.84.2/packages/ai/src/api/simple-options.ts
+  s_332fe529577c08::t_4195a894734352 1-86
+pi-0.84.2/packages/ai/src/api/transform-messages.ts
+  s_332fe529577c08::t_301a46643925ed 1-223
+pi-0.84.2/packages/ai/src/auth/context.ts
+  s_332fe529577c08::t_00b8dcd3c56294 1-45
+pi-0.84.2/packages/ai/src/auth/credential-store.ts
+  s_332fe529577c08::t_f092f1b6816622 1-67
+pi-0.84.2/packages/ai/src/auth/helpers.ts
+  s_332fe529577c08::t_7583e7ceddbd0b 1-59
+pi-0.84.2/packages/ai/src/auth/oauth/anthropic.ts
+  s_332fe529577c08::t_b9b415124b30ab 1-364
+pi-0.84.2/packages/ai/src/auth/oauth/device-code.ts
+  s_332fe529577c08::t_464098a8962903 1-98
+pi-0.84.2/packages/ai/src/auth/oauth/github-copilot.ts
+  s_332fe529577c08::t_a69f8f2b833f50 1-417
+pi-0.84.2/packages/ai/src/auth/oauth/kimi-coding.ts
+  s_332fe529577c08::t_015cfba771ab2d 1-310
+pi-0.84.2/packages/ai/src/auth/oauth/load.ts
+  s_332fe529577c08::t_0d44bda14e9680 1-68
+pi-0.84.2/packages/ai/src/auth/oauth/oauth-page.ts
+  s_332fe529577c08::t_8750a7a26bd7c1 1-109
+pi-0.84.2/packages/ai/src/auth/oauth/openai-codex.ts
+  s_332fe529577c08::t_afa2d9307473e0 1-544
+pi-0.84.2/packages/ai/src/auth/oauth/openrouter.ts
+  s_332fe529577c08::t_00541692fcad1f 1-311
+pi-0.84.2/packages/ai/src/auth/oauth/pkce.ts
+  s_332fe529577c08::t_c11ed4b0db86dd 1-34
+pi-0.84.2/packages/ai/src/auth/oauth/radius.ts
+  s_332fe529577c08::t_465d1e8f44de1a 1-403
+pi-0.84.2/packages/ai/src/auth/oauth/xai.ts
+  s_332fe529577c08::t_316c1eb9b591d6 1-239
+pi-0.84.2/packages/ai/src/auth/resolve.ts
+  s_332fe529577c08::t_4be9a3704570f9 1-205
+pi-0.84.2/packages/ai/src/auth/types.ts
+  s_332fe529577c08::t_ba36e9c9620383 1-240
+pi-0.84.2/packages/ai/src/bedrock-provider.ts
+  s_332fe529577c08::t_8396cb9394e865 1-6
+pi-0.84.2/packages/ai/src/bun-oauth.ts
+  s_332fe529577c08::t_075a570f1f681e 1-21
+pi-0.84.2/packages/ai/src/cli.ts
+  s_332fe529577c08::t_bc80f371968607 1-119
+pi-0.84.2/packages/ai/src/compat.ts
+  s_332fe529577c08::t_025dc92a96f489 1-298
+pi-0.84.2/packages/ai/src/compat/extension-oauth-types.ts
+  s_332fe529577c08::t_d941b224332a44 1-45
+pi-0.84.2/packages/ai/src/env-api-keys.ts
+  s_332fe529577c08::t_f79bc78fa60628 1-188
+pi-0.84.2/packages/ai/src/image-models.generated.ts
+  s_332fe529577c08::t_022380ce0d3530 1-684
+pi-0.84.2/packages/ai/src/image-models.ts
+  s_332fe529577c08::t_895aa93949bf79 1-42
+pi-0.84.2/packages/ai/src/images-api-registry.ts
+  s_332fe529577c08::t_8a33a6aa5792cf 1-53
+pi-0.84.2/packages/ai/src/images-models.ts
+  s_332fe529577c08::t_2e82e8a9d705f0 1-275
+pi-0.84.2/packages/ai/src/images.ts
+  s_332fe529577c08::t_bc703bdf075dec 1-21
+pi-0.84.2/packages/ai/src/index.ts
+  s_332fe529577c08::t_ea8b57789d102d 1-47
+pi-0.84.2/packages/ai/src/legacy-api-aliases.ts
+  s_332fe529577c08::t_4d096b49e3fc32 1-108
+pi-0.84.2/packages/ai/src/model-catalog.ts
+  s_332fe529577c08::t_a09d5b261700e7 1-27
+pi-0.84.2/packages/ai/src/models-store.ts
+  s_332fe529577c08::t_f2ea07d74b892b 1-45
+pi-0.84.2/packages/ai/src/models.generated.ts
+  s_332fe529577c08::t_bf34bc0fbb48eb 1-124
+pi-0.84.2/packages/ai/src/models.ts
+  s_332fe529577c08::t_e57c0af354e293 1-944
+pi-0.84.2/packages/ai/src/oauth.ts
+  s_332fe529577c08::t_cdb1f211d7ef57 1-10
+pi-0.84.2/packages/ai/src/providers/all.ts
+  s_332fe529577c08::t_bbf54f021ad4e4 1-155
+pi-0.84.2/packages/ai/src/providers/amazon-bedrock.models.ts
+  s_332fe529577c08::t_90b41e95628ab4 1-8
+pi-0.84.2/packages/ai/src/providers/amazon-bedrock.ts
+  s_332fe529577c08::t_b22a401a958ac3 1-90
+pi-0.84.2/packages/ai/src/providers/ant-ling.models.ts
+  s_332fe529577c08::t_752ddcc3dd8ec2 1-8
+pi-0.84.2/packages/ai/src/providers/ant-ling.ts
+  s_332fe529577c08::t_96d0c0cef42af6 1-15
+pi-0.84.2/packages/ai/src/providers/anthropic.models.ts
+  s_332fe529577c08::t_1e4268d24c5789 1-8
+pi-0.84.2/packages/ai/src/providers/anthropic.ts
+  s_332fe529577c08::t_e8f3e73c8e6410 1-59
+pi-0.84.2/packages/ai/src/providers/azure-openai-responses.models.ts
+  s_332fe529577c08::t_5b433fed83851c 1-8
+pi-0.84.2/packages/ai/src/providers/azure-openai-responses.ts
+  s_332fe529577c08::t_af01902bafedc8 1-14
+pi-0.84.2/packages/ai/src/providers/baseten.models.ts
+  s_332fe529577c08::t_4c505b3dbcc526 1-8
+pi-0.84.2/packages/ai/src/providers/baseten.ts
+  s_332fe529577c08::t_061b97b7648765 1-15
+pi-0.84.2/packages/ai/src/providers/cerebras.models.ts
+  s_332fe529577c08::t_70a0290b48df76 1-8
+pi-0.84.2/packages/ai/src/providers/cerebras.ts
+  s_332fe529577c08::t_48e3cec03c584e 1-15
+pi-0.84.2/packages/ai/src/providers/cloudflare-ai-gateway.models.ts
+  s_332fe529577c08::t_4d68f11eadf1ea 1-8
+pi-0.84.2/packages/ai/src/providers/cloudflare-ai-gateway.ts
+  s_332fe529577c08::t_3af13b19a9c012 1-23
+pi-0.84.2/packages/ai/src/providers/cloudflare-auth.ts
+  s_332fe529577c08::t_f24ee98adf3b38 1-103
+pi-0.84.2/packages/ai/src/providers/cloudflare-stream.ts
+  s_332fe529577c08::t_0634b8298f7fb7 1-28
+pi-0.84.2/packages/ai/src/providers/cloudflare-workers-ai.models.ts
+  s_332fe529577c08::t_8e81b5e74784da 1-8
+pi-0.84.2/packages/ai/src/providers/cloudflare-workers-ai.ts
+  s_332fe529577c08::t_a34dd29a14821f 1-15
+pi-0.84.2/packages/ai/src/providers/data-json.d.ts
+  s_332fe529577c08::t_0fee2b2301af8b 1-4
+pi-0.84.2/packages/ai/src/providers/deepseek.models.ts
+  s_332fe529577c08::t_d563efa9cf4670 1-8
+pi-0.84.2/packages/ai/src/providers/deepseek.ts
+  s_332fe529577c08::t_8c6c3c35f4c32e 1-15
+pi-0.84.2/packages/ai/src/providers/faux.ts
+  s_332fe529577c08::t_de8cfe4a79e85e 1-708
+pi-0.84.2/packages/ai/src/providers/fireworks.models.ts
+  s_332fe529577c08::t_9f28fad589cee8 1-8
+pi-0.84.2/packages/ai/src/providers/fireworks.ts
+  s_332fe529577c08::t_65f003b19d7420 1-19
+pi-0.84.2/packages/ai/src/providers/github-copilot.models.ts
+  s_332fe529577c08::t_7329e72d556812 1-8
+pi-0.84.2/packages/ai/src/providers/github-copilot.ts
+  s_332fe529577c08::t_5c642af58b7623 1-34
+pi-0.84.2/packages/ai/src/providers/google-vertex.models.ts
+  s_332fe529577c08::t_430aea955b53c4 1-8
+pi-0.84.2/packages/ai/src/providers/google-vertex.ts
+  s_332fe529577c08::t_e89022f136249c 1-100
+pi-0.84.2/packages/ai/src/providers/google.models.ts
+  s_332fe529577c08::t_234d8c1dd4363d 1-8
+pi-0.84.2/packages/ai/src/providers/google.ts
+  s_332fe529577c08::t_00a6a2acd6b80d 1-15
+pi-0.84.2/packages/ai/src/providers/groq.models.ts
+  s_332fe529577c08::t_f24bb66a15c8fe 1-8
+pi-0.84.2/packages/ai/src/providers/groq.ts
+  s_332fe529577c08::t_a46fb563fd2eb4 1-15
+pi-0.84.2/packages/ai/src/providers/huggingface.models.ts
+  s_332fe529577c08::t_d457182e5d9272 1-8
+pi-0.84.2/packages/ai/src/providers/huggingface.ts
+  s_332fe529577c08::t_a5b98f41e8157e 1-15
+pi-0.84.2/packages/ai/src/providers/images/register-builtins.ts
+  s_332fe529577c08::t_66b7c0c517e83b 1-50
+pi-0.84.2/packages/ai/src/providers/kimi-coding.models.ts
+  s_332fe529577c08::t_dfbe429372134d 1-8
+pi-0.84.2/packages/ai/src/providers/kimi-coding.ts
+  s_332fe529577c08::t_204490dc164f54 1-24
+pi-0.84.2/packages/ai/src/providers/minimax-cn.models.ts
+  s_332fe529577c08::t_d7ac151d7e99b1 1-8
+pi-0.84.2/packages/ai/src/providers/minimax-cn.ts
+  s_332fe529577c08::t_7baa8226a042c5 1-15
+pi-0.84.2/packages/ai/src/providers/minimax.models.ts
+  s_332fe529577c08::t_f7729d78588d41 1-8
+pi-0.84.2/packages/ai/src/providers/minimax.ts
+  s_332fe529577c08::t_6d0b2abef9cc9a 1-15
+pi-0.84.2/packages/ai/src/providers/mistral.models.ts
+  s_332fe529577c08::t_df801b11f2e6ed 1-8
+pi-0.84.2/packages/ai/src/providers/mistral.ts
+  s_332fe529577c08::t_6fe8f5d83e8d6c 1-15
+pi-0.84.2/packages/ai/src/providers/moonshotai-cn.models.ts
+  s_332fe529577c08::t_be660ffd82e8f5 1-8
+pi-0.84.2/packages/ai/src/providers/moonshotai-cn.ts
+  s_332fe529577c08::t_acb7e81d9b7f2a 1-15
+pi-0.84.2/packages/ai/src/providers/moonshotai.models.ts
+  s_332fe529577c08::t_ba15bc352c01f6 1-8
+pi-0.84.2/packages/ai/src/providers/moonshotai.ts
+  s_332fe529577c08::t_41ffaee443423d 1-15
+pi-0.84.2/packages/ai/src/providers/nvidia.models.ts
+  s_332fe529577c08::t_beb4b749f4ab5c 1-8
+pi-0.84.2/packages/ai/src/providers/nvidia.ts
+  s_332fe529577c08::t_dc8e9bb6f9c1ea 1-15
+pi-0.84.2/packages/ai/src/providers/openai-codex.models.ts
+  s_332fe529577c08::t_e58fc272bce018 1-8
+pi-0.84.2/packages/ai/src/providers/openai-codex.ts
+  s_332fe529577c08::t_7c6761ffdf2430 1-22
+pi-0.84.2/packages/ai/src/providers/openai.models.ts
+  s_332fe529577c08::t_7f1ec7f6a49c44 1-8
+pi-0.84.2/packages/ai/src/providers/openai.ts
+  s_332fe529577c08::t_fde4e61697414b 1-15
+pi-0.84.2/packages/ai/src/providers/opencode-go.models.ts
+  s_332fe529577c08::t_6193e9773799b3 1-8
+pi-0.84.2/packages/ai/src/providers/opencode-go.ts
+  s_332fe529577c08::t_5fb22793c19b81 1-20
+pi-0.84.2/packages/ai/src/providers/opencode.models.ts
+  s_332fe529577c08::t_94f0ee01b032b4 1-8
+pi-0.84.2/packages/ai/src/providers/opencode.ts
+  s_332fe529577c08::t_859bc0c7ee1d01 1-24
+pi-0.84.2/packages/ai/src/providers/openrouter-images.ts
+  s_332fe529577c08::t_802dd7e87ca4ab 1-22
+pi-0.84.2/packages/ai/src/providers/openrouter.models.ts
+  s_332fe529577c08::t_5229687deaca10 1-8
+pi-0.84.2/packages/ai/src/providers/openrouter.ts
+  s_332fe529577c08::t_01342f1a227821 1-23
+pi-0.84.2/packages/ai/src/providers/qwen-token-plan-cn.models.ts
+  s_332fe529577c08::t_388b7de344ff36 1-8
+pi-0.84.2/packages/ai/src/providers/qwen-token-plan-cn.ts
+  s_332fe529577c08::t_d8775e27adbf63 1-15
+pi-0.84.2/packages/ai/src/providers/qwen-token-plan-individual.models.ts
+  s_332fe529577c08::t_c8158379ced104 1-8
+pi-0.84.2/packages/ai/src/providers/qwen-token-plan-individual.ts
+  s_332fe529577c08::t_9770863117c567 1-15
+pi-0.84.2/packages/ai/src/providers/qwen-token-plan.models.ts
+  s_332fe529577c08::t_bf70feffdfd5ba 1-8
+pi-0.84.2/packages/ai/src/providers/qwen-token-plan.ts
+  s_332fe529577c08::t_ae53a8b341bcb1 1-15
+pi-0.84.2/packages/ai/src/providers/radius-config.ts
+  s_332fe529577c08::t_9c521481fb2ef6 1-96
+pi-0.84.2/packages/ai/src/providers/radius.ts
+  s_332fe529577c08::t_d3e3139fd37b76 1-82
+pi-0.84.2/packages/ai/src/providers/together.models.ts
+  s_332fe529577c08::t_a3707b537b5eca 1-8
+pi-0.84.2/packages/ai/src/providers/together.ts
+  s_332fe529577c08::t_c4f4846be980aa 1-15
+pi-0.84.2/packages/ai/src/providers/vercel-ai-gateway.models.ts
+  s_332fe529577c08::t_f3a0789c729664 1-8
+pi-0.84.2/packages/ai/src/providers/vercel-ai-gateway.ts
+  s_332fe529577c08::t_d8bd51cef33299 1-15
+pi-0.84.2/packages/ai/src/providers/xai.models.ts
+  s_332fe529577c08::t_997a32e4fbad99 1-8
+pi-0.84.2/packages/ai/src/providers/xai.ts
+  s_332fe529577c08::t_51a961c5e5dbf4 1-28
+pi-0.84.2/packages/ai/src/providers/xiaomi-token-plan-ams.models.ts
+  s_332fe529577c08::t_8c42af86a63a4c 1-8
+pi-0.84.2/packages/ai/src/providers/xiaomi-token-plan-ams.ts
+  s_332fe529577c08::t_f074cdf1c05ab6 1-15
+pi-0.84.2/packages/ai/src/providers/xiaomi-token-plan-cn.models.ts
+  s_332fe529577c08::t_812c95a9047621 1-8
+pi-0.84.2/packages/ai/src/providers/xiaomi-token-plan-cn.ts
+  s_332fe529577c08::t_55c5204b81bca2 1-15
+pi-0.84.2/packages/ai/src/providers/xiaomi-token-plan-sgp.models.ts
+  s_332fe529577c08::t_276430cfddf2a3 1-8
+pi-0.84.2/packages/ai/src/providers/xiaomi-token-plan-sgp.ts
+  s_332fe529577c08::t_ba23e63e6e61b5 1-15
+pi-0.84.2/packages/ai/src/providers/xiaomi.models.ts
+  s_332fe529577c08::t_e7d985b2cb7ab7 1-8
+pi-0.84.2/packages/ai/src/providers/xiaomi.ts
+  s_332fe529577c08::t_026a05c3973c2b 1-15
+pi-0.84.2/packages/ai/src/providers/zai-coding-cn.models.ts
+  s_332fe529577c08::t_1b75517a38e9ff 1-8
+pi-0.84.2/packages/ai/src/providers/zai-coding-cn.ts
+  s_332fe529577c08::t_83dc933e93ebd4 1-15
+pi-0.84.2/packages/ai/src/providers/zai.models.ts
+  s_332fe529577c08::t_34a6e80ab48fa4 1-8
+pi-0.84.2/packages/ai/src/providers/zai.ts
+  s_332fe529577c08::t_df7553f866bc1b 1-15
+pi-0.84.2/packages/ai/src/session-resources.ts
+  s_332fe529577c08::t_f501954946906f 1-24
+pi-0.84.2/packages/ai/src/types.ts
+  s_332fe529577c08::t_6c51882db521e1 1-830
+pi-0.84.2/packages/ai/src/utils/abort-signals.ts
+  s_332fe529577c08::t_8d8f5d44c54742 1-41
+pi-0.84.2/packages/ai/src/utils/abort.ts
+  s_332fe529577c08::t_3acde2e3a5ea5a 1-50
+pi-0.84.2/packages/ai/src/utils/deferred-tools.ts
+  s_332fe529577c08::t_aaccdfc19ff5af 1-39
+pi-0.84.2/packages/ai/src/utils/diagnostics.ts
+  s_332fe529577c08::t_5a450412002aad 1-45
+pi-0.84.2/packages/ai/src/utils/error-body.ts
+  s_332fe529577c08::t_f06f33bf0a785b 1-149
+pi-0.84.2/packages/ai/src/utils/estimate.ts
+  s_332fe529577c08::t_464ecae1d1de52 1-143
+pi-0.84.2/packages/ai/src/utils/event-stream.ts
+  s_332fe529577c08::t_b2df9eada36ae2 1-88
+pi-0.84.2/packages/ai/src/utils/hash.ts
+  s_332fe529577c08::t_b41bc2fd0a37e3 1-13
+pi-0.84.2/packages/ai/src/utils/headers.ts
+  s_332fe529577c08::t_6611ab34b2bacc 1-18
+pi-0.84.2/packages/ai/src/utils/json-parse.ts
+  s_332fe529577c08::t_f7fea035e8e8c4 1-124
+pi-0.84.2/packages/ai/src/utils/node-http-proxy.ts
+  s_332fe529577c08::t_15b1966ebbe8b4 1-112
+pi-0.84.2/packages/ai/src/utils/overflow.ts
+  s_332fe529577c08::t_389e42f83f7aa4 1-180
+pi-0.84.2/packages/ai/src/utils/pi-user-agent.ts
+  s_332fe529577c08::t_65d584b3204f39 1-19
+pi-0.84.2/packages/ai/src/utils/provider-env.ts
+  s_332fe529577c08::t_61b8d1496c1069 1-52
+pi-0.84.2/packages/ai/src/utils/provider-retry.ts
+  s_332fe529577c08::t_5172c0c817f614 1-125
+pi-0.84.2/packages/ai/src/utils/retry.ts
+  s_332fe529577c08::t_6555fa64922b78 1-228
+pi-0.84.2/packages/ai/src/utils/sanitize-unicode.ts
+  s_332fe529577c08::t_4566c12b635b4d 1-25
+pi-0.84.2/packages/ai/src/utils/text.ts
+  s_332fe529577c08::t_cbf0376f4b7c17 1-12
+pi-0.84.2/packages/ai/src/utils/typebox-helpers.ts
+  s_332fe529577c08::t_ae48b8e1ef0ca4 1-24
+pi-0.84.2/packages/ai/src/utils/uuid.ts
+  s_332fe529577c08::t_4155fe7215cc95 1-48
+pi-0.84.2/packages/ai/src/utils/validation.ts
+  s_332fe529577c08::t_77bee3157925c1 1-350
+pi-0.84.2/packages/ai/test/abort.test.ts
+  s_332fe529577c08::t_7bb831fd24605f 1-351
+pi-0.84.2/packages/ai/test/anthropic-adaptive-thinking-models.test.ts
+  s_332fe529577c08::t_52574b23c6b695 1-40
+pi-0.84.2/packages/ai/test/anthropic-auth-token.test.ts
+  s_332fe529577c08::t_7cd863fa581fdd 1-216
+pi-0.84.2/packages/ai/test/anthropic-cache-write-1h-cost.test.ts
+  s_332fe529577c08::t_a616f90b134384 1-86
+pi-0.84.2/packages/ai/test/anthropic-eager-tool-input-compat.test.ts
+  s_332fe529577c08::t_a1f68f4ae0b488 1-166
+pi-0.84.2/packages/ai/test/anthropic-eager-tool-input-e2e.test.ts
+  s_332fe529577c08::t_12ac7228aecb09 1-155
+pi-0.84.2/packages/ai/test/anthropic-empty-thinking-signature-compat.test.ts
+  s_332fe529577c08::t_ea49d00d22d169 1-108
+pi-0.84.2/packages/ai/test/anthropic-force-adaptive-thinking.test.ts
+  s_332fe529577c08::t_954456d160e32b 1-123
+pi-0.84.2/packages/ai/test/anthropic-long-cache-retention-e2e.test.ts
+  s_332fe529577c08::t_e7de6bce2858c1 1-127
+pi-0.84.2/packages/ai/test/anthropic-oauth.test.ts
+  s_332fe529577c08::t_473aa66663b49c 1-144
+pi-0.84.2/packages/ai/test/anthropic-opus-4-8-smoke.test.ts
+  s_332fe529577c08::t_085016d8ec89ca 1-71
+pi-0.84.2/packages/ai/test/anthropic-sse-parsing.test.ts
+  s_332fe529577c08::t_f2da4ec5fb446b 1-424
+pi-0.84.2/packages/ai/test/anthropic-temperature-compat.test.ts
+  s_332fe529577c08::t_a99b9b3da39146 1-103
+pi-0.84.2/packages/ai/test/anthropic-thinking-disable.test.ts
+  s_332fe529577c08::t_ae7b0ec17bfba0 1-172
+pi-0.84.2/packages/ai/test/anthropic-tool-name-normalization.test.ts
+  s_332fe529577c08::t_eda86959a4df77 1-204
+pi-0.84.2/packages/ai/test/azure-openai-base-url.test.ts
+  s_332fe529577c08::t_ed24504c7e0963 1-203
+pi-0.84.2/packages/ai/test/azure-openai-responses-reasoning-replay.test.ts
+  s_332fe529577c08::t_114adebc84b669 1-136
+pi-0.84.2/packages/ai/test/azure-utils.ts
+  s_332fe529577c08::t_fda15f01301751 1-28
+pi-0.84.2/packages/ai/test/baseten-models.test.ts
+  s_332fe529577c08::t_c4b2272d4bbdb6 1-141
+pi-0.84.2/packages/ai/test/bedrock-convert-messages.test.ts
+  s_332fe529577c08::t_89f44e64b73ec1 1-410
+pi-0.84.2/packages/ai/test/bedrock-credentials.test.ts
+  s_332fe529577c08::t_af322505762006 1-115
+pi-0.84.2/packages/ai/test/bedrock-custom-headers.test.ts
+  s_332fe529577c08::t_c7e87f5bff5965 1-202
+pi-0.84.2/packages/ai/test/bedrock-endpoint-resolution.test.ts
+  s_332fe529577c08::t_0c62a2618605ee 1-208
+pi-0.84.2/packages/ai/test/bedrock-error-metadata.test.ts
+  s_332fe529577c08::t_f7d70fb466c015 1-212
+pi-0.84.2/packages/ai/test/bedrock-models.test.ts
+  s_332fe529577c08::t_6f6e0ae4d11fc1 1-70
+pi-0.84.2/packages/ai/test/bedrock-raw-stop-reason.test.ts
+  s_332fe529577c08::t_6536fc30b66cd8 1-82
+pi-0.84.2/packages/ai/test/bedrock-thinking-payload.test.ts
+  s_332fe529577c08::t_1b18a0d663c9b2 1-266
+pi-0.84.2/packages/ai/test/bedrock-utils.ts
+  s_332fe529577c08::t_267c2a939978da 1-18
+pi-0.84.2/packages/ai/test/cache-retention.test.ts
+  s_332fe529577c08::t_f2389a4c4026db 1-529
+pi-0.84.2/packages/ai/test/cloudflare-gateway-binding.test.ts
+  s_332fe529577c08::t_b5eeca51bd598b 1-332
+pi-0.84.2/packages/ai/test/cloudflare-stream.test.ts
+  s_332fe529577c08::t_4d96812139fa02 1-65
+pi-0.84.2/packages/ai/test/cloudflare-utils.ts
+  s_332fe529577c08::t_2acaa3fb70741c 1-9
+pi-0.84.2/packages/ai/test/codex-websocket-cached-probe.ts
+  s_332fe529577c08::t_9e2bcae3da6556 1-299
+pi-0.84.2/packages/ai/test/compat-env.test.ts
+  s_332fe529577c08::t_f89bcce81d18d2 1-74
+pi-0.84.2/packages/ai/test/constrained-sampling.test.ts
+  s_332fe529577c08::t_43ce59e836d8cc 1-305
+pi-0.84.2/packages/ai/test/context-estimate.test.ts
+  s_332fe529577c08::t_6a2eb544764f81 1-81
+pi-0.84.2/packages/ai/test/context-overflow.test.ts
+  s_332fe529577c08::t_ed40be40af4f91 1-771
+pi-0.84.2/packages/ai/test/cross-provider-handoff.test.ts
+  s_332fe529577c08::t_a8998e55a56e1b 1-522
+pi-0.84.2/packages/ai/test/deferred-tools.test.ts
+  s_332fe529577c08::t_c4caa199e52313 1-550
+pi-0.84.2/packages/ai/test/empty.test.ts
+  s_332fe529577c08::t_6b83f6f5901565 1-822
+pi-0.84.2/packages/ai/test/env-api-keys.test.ts
+  s_332fe529577c08::t_aa42b37b03ee1d 1-116
+pi-0.84.2/packages/ai/test/error-body.test.ts
+  s_332fe529577c08::t_847a30a7f422bd 1-226
+pi-0.84.2/packages/ai/test/faux-provider.test.ts
+  s_332fe529577c08::t_ee108e488dda35 1-616
+pi-0.84.2/packages/ai/test/fetch-option.test.ts
+  s_332fe529577c08::t_7eb3b2df97cdaa 1-178
+pi-0.84.2/packages/ai/test/fireworks-models.test.ts
+  s_332fe529577c08::t_58081b681bf462 1-343
+pi-0.84.2/packages/ai/test/generate-models-strict.test.ts
+  s_332fe529577c08::t_4307a20e7aee25 1-85
+pi-0.84.2/packages/ai/test/github-copilot-anthropic.test.ts
+  s_332fe529577c08::t_b9bcce7859b1ce 1-127
+pi-0.84.2/packages/ai/test/github-copilot-oauth.test.ts
+  s_332fe529577c08::t_3299beb6bb9d87 1-570
+pi-0.84.2/packages/ai/test/google-raw-stop-reason.test.ts
+  s_332fe529577c08::t_330b1a996fe6d1 1-162
+pi-0.84.2/packages/ai/test/google-shared-convert-tools.test.ts
+  s_332fe529577c08::t_fc5f2ac80782f4 1-203
+pi-0.84.2/packages/ai/test/google-shared-gemini3-unsigned-tool-call.test.ts
+  s_332fe529577c08::t_ccf676dcca183d 1-167
+pi-0.84.2/packages/ai/test/google-shared-image-tool-result-routing.test.ts
+  s_332fe529577c08::t_1fa209ca73ee42 1-102
+pi-0.84.2/packages/ai/test/google-shared-retry.test.ts
+  s_332fe529577c08::t_bcaffa845ef0aa 1-40
+pi-0.84.2/packages/ai/test/google-shared-signed-empty-blocks.test.ts
+  s_332fe529577c08::t_4692d4336903e6 1-117
+pi-0.84.2/packages/ai/test/google-thinking-disable.test.ts
+  s_332fe529577c08::t_12521cc9545ed0 1-160
+pi-0.84.2/packages/ai/test/google-thinking-signature.test.ts
+  s_332fe529577c08::t_87051603c15c01 1-38
+pi-0.84.2/packages/ai/test/google-vertex-api-key-resolution.test.ts
+  s_332fe529577c08::t_b221f139ba1cd9 1-223
+pi-0.84.2/packages/ai/test/image-model-data.test.ts
+  s_332fe529577c08::t_3806fde04037cf 1-47
+pi-0.84.2/packages/ai/test/image-tool-result.test.ts
+  s_332fe529577c08::t_94d3d823e70788 1-550
+pi-0.84.2/packages/ai/test/images-models.test.ts
+  s_332fe529577c08::t_3dd503ea6b5df7 1-209
+pi-0.84.2/packages/ai/test/images.test.ts
+  s_332fe529577c08::t_e6c1f427d6af6c 1-90
+pi-0.84.2/packages/ai/test/interleaved-thinking.test.ts
+  s_332fe529577c08::t_1efc1ef1845049 1-144
+pi-0.84.2/packages/ai/test/kimi-coding-oauth.test.ts
+  s_332fe529577c08::t_9f25e85a3ef986 1-270
+pi-0.84.2/packages/ai/test/lax-message-content.test.ts
+  s_332fe529577c08::t_2b18ed0a27f280 1-67
+pi-0.84.2/packages/ai/test/lazy-module-load.test.ts
+  s_332fe529577c08::t_2d3a9862cf96bf 1-113
+pi-0.84.2/packages/ai/test/max-thinking.test.ts
+  s_332fe529577c08::t_05a7c4cb71a7a9 1-89
+pi-0.84.2/packages/ai/test/mistral-http-transport.test.ts
+  s_332fe529577c08::t_e972eadf2d45c7 1-427
+pi-0.84.2/packages/ai/test/mistral-raw-stop-reason.test.ts
+  s_332fe529577c08::t_76caf004344e94 1-61
+pi-0.84.2/packages/ai/test/mistral-reasoning-mode.test.ts
+  s_332fe529577c08::t_b954d57a5dce46 1-97
+pi-0.84.2/packages/ai/test/mistral-tool-schema.test.ts
+  s_332fe529577c08::t_4416d37d946e9c 1-63
+pi-0.84.2/packages/ai/test/model-catalog-types.test.ts
+  s_332fe529577c08::t_efbf2a77fa9155 1-15
+pi-0.84.2/packages/ai/test/model-data-validation.test.ts
+  s_332fe529577c08::t_06ee9c4af659f5 1-177
+pi-0.84.2/packages/ai/test/models-runtime.test.ts
+  s_332fe529577c08::t_2f4082ec46217b 1-1159
+pi-0.84.2/packages/ai/test/node-http-proxy.test.ts
+  s_332fe529577c08::t_458fe1664af8aa 1-76
+pi-0.84.2/packages/ai/test/oauth-auth.test.ts
+  s_332fe529577c08::t_1454933e1fd748 1-166
+pi-0.84.2/packages/ai/test/oauth-device-code.test.ts
+  s_332fe529577c08::t_4f010d1f3b9e13 1-145
+pi-0.84.2/packages/ai/test/oauth.ts
+  s_332fe529577c08::t_b5c031ccb3f3ea 1-85
+pi-0.84.2/packages/ai/test/openai-codex-cache-affinity-e2e.test.ts
+  s_332fe529577c08::t_c70baab1f14582 1-35
+pi-0.84.2/packages/ai/test/openai-codex-oauth.test.ts
+  s_332fe529577c08::t_6769aba9e62af0 1-486
+pi-0.84.2/packages/ai/test/openai-codex-stream.test.ts
+  s_332fe529577c08::t_6e6a7ffa068089 1-2623
+pi-0.84.2/packages/ai/test/openai-completions-cache-control-format.test.ts
+  s_332fe529577c08::t_3f9bacdb392b54 1-231
+pi-0.84.2/packages/ai/test/openai-completions-empty-tools.test.ts
+  s_332fe529577c08::t_1db6202eb3af95 1-304
+pi-0.84.2/packages/ai/test/openai-completions-prompt-cache.test.ts
+  s_332fe529577c08::t_d737e391f3ef18 1-274
+pi-0.84.2/packages/ai/test/openai-completions-raw-stop-reason.test.ts
+  s_332fe529577c08::t_cce539455a5bbb 1-79
+pi-0.84.2/packages/ai/test/openai-completions-reasoning-details.test.ts
+  s_332fe529577c08::t_46587fb4435238 1-118
+pi-0.84.2/packages/ai/test/openai-completions-response-model.test.ts
+  s_332fe529577c08::t_0fb1fe0a713608 1-140
+pi-0.84.2/packages/ai/test/openai-completions-retry.test.ts
+  s_332fe529577c08::t_474defaf1f1af6 1-139
+pi-0.84.2/packages/ai/test/openai-completions-thinking-as-text.test.ts
+  s_332fe529577c08::t_3e2bde41dfc1e8 1-222
+pi-0.84.2/packages/ai/test/openai-completions-thinking-token-budget.test.ts
+  s_332fe529577c08::t_2db3ab7af56b69 1-124
+pi-0.84.2/packages/ai/test/openai-completions-tool-choice.test.ts
+  s_332fe529577c08::t_a2396e5c083e85 1-1843
+pi-0.84.2/packages/ai/test/openai-completions-tool-result-images.test.ts
+  s_332fe529577c08::t_d8f85e58472852 1-156
+pi-0.84.2/packages/ai/test/openai-responses-cache-affinity-e2e.test.ts
+  s_332fe529577c08::t_ec71651465a606 1-31
+pi-0.84.2/packages/ai/test/openai-responses-compat.test.ts
+  s_332fe529577c08::t_ff29eccd7330a5 1-524
+pi-0.84.2/packages/ai/test/openai-responses-empty-tool-result.test.ts
+  s_332fe529577c08::t_6d95e96865a8e7 1-58
+pi-0.84.2/packages/ai/test/openai-responses-foreign-toolcall-id.test.ts
+  s_332fe529577c08::t_90020108de374f 1-66
+pi-0.84.2/packages/ai/test/openai-responses-message-id.test.ts
+  s_332fe529577c08::t_febb1f2c1d1616 1-48
+pi-0.84.2/packages/ai/test/openai-responses-namespace.test.ts
+  s_332fe529577c08::t_492a54eccbb1f3 1-224
+pi-0.84.2/packages/ai/test/openai-responses-partial-json-cleanup.test.ts
+  s_332fe529577c08::t_fcb9bad359e865 1-106
+pi-0.84.2/packages/ai/test/openai-responses-reasoning-replay-e2e.test.ts
+  s_332fe529577c08::t_b22f0fdeea3193 1-291
+pi-0.84.2/packages/ai/test/openai-responses-terminal-event.test.ts
+  s_332fe529577c08::t_cb64ba76d90bef 1-356
+pi-0.84.2/packages/ai/test/openai-responses-tool-result-images.test.ts
+  s_332fe529577c08::t_0008645d712c9a 1-194
+pi-0.84.2/packages/ai/test/openrouter-cache-control-models.test.ts
+  s_332fe529577c08::t_b585de26ec7c06 1-15
+pi-0.84.2/packages/ai/test/openrouter-cache-write-repro.test.ts
+  s_332fe529577c08::t_cf245f6182ead3 1-77
+pi-0.84.2/packages/ai/test/openrouter-images.test.ts
+  s_332fe529577c08::t_54b6377bada4a1 1-140
+pi-0.84.2/packages/ai/test/openrouter-oauth.test.ts
+  s_332fe529577c08::t_28c2c425c10abe 1-322
+pi-0.84.2/packages/ai/test/overflow.test.ts
+  s_332fe529577c08::t_508241fda67730 1-177
+pi-0.84.2/packages/ai/test/pi-messages.test.ts
+  s_332fe529577c08::t_da215e1a148436 1-248
+pi-0.84.2/packages/ai/test/provider-error-body-passthrough.test.ts
+  s_332fe529577c08::t_9ee8813ca2e662 1-78
+pi-0.84.2/packages/ai/test/provider-error-body-regression.test.ts
+  s_332fe529577c08::t_f024df19eba15c 1-213
+pi-0.84.2/packages/ai/test/provider-retry.test.ts
+  s_332fe529577c08::t_9ca433820ce9d4 1-81
+pi-0.84.2/packages/ai/test/providers.test.ts
+  s_332fe529577c08::t_657f665bdd6152 1-629
+pi-0.84.2/packages/ai/test/qwen-token-plan-models.test.ts
+  s_332fe529577c08::t_3bef9a9490bfc8 1-283
+pi-0.84.2/packages/ai/test/radius-oauth.test.ts
+  s_332fe529577c08::t_1661804f7ec257 1-129
+pi-0.84.2/packages/ai/test/reasoning-options.test.ts
+  s_332fe529577c08::t_89f216731c104f 1-36
+pi-0.84.2/packages/ai/test/responseid.test.ts
+  s_332fe529577c08::t_d1a1bb9edcca78 1-120
+pi-0.84.2/packages/ai/test/retry.test.ts
+  s_332fe529577c08::t_cc36b4d9cfb7c1 1-223
+pi-0.84.2/packages/ai/test/sampling-options.test.ts
+  s_332fe529577c08::t_1569b1e22ff028 1-128
+pi-0.84.2/packages/ai/test/scratch.ts
+  s_332fe529577c08::t_9311bfa50e58fc 1-57
+pi-0.84.2/packages/ai/test/stream.test.ts
+  s_332fe529577c08::t_9dafc12856eba9 1-1747
+pi-0.84.2/packages/ai/test/supports-xhigh.test.ts
+  s_332fe529577c08::t_2a159604c4df68 1-157
+pi-0.84.2/packages/ai/test/telemetry-options.test.ts
+  s_332fe529577c08::t_c07abcdcb6ee8b 1-171
+pi-0.84.2/packages/ai/test/text.test.ts
+  s_332fe529577c08::t_47c17355cb0d37 1-33
+pi-0.84.2/packages/ai/test/together-models.test.ts
+  s_332fe529577c08::t_0d04d64cf1159a 1-86
+pi-0.84.2/packages/ai/test/tokens.test.ts
+  s_332fe529577c08::t_b55b8941765c4b 1-365
+pi-0.84.2/packages/ai/test/tool-call-id-normalization.test.ts
+  s_332fe529577c08::t_05cb9c341a060f 1-290
+pi-0.84.2/packages/ai/test/tool-call-without-result.test.ts
+  s_332fe529577c08::t_47f6c753d124b0 1-359
+pi-0.84.2/packages/ai/test/total-tokens.test.ts
+  s_332fe529577c08::t_761b1a783be848 1-882
+pi-0.84.2/packages/ai/test/transform-messages-copilot-openai-to-anthropic.test.ts
+  s_332fe529577c08::t_f8de909fd1e20a 1-191
+pi-0.84.2/packages/ai/test/unicode-surrogate.test.ts
+  s_332fe529577c08::t_81b8b74abe57f3 1-839
+pi-0.84.2/packages/ai/test/uuid.test.ts
+  s_332fe529577c08::t_bd06d140eaf3a4 1-50
+pi-0.84.2/packages/ai/test/validation.test.ts
+  s_332fe529577c08::t_ddcb152c47be6a 1-210
+pi-0.84.2/packages/ai/test/xai-oauth.test.ts
+  s_332fe529577c08::t_9f70b87d516cf5 1-335
+pi-0.84.2/packages/ai/test/xai-responses.test.ts
+  s_332fe529577c08::t_2e0feffaabd70d 1-117
+pi-0.84.2/packages/ai/test/xhigh.test.ts
+  s_332fe529577c08::t_c3944d20b17af1 1-70
+pi-0.84.2/packages/ai/test/xiaomi-models.test.ts
+  s_332fe529577c08::t_16c035e0264a7b 1-17
+pi-0.84.2/packages/ai/test/xiaomi-token-plan-ams-anthropic-empty-signature-smoke.test.ts
+  s_332fe529577c08::t_144afbfb0d01d2 1-114
+pi-0.84.2/packages/ai/test/zen.test.ts
+  s_332fe529577c08::t_a9c377c94cd7e6 1-25
+pi-0.84.2/packages/ai/tsconfig.build.json
+  s_332fe529577c08::t_6d30658a24562f 1-11
+pi-0.84.2/packages/ai/vitest.config.ts
+  s_332fe529577c08::t_5cbb9b8521bbc4 1-17
+pi-0.84.2/packages/client/CHANGELOG.md
+  s_332fe529577c08::t_c9e08294175354 1-15
+pi-0.84.2/packages/client/README.md
+  s_332fe529577c08::t_043e891b00814a 1-63
+pi-0.84.2/packages/client/package.json
+  s_332fe529577c08::t_c6a3301596124b 1-56
+pi-0.84.2/packages/client/src/client.ts
+  s_332fe529577c08::t_cdc332855094db 1-432
+pi-0.84.2/packages/client/src/connection.ts
+  s_332fe529577c08::t_f7cd2420e73181 1-236
+pi-0.84.2/packages/client/src/errors.ts
+  s_332fe529577c08::t_a0585c9892be32 1-56
+pi-0.84.2/packages/client/src/index.ts
+  s_332fe529577c08::t_fae99241ae2cbb 1-18
+pi-0.84.2/packages/client/src/promise.ts
+  s_332fe529577c08::t_8490808eb89b1f 1-16
+pi-0.84.2/packages/client/src/session-handle.ts
+  s_332fe529577c08::t_07d3b308a4bc7a 1-111
+pi-0.84.2/packages/client/src/state.ts
+  s_332fe529577c08::t_7176822a47819d 1-156
+pi-0.84.2/packages/client/src/transport.ts
+  s_332fe529577c08::t_bbfa9a478c444d 1-18
+pi-0.84.2/packages/client/src/types.ts
+  s_332fe529577c08::t_292a7e59d401a4 1-26
+pi-0.84.2/packages/client/src/unix.ts
+  s_332fe529577c08::t_26c23357ee34e1 1-156
+pi-0.84.2/packages/client/test/connection.test.ts
+  s_332fe529577c08::t_e68ed6c666b5fc 1-327
+pi-0.84.2/packages/client/test/disposal.test.ts
+  s_332fe529577c08::t_0bc57da67edadd 1-54
+pi-0.84.2/packages/client/test/requests.test.ts
+  s_332fe529577c08::t_cd8b0517db6532 1-68
+pi-0.84.2/packages/client/test/sessions.test.ts
+  s_332fe529577c08::t_bd74313867f09e 1-261
+pi-0.84.2/packages/client/test/state.test.ts
+  s_332fe529577c08::t_a398949dfa1b6b 1-146
+pi-0.84.2/packages/client/test/support.ts
+  s_332fe529577c08::t_76fc2dcba33cfe 1-153
+pi-0.84.2/packages/client/test/unix.test.ts
+  s_332fe529577c08::t_271cff7777fdec 1-223
+pi-0.84.2/packages/client/tsconfig.build.json
+  s_332fe529577c08::t_32a5ac77ac74f6 1-12
+pi-0.84.2/packages/client/tsconfig.test.json
+  s_332fe529577c08::t_7081992c017f80 1-13
+pi-0.84.2/packages/client/vitest.config.ts
+  s_332fe529577c08::t_a32cc36264e0bf 1-15
+pi-0.84.2/packages/coding-agent/.gitignore
+  s_332fe529577c08::t_94d75e34c78e28 1
+pi-0.84.2/packages/coding-agent/CHANGELOG.md
+  s_332fe529577c08::t_b9ca275999f66f 1-5492
+pi-0.84.2/packages/coding-agent/README.md
+  s_332fe529577c08::t_0b666f956fda0f 1-713
+pi-0.84.2/packages/coding-agent/docs/compaction.md
+  s_332fe529577c08::t_9d7f1291c773fd 1-401
+pi-0.84.2/packages/coding-agent/docs/containerization.md
+  s_332fe529577c08::t_f1201abea380e9 1-111
+pi-0.84.2/packages/coding-agent/docs/custom-provider.md
+  s_332fe529577c08::t_8f07e08533a567 1-774
+pi-0.84.2/packages/coding-agent/docs/development.md
+  s_332fe529577c08::t_922c32bf250b2e 1-71
+pi-0.84.2/packages/coding-agent/docs/docs.json
+  s_332fe529577c08::t_e3cf86ccf997df 1-156
+pi-0.84.2/packages/coding-agent/docs/environment-variables.md
+  s_332fe529577c08::t_7236eb2e5e1f71 1-94
+pi-0.84.2/packages/coding-agent/docs/extensions.md
+  s_332fe529577c08::t_bd79cd934ac57c 1-2992
+pi-0.84.2/packages/coding-agent/docs/index.md
+  s_332fe529577c08::t_7732b61ffbc3c7 1-84
+pi-0.84.2/packages/coding-agent/docs/json.md
+  s_332fe529577c08::t_5a2ddbf1bccbf2 1-93
+pi-0.84.2/packages/coding-agent/docs/keybindings.md
+  s_332fe529577c08::t_8ac053b8279b37 1-236
+pi-0.84.2/packages/coding-agent/docs/llama-cpp.md
+  s_332fe529577c08::t_f8059c4a25ee3a 1-99
+pi-0.84.2/packages/coding-agent/docs/models.md
+  s_332fe529577c08::t_a09e2e2d9701d1 1-565
+pi-0.84.2/packages/coding-agent/docs/packages.md
+  s_332fe529577c08::t_ca50d9d7ca95e7 1-228
+pi-0.84.2/packages/coding-agent/docs/prompt-templates.md
+  s_332fe529577c08::t_034c7a21cd1fdb 1-96
+pi-0.84.2/packages/coding-agent/docs/providers.md
+  s_332fe529577c08::t_2fbbf82a49a4b0 1-317
+pi-0.84.2/packages/coding-agent/docs/quickstart.md
+  s_332fe529577c08::t_61c9ed76ca3857 1-167
+pi-0.84.2/packages/coding-agent/docs/rpc.md
+  s_332fe529577c08::t_36d51d78d691dd 1-1589
+pi-0.84.2/packages/coding-agent/docs/sdk.md
+  s_332fe529577c08::t_2a86ec5af619fd 1-1214
+pi-0.84.2/packages/coding-agent/docs/security.md
+  s_332fe529577c08::t_a82c0d16525200 1-59
+pi-0.84.2/packages/coding-agent/docs/session-format.md
+  s_332fe529577c08::t_e4a66df95d0e09 1-438
+pi-0.84.2/packages/coding-agent/docs/sessions.md
+  s_332fe529577c08::t_3bcbc16306da99 1-145
+pi-0.84.2/packages/coding-agent/docs/settings.md
+  s_332fe529577c08::t_54a001c6638027 1-353
+pi-0.84.2/packages/coding-agent/docs/shell-aliases.md
+  s_332fe529577c08::t_d7f71991e4d47c 1-13
+pi-0.84.2/packages/coding-agent/docs/skills.md
+  s_332fe529577c08::t_6c373c9fd7dedf 1-231
+pi-0.84.2/packages/coding-agent/docs/terminal-setup.md
+  s_332fe529577c08::t_ea7fc542fcd066 1-163
+pi-0.84.2/packages/coding-agent/docs/termux.md
+  s_332fe529577c08::t_56ef99189f88d0 1-127
+pi-0.84.2/packages/coding-agent/docs/themes.md
+  s_332fe529577c08::t_1a70a29ae33f47 1-320
+pi-0.84.2/packages/coding-agent/docs/tmux.md
+  s_332fe529577c08::t_f02a714bca693b 1-63
+pi-0.84.2/packages/coding-agent/docs/tui.md
+  s_332fe529577c08::t_1992f6f2bb3579 1-942
+pi-0.84.2/packages/coding-agent/docs/usage.md
+  s_332fe529577c08::t_3f4c6d41f7a26b 1-306
+pi-0.84.2/packages/coding-agent/docs/windows.md
+  s_332fe529577c08::t_440b0cf7095383 1-17
+pi-0.84.2/packages/coding-agent/examples/README.md
+  s_332fe529577c08::t_571604d0c48716 1-25
+pi-0.84.2/packages/coding-agent/examples/extensions/README.md
+  s_332fe529577c08::t_dd06c48162b9bb 1-213
+pi-0.84.2/packages/coding-agent/examples/extensions/auto-commit-on-exit.ts
+  s_332fe529577c08::t_740ddb24cacb2f 1-49
+pi-0.84.2/packages/coding-agent/examples/extensions/bash-spawn-hook.ts
+  s_332fe529577c08::t_01d5f68974f7cd 1-30
+pi-0.84.2/packages/coding-agent/examples/extensions/bookmark.ts
+  s_332fe529577c08::t_a24e4371321286 1-50
+pi-0.84.2/packages/coding-agent/examples/extensions/border-status-editor.ts
+  s_332fe529577c08::t_3b6c9353211ca0 1-150
+pi-0.84.2/packages/coding-agent/examples/extensions/built-in-tool-renderer.ts
+  s_332fe529577c08::t_36cc3c2edb088b 1-249
+pi-0.84.2/packages/coding-agent/examples/extensions/claude-rules.ts
+  s_332fe529577c08::t_97ca8be31a8a02 1-86
+pi-0.84.2/packages/coding-agent/examples/extensions/commands.ts
+  s_332fe529577c08::t_536724041881db 1-72
+pi-0.84.2/packages/coding-agent/examples/extensions/confirm-destructive.ts
+  s_332fe529577c08::t_e7fb0d52f30b5b 1-59
+pi-0.84.2/packages/coding-agent/examples/extensions/custom-compaction.ts
+  s_332fe529577c08::t_ba19d38617d786 1-117
+pi-0.84.2/packages/coding-agent/examples/extensions/custom-footer.ts
+  s_332fe529577c08::t_1eebd10432b953 1-64
+pi-0.84.2/packages/coding-agent/examples/extensions/custom-header.ts
+  s_332fe529577c08::t_8f8309152155f6 1-73
+pi-0.84.2/packages/coding-agent/examples/extensions/custom-provider-anthropic/.gitignore
+  s_332fe529577c08::t_5a09ac2d81aaf1 1
+pi-0.84.2/packages/coding-agent/examples/extensions/custom-provider-anthropic/index.ts
+  s_332fe529577c08::t_e89273fa8e617f 1-611
+pi-0.84.2/packages/coding-agent/examples/extensions/custom-provider-anthropic/package-lock.json
+  s_332fe529577c08::t_09fc14161a2eae 1-24
+pi-0.84.2/packages/coding-agent/examples/extensions/custom-provider-anthropic/package.json
+  s_332fe529577c08::t_2a4a8df7979b64 1-19
+pi-0.84.2/packages/coding-agent/examples/extensions/custom-provider-gitlab-duo/.gitignore
+  s_332fe529577c08::t_9b247c4ab65588 1
+pi-0.84.2/packages/coding-agent/examples/extensions/custom-provider-gitlab-duo/index.ts
+  s_332fe529577c08::t_a38a43bcc85ee4 1-405
+pi-0.84.2/packages/coding-agent/examples/extensions/custom-provider-gitlab-duo/package.json
+  s_332fe529577c08::t_5a02c48a0abcca 1-16
+pi-0.84.2/packages/coding-agent/examples/extensions/custom-provider-gitlab-duo/test.ts
+  s_332fe529577c08::t_762e94f55968bc 1-82
+pi-0.84.2/packages/coding-agent/examples/extensions/dirty-repo-guard.ts
+  s_332fe529577c08::t_fb6541ba575906 1-56
+pi-0.84.2/packages/coding-agent/examples/extensions/doom-overlay/.gitignore
+  s_332fe529577c08::t_546818914dc147 1-2
+pi-0.84.2/packages/coding-agent/examples/extensions/doom-overlay/README.md
+  s_332fe529577c08::t_e3a4a9ee352a69 1-46
+pi-0.84.2/packages/coding-agent/examples/extensions/doom-overlay/doom-component.ts
+  s_332fe529577c08::t_c8a12f76ba569e 1-132
+pi-0.84.2/packages/coding-agent/examples/extensions/doom-overlay/doom-engine.ts
+  s_332fe529577c08::t_a002a829d43b09 1-173
+pi-0.84.2/packages/coding-agent/examples/extensions/doom-overlay/doom-keys.ts
+  s_332fe529577c08::t_b21ba434211fae 1-104
+pi-0.84.2/packages/coding-agent/examples/extensions/doom-overlay/doom/build.sh
+  s_332fe529577c08::t_e47737e06576c3 1-152
+pi-0.84.2/packages/coding-agent/examples/extensions/doom-overlay/doom/build/doom.js
+  s_332fe529577c08::t_99b1e1ab29711b 1-21
+pi-0.84.2/packages/coding-agent/examples/extensions/doom-overlay/doom/doomgeneric_pi.c
+  s_332fe529577c08::t_ca7f97c14263e9 1-72
+pi-0.84.2/packages/coding-agent/examples/extensions/doom-overlay/index.ts
+  s_332fe529577c08::t_2ea9e4aa23eeee 1-74
+pi-0.84.2/packages/coding-agent/examples/extensions/doom-overlay/wad-finder.ts
+  s_332fe529577c08::t_1eba5d29b93302 1-55
+pi-0.84.2/packages/coding-agent/examples/extensions/dynamic-resources/SKILL.md
+  s_332fe529577c08::t_6826f281d5a4cf 1-8
+pi-0.84.2/packages/coding-agent/examples/extensions/dynamic-resources/dynamic.json
+  s_332fe529577c08::t_823b4221206f6c 1-79
+pi-0.84.2/packages/coding-agent/examples/extensions/dynamic-resources/dynamic.md
+  s_332fe529577c08::t_36df8ba3513a59 1-5
+pi-0.84.2/packages/coding-agent/examples/extensions/dynamic-resources/index.ts
+  s_332fe529577c08::t_72fcab784d9797 1-15
+pi-0.84.2/packages/coding-agent/examples/extensions/dynamic-tools.ts
+  s_332fe529577c08::t_839eefbc5dad43 1-74
+pi-0.84.2/packages/coding-agent/examples/extensions/entry-renderer.ts
+  s_332fe529577c08::t_4b0ee9623deced 1-41
+pi-0.84.2/packages/coding-agent/examples/extensions/event-bus.ts
+  s_332fe529577c08::t_f373969ed4cc10 1-43
+pi-0.84.2/packages/coding-agent/examples/extensions/file-trigger.ts
+  s_332fe529577c08::t_d5d1d09f672a13 1-41
+pi-0.84.2/packages/coding-agent/examples/extensions/git-checkpoint.ts
+  s_332fe529577c08::t_419d64e3fd438e 1-53
+pi-0.84.2/packages/coding-agent/examples/extensions/git-merge-and-resolve.ts
+  s_332fe529577c08::t_70df032d5abbf3 1-115
+pi-0.84.2/packages/coding-agent/examples/extensions/github-issue-autocomplete.ts
+  s_332fe529577c08::t_912e2f79621a72 1-185
+pi-0.84.2/packages/coding-agent/examples/extensions/gondolin/.gitignore
+  s_332fe529577c08::t_f157cbc45b761a 1
+pi-0.84.2/packages/coding-agent/examples/extensions/gondolin/index.ts
+  s_332fe529577c08::t_17056a4b331f3d 1-531
+pi-0.84.2/packages/coding-agent/examples/extensions/gondolin/package-lock.json
+  s_332fe529577c08::t_bc875e9ba0765e 1-185
+pi-0.84.2/packages/coding-agent/examples/extensions/gondolin/package.json
+  s_332fe529577c08::t_e98af1c47ba74a 1-19
+pi-0.84.2/packages/coding-agent/examples/extensions/handoff.ts
+  s_332fe529577c08::t_05e8d3b01829cd 1-190
+pi-0.84.2/packages/coding-agent/examples/extensions/hello.ts
+  s_332fe529577c08::t_52cace2a016840 1-26
+pi-0.84.2/packages/coding-agent/examples/extensions/hidden-thinking-label.ts
+  s_332fe529577c08::t_e4391c9f1154dd 1-53
+pi-0.84.2/packages/coding-agent/examples/extensions/inline-bash.ts
+  s_332fe529577c08::t_c11437887c1663 1-94
+pi-0.84.2/packages/coding-agent/examples/extensions/input-transform-streaming.ts
+  s_332fe529577c08::t_27eef8c4e192ee 1-39
+pi-0.84.2/packages/coding-agent/examples/extensions/input-transform.ts
+  s_332fe529577c08::t_057757b874f7a1 1-43
+pi-0.84.2/packages/coding-agent/examples/extensions/interactive-shell.ts
+  s_332fe529577c08::t_a5f63edf5be297 1-196
+pi-0.84.2/packages/coding-agent/examples/extensions/kimi-deferred-tools.ts
+  s_332fe529577c08::t_d6ef744b5d7472 1-61
+pi-0.84.2/packages/coding-agent/examples/extensions/mac-system-theme.ts
+  s_332fe529577c08::t_33a7803f747387 1-47
+pi-0.84.2/packages/coding-agent/examples/extensions/message-renderer.ts
+  s_332fe529577c08::t_ac845a204b94b8 1-59
+pi-0.84.2/packages/coding-agent/examples/extensions/minimal-mode.ts
+  s_332fe529577c08::t_093c52fcf27c51 1-426
+pi-0.84.2/packages/coding-agent/examples/extensions/modal-editor.ts
+  s_332fe529577c08::t_fd154d53c2c4d7 1-85
+pi-0.84.2/packages/coding-agent/examples/extensions/model-status.ts
+  s_332fe529577c08::t_1d5678cc339de3 1-31
+pi-0.84.2/packages/coding-agent/examples/extensions/notify.ts
+  s_332fe529577c08::t_7c257aa0aa2551 1-55
+pi-0.84.2/packages/coding-agent/examples/extensions/overlay-qa-tests.ts
+  s_332fe529577c08::t_0f573397cb5674 1-1450
+pi-0.84.2/packages/coding-agent/examples/extensions/overlay-test.ts
+  s_332fe529577c08::t_abf1319c0b520c 1-153
+pi-0.84.2/packages/coding-agent/examples/extensions/permission-gate.ts
+  s_332fe529577c08::t_251575d4c9228b 1-34
+pi-0.84.2/packages/coding-agent/examples/extensions/pirate.ts
+  s_332fe529577c08::t_b7aa035d98d1a3 1-47
+pi-0.84.2/packages/coding-agent/examples/extensions/plan-mode/README.md
+  s_332fe529577c08::t_fde8d54b0e0ecd 1-66
+pi-0.84.2/packages/coding-agent/examples/extensions/plan-mode/index.ts
+  s_332fe529577c08::t_6edd773dd8930a 1-390
+pi-0.84.2/packages/coding-agent/examples/extensions/plan-mode/utils.ts
+  s_332fe529577c08::t_96dd4010ba3dfb 1-168
+pi-0.84.2/packages/coding-agent/examples/extensions/preset.ts
+  s_332fe529577c08::t_0254593236b068 1-436
+pi-0.84.2/packages/coding-agent/examples/extensions/project-trust.ts
+  s_332fe529577c08::t_204591e9cef10e 1-64
+pi-0.84.2/packages/coding-agent/examples/extensions/prompt-customizer.ts
+  s_332fe529577c08::t_4aa2c30e552a85 1-97
+pi-0.84.2/packages/coding-agent/examples/extensions/protected-paths.ts
+  s_332fe529577c08::t_b033aaaa430f3d 1-30
+pi-0.84.2/packages/coding-agent/examples/extensions/provider-payload.ts
+  s_332fe529577c08::t_35a617789790b9 1-18
+pi-0.84.2/packages/coding-agent/examples/extensions/qna.ts
+  s_332fe529577c08::t_27b937b32709ca 1-118
+pi-0.84.2/packages/coding-agent/examples/extensions/question.ts
+  s_332fe529577c08::t_876ddf200fd223 1-286
+pi-0.84.2/packages/coding-agent/examples/extensions/questionnaire.ts
+  s_332fe529577c08::t_b237add595a06d 1-448
+pi-0.84.2/packages/coding-agent/examples/extensions/rainbow-editor.ts
+  s_332fe529577c08::t_283b22f04853b6 1-88
+pi-0.84.2/packages/coding-agent/examples/extensions/reload-runtime.ts
+  s_332fe529577c08::t_e34f0f6497d604 1-37
+pi-0.84.2/packages/coding-agent/examples/extensions/rpc-demo.ts
+  s_332fe529577c08::t_582d38865f3a17 1-118
+pi-0.84.2/packages/coding-agent/examples/extensions/sandbox/.gitignore
+  s_332fe529577c08::t_97c26b3bcba6e5 1
+pi-0.84.2/packages/coding-agent/examples/extensions/sandbox/index.ts
+  s_332fe529577c08::t_d234536f5fb1f0 1-321
+pi-0.84.2/packages/coding-agent/examples/extensions/sandbox/package-lock.json
+  s_332fe529577c08::t_8d77f3bceef612 1-92
+pi-0.84.2/packages/coding-agent/examples/extensions/sandbox/package.json
+  s_332fe529577c08::t_bd074b46507b1b 1-19
+pi-0.84.2/packages/coding-agent/examples/extensions/send-user-message.ts
+  s_332fe529577c08::t_16fdd9dea2efab 1-97
+pi-0.84.2/packages/coding-agent/examples/extensions/session-name.ts
+  s_332fe529577c08::t_988cfafde9d4ab 1-27
+pi-0.84.2/packages/coding-agent/examples/extensions/shutdown-command.ts
+  s_332fe529577c08::t_0ceaafe3f36cc5 1-63
+pi-0.84.2/packages/coding-agent/examples/extensions/snake.ts
+  s_332fe529577c08::t_0e0ec91eadcf65 1-343
+pi-0.84.2/packages/coding-agent/examples/extensions/space-invaders.ts
+  s_332fe529577c08::t_1ab7603c84cf9f 1-560
+pi-0.84.2/packages/coding-agent/examples/extensions/ssh.ts
+  s_332fe529577c08::t_0a85cd450b0b9c 1-220
+pi-0.84.2/packages/coding-agent/examples/extensions/status-line.ts
+  s_332fe529577c08::t_3b3a034a9a062e 1-32
+pi-0.84.2/packages/coding-agent/examples/extensions/structured-output.ts
+  s_332fe529577c08::t_ae829c780a8d2c 1-65
+pi-0.84.2/packages/coding-agent/examples/extensions/subagent/README.md
+  s_332fe529577c08::t_08ed3385ab7021 1-177
+pi-0.84.2/packages/coding-agent/examples/extensions/subagent/agents.ts
+  s_332fe529577c08::t_319fd77c5a2e01 1-157
+pi-0.84.2/packages/coding-agent/examples/extensions/subagent/agents/planner.md
+  s_332fe529577c08::t_c863c8adf837ec 1-37
+pi-0.84.2/packages/coding-agent/examples/extensions/subagent/agents/reviewer.md
+  s_332fe529577c08::t_fd6a7fb5ceddc0 1-35
+pi-0.84.2/packages/coding-agent/examples/extensions/subagent/agents/scout.md
+  s_332fe529577c08::t_e23920d13d2a99 1-50
+pi-0.84.2/packages/coding-agent/examples/extensions/subagent/agents/worker.md
+  s_332fe529577c08::t_c45f695f4f3919 1-24
+pi-0.84.2/packages/coding-agent/examples/extensions/subagent/index.ts
+  s_332fe529577c08::t_e74f91edc811f2 1-1033
+pi-0.84.2/packages/coding-agent/examples/extensions/subagent/prompts/implement-and-review.md
+  s_332fe529577c08::t_cbf69c6dda9907 1-10
+pi-0.84.2/packages/coding-agent/examples/extensions/subagent/prompts/implement.md
+  s_332fe529577c08::t_9fd961ebb6f97a 1-10
+pi-0.84.2/packages/coding-agent/examples/extensions/subagent/prompts/scout-and-plan.md
+  s_332fe529577c08::t_50bdcf9d7df196 1-9
+pi-0.84.2/packages/coding-agent/examples/extensions/summarize.ts
+  s_332fe529577c08::t_dd542b5f188c4f 1-199
+pi-0.84.2/packages/coding-agent/examples/extensions/system-prompt-header.ts
+  s_332fe529577c08::t_3fbbd344ac4e88 1-17
+pi-0.84.2/packages/coding-agent/examples/extensions/tic-tac-toe.ts
+  s_332fe529577c08::t_cdfad9281bd3fc 1-1008
+pi-0.84.2/packages/coding-agent/examples/extensions/timed-confirm.ts
+  s_332fe529577c08::t_b894cd90b31a56 1-70
+pi-0.84.2/packages/coding-agent/examples/extensions/titlebar-spinner.ts
+  s_332fe529577c08::t_1c50c6d75b6b4d 1-58
+pi-0.84.2/packages/coding-agent/examples/extensions/todo.ts
+  s_332fe529577c08::t_e4dbb828ec00dc 1-297
+pi-0.84.2/packages/coding-agent/examples/extensions/tool-override.ts
+  s_332fe529577c08::t_4d9a5891a16dd5 1-144
+pi-0.84.2/packages/coding-agent/examples/extensions/tools.ts
+  s_332fe529577c08::t_cc15b043cd0af2 1-146
+pi-0.84.2/packages/coding-agent/examples/extensions/trigger-compact.ts
+  s_332fe529577c08::t_e5fc0fdd141eec 1-50
+pi-0.84.2/packages/coding-agent/examples/extensions/truncated-tool.ts
+  s_332fe529577c08::t_b78491986948ef 1-195
+pi-0.84.2/packages/coding-agent/examples/extensions/widget-placement.ts
+  s_332fe529577c08::t_5a70069c0e691b 1-9
+pi-0.84.2/packages/coding-agent/examples/extensions/with-deps/.gitignore
+  s_332fe529577c08::t_da3b1cf2e72d8c 1
+pi-0.84.2/packages/coding-agent/examples/extensions/with-deps/index.ts
+  s_332fe529577c08::t_26dd6ff4a6bbcd 1-32
+pi-0.84.2/packages/coding-agent/examples/extensions/with-deps/package-lock.json
+  s_332fe529577c08::t_0c3f16a8363fe6 1-31
+pi-0.84.2/packages/coding-agent/examples/extensions/with-deps/package.json
+  s_332fe529577c08::t_1e3272d0eebdb9 1-22
+pi-0.84.2/packages/coding-agent/examples/extensions/working-indicator.ts
+  s_332fe529577c08::t_88b51fe556e062 1-123
+pi-0.84.2/packages/coding-agent/examples/extensions/working-message-test.ts
+  s_332fe529577c08::t_823ccfe745589b 1-25
+pi-0.84.2/packages/coding-agent/examples/rpc-extension-ui.ts
+  s_332fe529577c08::t_7db02f09912514 1-641
+pi-0.84.2/packages/coding-agent/examples/sdk/01-minimal.ts
+  s_332fe529577c08::t_e0e96f20d0139b 1-26
+pi-0.84.2/packages/coding-agent/examples/sdk/02-custom-model.ts
+  s_332fe529577c08::t_f8805cb1acd307 1-49
+pi-0.84.2/packages/coding-agent/examples/sdk/03-custom-prompt.ts
+  s_332fe529577c08::t_f8e01378cb2c1f 1-75
+pi-0.84.2/packages/coding-agent/examples/sdk/04-skills.ts
+  s_332fe529577c08::t_567e570f9ee993 1-55
+pi-0.84.2/packages/coding-agent/examples/sdk/05-tools.ts
+  s_332fe529577c08::t_4a04d23c6937bf 1-48
+pi-0.84.2/packages/coding-agent/examples/sdk/06-extensions.ts
+  s_332fe529577c08::t_92d696a2389b04 1-99
+pi-0.84.2/packages/coding-agent/examples/sdk/07-context-files.ts
+  s_332fe529577c08::t_5ae6881acadfae 1-47
+pi-0.84.2/packages/coding-agent/examples/sdk/08-prompt-templates.ts
+  s_332fe529577c08::t_df8afcad8750e3 1-51
+pi-0.84.2/packages/coding-agent/examples/sdk/09-api-keys-and-oauth.ts
+  s_332fe529577c08::t_861e88dfc2cbdc 1-34
+pi-0.84.2/packages/coding-agent/examples/sdk/10-settings.ts
+  s_332fe529577c08::t_3b5e068b60b1bc 1-53
+pi-0.84.2/packages/coding-agent/examples/sdk/11-sessions.ts
+  s_332fe529577c08::t_6ae808580ad9e6 1-52
+pi-0.84.2/packages/coding-agent/examples/sdk/12-full-control.ts
+  s_332fe529577c08::t_6af0c9e0edd1b8 1-74
+pi-0.84.2/packages/coding-agent/examples/sdk/13-session-runtime.ts
+  s_332fe529577c08::t_e8d27dcf7930b3 1-67
+pi-0.84.2/packages/coding-agent/examples/sdk/README.md
+  s_332fe529577c08::t_824def2171a120 1-140
+pi-0.84.2/packages/coding-agent/install-lock/package-lock.json
+  s_332fe529577c08::t_36f679813ad7ba 1-1828
+pi-0.84.2/packages/coding-agent/install-lock/package.json
+  s_332fe529577c08::t_24bc8d480b8c0f 1-19
+pi-0.84.2/packages/coding-agent/npm-shrinkwrap.json
+  s_332fe529577c08::t_b3b1a0680bfb16 1-1818
+pi-0.84.2/packages/coding-agent/package.json
+  s_332fe529577c08::t_66f02cc8e75638 1-108
+pi-0.84.2/packages/coding-agent/scripts/migrate-sessions.sh
+  s_332fe529577c08::t_11ff8247e24f18 1-93
+pi-0.84.2/packages/coding-agent/src/bun/cli.ts
+  s_332fe529577c08::t_b0bba94d8d7cf7 1-15
+pi-0.84.2/packages/coding-agent/src/bun/register-bedrock.ts
+  s_332fe529577c08::t_ed963fc35ffa8c 1-4
+pi-0.84.2/packages/coding-agent/src/bun/restore-sandbox-env.ts
+  s_332fe529577c08::t_fbc3d7929f29d7 1-36
+pi-0.84.2/packages/coding-agent/src/cli.ts
+  s_332fe529577c08::t_cb922497e33604 1-21
+pi-0.84.2/packages/coding-agent/src/cli/args.ts
+  s_332fe529577c08::t_3854f3ba2806ac 1-428
+pi-0.84.2/packages/coding-agent/src/cli/auth-check.ts
+  s_332fe529577c08::t_69fca0221ca0e5 1-73
+pi-0.84.2/packages/coding-agent/src/cli/auth-command.ts
+  s_332fe529577c08::t_28d13f7ed4a0dc 1-126
+pi-0.84.2/packages/coding-agent/src/cli/config-selector.ts
+  s_332fe529577c08::t_8312daba23cb3a 1-56
+pi-0.84.2/packages/coding-agent/src/cli/credential-print.ts
+  s_332fe529577c08::t_121f8c193abe46 1-87
+pi-0.84.2/packages/coding-agent/src/cli/experimental/auth.ts
+  s_332fe529577c08::t_405aeb9a54b1f6 1-21
+pi-0.84.2/packages/coding-agent/src/cli/experimental/cli.ts
+  s_332fe529577c08::t_4911c9857965ae 1-7
+pi-0.84.2/packages/coding-agent/src/cli/experimental/command-options.ts
+  s_332fe529577c08::t_def5f7ee0e73f2 1-38
+pi-0.84.2/packages/coding-agent/src/cli/experimental/command.ts
+  s_332fe529577c08::t_5dc35b5285b7b7 1-205
+pi-0.84.2/packages/coding-agent/src/cli/experimental/commands/client.ts
+  s_332fe529577c08::t_5e882984cd042b 1-44
+pi-0.84.2/packages/coding-agent/src/cli/experimental/commands/pi.ts
+  s_332fe529577c08::t_b513f471e9e99b 1-47
+pi-0.84.2/packages/coding-agent/src/cli/experimental/commands/server.ts
+  s_332fe529577c08::t_ab636509fc9af5 1-44
+pi-0.84.2/packages/coding-agent/src/cli/experimental/transport-address.ts
+  s_332fe529577c08::t_d32925a442e3ed 1-48
+pi-0.84.2/packages/coding-agent/src/cli/file-processor.ts
+  s_332fe529577c08::t_7055940cca06a9 1-87
+pi-0.84.2/packages/coding-agent/src/cli/initial-message.ts
+  s_332fe529577c08::t_1a3b8672528853 1-43
+pi-0.84.2/packages/coding-agent/src/cli/list-models.ts
+  s_332fe529577c08::t_72c2a61b433153 1-115
+pi-0.84.2/packages/coding-agent/src/cli/project-trust.ts
+  s_332fe529577c08::t_a129b181f92727 1-62
+pi-0.84.2/packages/coding-agent/src/cli/session-picker.ts
+  s_332fe529577c08::t_290a37c70df9ce 1-55
+pi-0.84.2/packages/coding-agent/src/cli/startup-ui.ts
+  s_332fe529577c08::t_2e930b9b7b8447 1-239
+pi-0.84.2/packages/coding-agent/src/client/index.ts
+  s_332fe529577c08::t_76b9ebf9ff6eb1 1-15
+pi-0.84.2/packages/coding-agent/src/client/remote-session.ts
+  s_332fe529577c08::t_4154bf558a0c90 1-420
+pi-0.84.2/packages/coding-agent/src/client/transcript.ts
+  s_332fe529577c08::t_7f53456f26b042 1-101
+pi-0.84.2/packages/coding-agent/src/config.ts
+  s_332fe529577c08::t_aba9d278edef30 1-566
+pi-0.84.2/packages/coding-agent/src/core/agent-session-runtime.ts
+  s_332fe529577c08::t_95ea5aeca051d9 1-441
+pi-0.84.2/packages/coding-agent/src/core/agent-session-services.ts
+  s_332fe529577c08::t_e19489556f76b6 1-221
+pi-0.84.2/packages/coding-agent/src/core/agent-session.ts
+  s_332fe529577c08::t_bcd9cc81dfaf80 1-3344
+pi-0.84.2/packages/coding-agent/src/core/auth-guidance.ts
+  s_332fe529577c08::t_7ad48fcda50fbd 1-25
+pi-0.84.2/packages/coding-agent/src/core/auth-storage.ts
+  s_332fe529577c08::t_936706676dfef4 1-507
+pi-0.84.2/packages/coding-agent/src/core/bash-executor.ts
+  s_332fe529577c08::t_98f8d995e6b9a5 1-156
+pi-0.84.2/packages/coding-agent/src/core/cache-stats.ts
+  s_332fe529577c08::t_7e35e8662d761f 1-164
+pi-0.84.2/packages/coding-agent/src/core/compaction/branch-summarization.ts
+  s_332fe529577c08::t_f13f4a25fee43c 1-376
+pi-0.84.2/packages/coding-agent/src/core/compaction/compaction.ts
+  s_332fe529577c08::t_5d31a37d5f9480 1-969
+pi-0.84.2/packages/coding-agent/src/core/compaction/index.ts
+  s_332fe529577c08::t_9d373805c1dd45 1-7
+pi-0.84.2/packages/coding-agent/src/core/compaction/utils.ts
+  s_332fe529577c08::t_2a2496b43a6676 1-158
+pi-0.84.2/packages/coding-agent/src/core/defaults.ts
+  s_332fe529577c08::t_144e85896394ff 1-3
+pi-0.84.2/packages/coding-agent/src/core/diagnostics.ts
+  s_332fe529577c08::t_887e0004174fed 1-15
+pi-0.84.2/packages/coding-agent/src/core/event-bus.ts
+  s_332fe529577c08::t_fbaf9313e5c800 1-33
+pi-0.84.2/packages/coding-agent/src/core/exec.ts
+  s_332fe529577c08::t_40445e016a7fa6 1-107
+pi-0.84.2/packages/coding-agent/src/core/experimental.ts
+  s_332fe529577c08::t_1fa85fdc52b1b7 1-9
+pi-0.84.2/packages/coding-agent/src/core/export-html/ansi-to-html.ts
+  s_332fe529577c08::t_5a52896cea3908 1-258
+pi-0.84.2/packages/coding-agent/src/core/export-html/index.ts
+  s_332fe529577c08::t_f1c6786e93701f 1-316
+pi-0.84.2/packages/coding-agent/src/core/export-html/template.css
+  s_332fe529577c08::t_baab30ea9d9fd9 1-1066
+pi-0.84.2/packages/coding-agent/src/core/export-html/template.html
+  s_332fe529577c08::t_610c856fde6bfe 1-55
+pi-0.84.2/packages/coding-agent/src/core/export-html/template.js
+  s_332fe529577c08::t_d44260601502f8 1-1864
+pi-0.84.2/packages/coding-agent/src/core/export-html/tool-renderer.ts
+  s_332fe529577c08::t_2e2c1472b54933 1-172
+pi-0.84.2/packages/coding-agent/src/core/export-html/vendor/highlight.min.js
+  s_332fe529577c08::t_f48f3fd41c9619 1-1213
+pi-0.84.2/packages/coding-agent/src/core/export-html/vendor/marked.min.js
+  s_332fe529577c08::t_9f650044d8db01 1-78
+pi-0.84.2/packages/coding-agent/src/core/extensions/index.ts
+  s_332fe529577c08::t_b69058fd1790a9 1-186
+pi-0.84.2/packages/coding-agent/src/core/extensions/loader.ts
+  s_332fe529577c08::t_ccad1e51f7042d 1-737
+pi-0.84.2/packages/coding-agent/src/core/extensions/runner.ts
+  s_332fe529577c08::t_8ef51a4a88b66b 1-1236
+pi-0.84.2/packages/coding-agent/src/core/extensions/types.ts
+  s_332fe529577c08::t_c7494f3e1338e4 1-1728
+pi-0.84.2/packages/coding-agent/src/core/extensions/wrapper.ts
+  s_332fe529577c08::t_5355283fd9d944 1-45
+pi-0.84.2/packages/coding-agent/src/core/footer-data-provider.ts
+  s_332fe529577c08::t_977cec5c437fa6 1-388
+pi-0.84.2/packages/coding-agent/src/core/http-dispatcher.ts
+  s_332fe529577c08::t_fed9faa4e3a5bb 1-111
+pi-0.84.2/packages/coding-agent/src/core/index.ts
+  s_332fe529577c08::t_f31cc2eb796835 1-80
+pi-0.84.2/packages/coding-agent/src/core/keybindings.ts
+  s_332fe529577c08::t_2c938293f40464 1-370
+pi-0.84.2/packages/coding-agent/src/core/messages.ts
+  s_332fe529577c08::t_cd368cdbbe890c 1-195
+pi-0.84.2/packages/coding-agent/src/core/model-config.ts
+  s_332fe529577c08::t_1aac4759d2e3c5 1-298
+pi-0.84.2/packages/coding-agent/src/core/model-registry.ts
+  s_332fe529577c08::t_986a091d52dd54 1-157
+pi-0.84.2/packages/coding-agent/src/core/model-resolver.ts
+  s_332fe529577c08::t_fe2343147c6247 1-775
+pi-0.84.2/packages/coding-agent/src/core/model-runtime.ts
+  s_332fe529577c08::t_47b0aec450ccf3 1-787
+pi-0.84.2/packages/coding-agent/src/core/models-store.ts
+  s_332fe529577c08::t_f9ad6bef76ab18 1-146
+pi-0.84.2/packages/coding-agent/src/core/output-guard.ts
+  s_332fe529577c08::t_8c2cc6527a4ee8 1-108
+pi-0.84.2/packages/coding-agent/src/core/package-manager.ts
+  s_332fe529577c08::t_980bc7c4515680 1-2677
+pi-0.84.2/packages/coding-agent/src/core/pi-manifest.ts
+  s_332fe529577c08::t_a4d6f4f1c196f6 1-34
+pi-0.84.2/packages/coding-agent/src/core/project-trust.ts
+  s_332fe529577c08::t_a33fc99a467268 1-96
+pi-0.84.2/packages/coding-agent/src/core/prompt-templates.ts
+  s_332fe529577c08::t_02199a72d49300 1-285
+pi-0.84.2/packages/coding-agent/src/core/provider-attribution.ts
+  s_332fe529577c08::t_5fdc03f10e9729 1-97
+pi-0.84.2/packages/coding-agent/src/core/provider-composer.ts
+  s_332fe529577c08::t_f22fda5861618d 1-572
+pi-0.84.2/packages/coding-agent/src/core/radius.ts
+  s_332fe529577c08::t_81445ed2f20049 1
+pi-0.84.2/packages/coding-agent/src/core/remote-catalog-provider.ts
+  s_332fe529577c08::t_612927801be7c4 1-132
+pi-0.84.2/packages/coding-agent/src/core/resolve-config-value.ts
+  s_332fe529577c08::t_76a5c080e5a737 1-287
+pi-0.84.2/packages/coding-agent/src/core/resource-loader.ts
+  s_332fe529577c08::t_11710225a260fa 1-1096
+pi-0.84.2/packages/coding-agent/src/core/runtime-credentials.ts
+  s_332fe529577c08::t_59002115844aef 1-52
+pi-0.84.2/packages/coding-agent/src/core/sdk.ts
+  s_332fe529577c08::t_303146d55745b9 1-401
+pi-0.84.2/packages/coding-agent/src/core/session-cwd.ts
+  s_332fe529577c08::t_dd77295059ecc5 1-59
+pi-0.84.2/packages/coding-agent/src/core/session-manager.ts
+  s_332fe529577c08::t_f466fe944f3f4a 1-1714
+pi-0.84.2/packages/coding-agent/src/core/settings-manager.ts
+  s_332fe529577c08::t_058c2234955eee 1-1290
+pi-0.84.2/packages/coding-agent/src/core/skills.ts
+  s_332fe529577c08::t_b01c4c3d4127b9 1-487
+pi-0.84.2/packages/coding-agent/src/core/slash-commands.ts
+  s_332fe529577c08::t_b6b478c18d3dad 1-42
+pi-0.84.2/packages/coding-agent/src/core/source-info.ts
+  s_332fe529577c08::t_9d0587eea92748 1-40
+pi-0.84.2/packages/coding-agent/src/core/system-prompt.ts
+  s_332fe529577c08::t_ef9c632410c017 1-162
+pi-0.84.2/packages/coding-agent/src/core/telemetry.ts
+  s_332fe529577c08::t_7008b3371b49db 1-13
+pi-0.84.2/packages/coding-agent/src/core/timings.ts
+  s_332fe529577c08::t_9e54d7a5ad58ad 1-50
+pi-0.84.2/packages/coding-agent/src/core/tools/bash.ts
+  s_332fe529577c08::t_2d5e941cacfe69 1-510
+pi-0.84.2/packages/coding-agent/src/core/tools/edit-diff.ts
+  s_332fe529577c08::t_efbdb9c41805a8 1-560
+pi-0.84.2/packages/coding-agent/src/core/tools/edit.ts
+  s_332fe529577c08::t_de823bb4e81872 1-443
+pi-0.84.2/packages/coding-agent/src/core/tools/file-mutation-queue.ts
+  s_332fe529577c08::t_52d6d51d722c69 1-61
+pi-0.84.2/packages/coding-agent/src/core/tools/find.ts
+  s_332fe529577c08::t_93e1924382a6d8 1-380
+pi-0.84.2/packages/coding-agent/src/core/tools/grep.ts
+  s_332fe529577c08::t_0af120d1513b69 1-390
+pi-0.84.2/packages/coding-agent/src/core/tools/index.ts
+  s_332fe529577c08::t_e077fb6b6d0871 1-196
+pi-0.84.2/packages/coding-agent/src/core/tools/ls.ts
+  s_332fe529577c08::t_ee7c48d5fd8ef8 1-230
+pi-0.84.2/packages/coding-agent/src/core/tools/output-accumulator.ts
+  s_332fe529577c08::t_2d1a642ad37986 1-222
+pi-0.84.2/packages/coding-agent/src/core/tools/path-utils.ts
+  s_332fe529577c08::t_c0a61670a113a3 1-118
+pi-0.84.2/packages/coding-agent/src/core/tools/read.ts
+  s_332fe529577c08::t_5588582dcae799 1-358
+pi-0.84.2/packages/coding-agent/src/core/tools/render-utils.ts
+  s_332fe529577c08::t_3344e420231724 1-85
+pi-0.84.2/packages/coding-agent/src/core/tools/tool-definition-wrapper.ts
+  s_332fe529577c08::t_d81761338e333b 1-47
+pi-0.84.2/packages/coding-agent/src/core/tools/truncate.ts
+  s_332fe529577c08::t_fd7b99858173c4 1-276
+pi-0.84.2/packages/coding-agent/src/core/tools/write.ts
+  s_332fe529577c08::t_a1f57e9518bb33 1-274
+pi-0.84.2/packages/coding-agent/src/core/trust-manager.ts
+  s_332fe529577c08::t_13da6c228ab3cd 1-244
+pi-0.84.2/packages/coding-agent/src/core/usage-totals.ts
+  s_332fe529577c08::t_714a951ef505b4 1-70
+pi-0.84.2/packages/coding-agent/src/extensions/index.ts
+  s_332fe529577c08::t_d4470de7b49bae 1-4
+pi-0.84.2/packages/coding-agent/src/extensions/llama/client.ts
+  s_332fe529577c08::t_606853d4a19553 1-332
+pi-0.84.2/packages/coding-agent/src/extensions/llama/huggingface.ts
+  s_332fe529577c08::t_8da9655178f48c 1-158
+pi-0.84.2/packages/coding-agent/src/extensions/llama/index.ts
+  s_332fe529577c08::t_74aa8245255948 1-228
+pi-0.84.2/packages/coding-agent/src/extensions/llama/provider.ts
+  s_332fe529577c08::t_c92281956f7130 1-150
+pi-0.84.2/packages/coding-agent/src/extensions/llama/ui.ts
+  s_332fe529577c08::t_23b2ee08c5aaef 1-542
+pi-0.84.2/packages/coding-agent/src/index.ts
+  s_332fe529577c08::t_1ffa402db8b394 1-408
+pi-0.84.2/packages/coding-agent/src/main.ts
+  s_332fe529577c08::t_319a7b7f232950 1-977
+pi-0.84.2/packages/coding-agent/src/migrations.ts
+  s_332fe529577c08::t_4b8191dc92df6f 1-315
+pi-0.84.2/packages/coding-agent/src/modes/index.ts
+  s_332fe529577c08::t_ba0ba20c331d71 1-16
+pi-0.84.2/packages/coding-agent/src/modes/interactive/components/armin.ts
+  s_332fe529577c08::t_7fc5490c3ac03d 1-382
+pi-0.84.2/packages/coding-agent/src/modes/interactive/components/assistant-message.ts
+  s_332fe529577c08::t_ac127361e45287 1-197
+pi-0.84.2/packages/coding-agent/src/modes/interactive/components/bash-execution.ts
+  s_332fe529577c08::t_da3beda315322d 1-220
+pi-0.84.2/packages/coding-agent/src/modes/interactive/components/bordered-loader.ts
+  s_332fe529577c08::t_1cf70f67f9513f 1-68
+pi-0.84.2/packages/coding-agent/src/modes/interactive/components/branch-summary-message.ts
+  s_332fe529577c08::t_3f016d33a3d7fd 1-58
+pi-0.84.2/packages/coding-agent/src/modes/interactive/components/compaction-summary-message.ts
+  s_332fe529577c08::t_4ce8310d3834ac 1-59
+pi-0.84.2/packages/coding-agent/src/modes/interactive/components/config-selector.ts
+  s_332fe529577c08::t_32511dd6f68ef2 1-942
+pi-0.84.2/packages/coding-agent/src/modes/interactive/components/countdown-timer.ts
+  s_332fe529577c08::t_ad00ff0dca8722 1-39
+pi-0.84.2/packages/coding-agent/src/modes/interactive/components/custom-editor.ts
+  s_332fe529577c08::t_6c92c8faf85361 1-90
+pi-0.84.2/packages/coding-agent/src/modes/interactive/components/custom-entry.ts
+  s_332fe529577c08::t_08cb7c54b255c8 1-62
+pi-0.84.2/packages/coding-agent/src/modes/interactive/components/custom-message.ts
+  s_332fe529577c08::t_771e664e412f26 1-113
+pi-0.84.2/packages/coding-agent/src/modes/interactive/components/daxnuts.ts
+  s_332fe529577c08::t_b4c3fccdde0ada 1-164
+pi-0.84.2/packages/coding-agent/src/modes/interactive/components/diff.ts
+  s_332fe529577c08::t_62ee79a7385ccb 1-147
+pi-0.84.2/packages/coding-agent/src/modes/interactive/components/dynamic-border.ts
+  s_332fe529577c08::t_fbaf94841791e9 1-25
+pi-0.84.2/packages/coding-agent/src/modes/interactive/components/earendil-announcement.ts
+  s_332fe529577c08::t_8de2e10f3b2d69 1-53
+pi-0.84.2/packages/coding-agent/src/modes/interactive/components/extension-editor.ts
+  s_332fe529577c08::t_0671b0bd60053c 1-132
+pi-0.84.2/packages/coding-agent/src/modes/interactive/components/extension-input.ts
+  s_332fe529577c08::t_1468cfd9f272ed 1-87
+pi-0.84.2/packages/coding-agent/src/modes/interactive/components/extension-selector.ts
+  s_332fe529577c08::t_9239a6b4b5437d 1-112
+pi-0.84.2/packages/coding-agent/src/modes/interactive/components/first-time-setup.ts
+  s_332fe529577c08::t_5e746026956108 1-145
+pi-0.84.2/packages/coding-agent/src/modes/interactive/components/footer.ts
+  s_332fe529577c08::t_3ed386f0dfd609 1-245
+pi-0.84.2/packages/coding-agent/src/modes/interactive/components/index.ts
+  s_332fe529577c08::t_13e72c9797379b 1-38
+pi-0.84.2/packages/coding-agent/src/modes/interactive/components/keybinding-hints.ts
+  s_332fe529577c08::t_2f927be0711e79 1-48
+pi-0.84.2/packages/coding-agent/src/modes/interactive/components/login-dialog.ts
+  s_332fe529577c08::t_1e8801f686ecd9 1-233
+pi-0.84.2/packages/coding-agent/src/modes/interactive/components/markdown-transform.ts
+  s_332fe529577c08::t_d07476abaa14ae 1-29
+pi-0.84.2/packages/coding-agent/src/modes/interactive/components/mermaid.ts
+  s_332fe529577c08::t_b562af5a8337f4 1-89
+pi-0.84.2/packages/coding-agent/src/modes/interactive/components/model-selector.ts
+  s_332fe529577c08::t_bfc355fcded0e4 1-374
+pi-0.84.2/packages/coding-agent/src/modes/interactive/components/oauth-selector.ts
+  s_332fe529577c08::t_7da3bf2e8bfc0c 1-214
+pi-0.84.2/packages/coding-agent/src/modes/interactive/components/scoped-models-selector.ts
+  s_332fe529577c08::t_e208cfc469cea4 1-403
+pi-0.84.2/packages/coding-agent/src/modes/interactive/components/session-selector-search.ts
+  s_332fe529577c08::t_f282c1200cc9d6 1-194
+pi-0.84.2/packages/coding-agent/src/modes/interactive/components/session-selector.ts
+  s_332fe529577c08::t_5e0d41d877afef 1-1031
+pi-0.84.2/packages/coding-agent/src/modes/interactive/components/settings-selector.ts
+  s_332fe529577c08::t_5e4d5f478e3b19 1-893
+pi-0.84.2/packages/coding-agent/src/modes/interactive/components/show-images-selector.ts
+  s_332fe529577c08::t_49ce06449c24d3 1-50
+pi-0.84.2/packages/coding-agent/src/modes/interactive/components/skill-invocation-message.ts
+  s_332fe529577c08::t_1aeca068ec84d5 1-55
+pi-0.84.2/packages/coding-agent/src/modes/interactive/components/status-indicator.ts
+  s_332fe529577c08::t_be5263566832e4 1-114
+pi-0.84.2/packages/coding-agent/src/modes/interactive/components/theme-selector.ts
+  s_332fe529577c08::t_179721ad8ffa3c 1-67
+pi-0.84.2/packages/coding-agent/src/modes/interactive/components/thinking-selector.ts
+  s_332fe529577c08::t_25fe86209074b9 1-75
+pi-0.84.2/packages/coding-agent/src/modes/interactive/components/tool-execution.ts
+  s_332fe529577c08::t_a3c1751e628fed 1-388
+pi-0.84.2/packages/coding-agent/src/modes/interactive/components/tree-selector.ts
+  s_332fe529577c08::t_52f32d9eb377c5 1-1427
+pi-0.84.2/packages/coding-agent/src/modes/interactive/components/trust-selector.ts
+  s_332fe529577c08::t_f211ed0e0c727e 1-134
+pi-0.84.2/packages/coding-agent/src/modes/interactive/components/user-message-selector.ts
+  s_332fe529577c08::t_1310c96861330d 1-155
+pi-0.84.2/packages/coding-agent/src/modes/interactive/components/user-message.ts
+  s_332fe529577c08::t_c52f13d875094d 1-70
+pi-0.84.2/packages/coding-agent/src/modes/interactive/components/visual-truncate.ts
+  s_332fe529577c08::t_48a6074f63ed21 1-50
+pi-0.84.2/packages/coding-agent/src/modes/interactive/external-editor.ts
+  s_332fe529577c08::t_dcfb22756a56b7 1-45
+pi-0.84.2/packages/coding-agent/src/modes/interactive/interactive-mode.ts
+  s_332fe529577c08::t_941c022de7b856 1-6448
+pi-0.84.2/packages/coding-agent/src/modes/interactive/model-catalog-refresh.ts
+  s_332fe529577c08::t_9105878112a0f6 1-51
+pi-0.84.2/packages/coding-agent/src/modes/interactive/model-search.ts
+  s_332fe529577c08::t_f9adf211ed7e69 1-21
+pi-0.84.2/packages/coding-agent/src/modes/interactive/theme/dark.json
+  s_332fe529577c08::t_8f6367aa8dc564 1-90
+pi-0.84.2/packages/coding-agent/src/modes/interactive/theme/light.json
+  s_332fe529577c08::t_63f0e7f2962052 1-89
+pi-0.84.2/packages/coding-agent/src/modes/interactive/theme/theme-controller.ts
+  s_332fe529577c08::t_6b960674e13211 1-166
+pi-0.84.2/packages/coding-agent/src/modes/interactive/theme/theme-schema.json
+  s_332fe529577c08::t_773935ae662de9 1-352
+pi-0.84.2/packages/coding-agent/src/modes/interactive/theme/theme.ts
+  s_332fe529577c08::t_c556d31c4f616c 1-1335
+pi-0.84.2/packages/coding-agent/src/modes/json-event.ts
+  s_332fe529577c08::t_81e23b1d97dae5 1-46
+pi-0.84.2/packages/coding-agent/src/modes/print-mode.ts
+  s_332fe529577c08::t_c6cc79ebea098a 1-169
+pi-0.84.2/packages/coding-agent/src/modes/rpc/jsonl.ts
+  s_332fe529577c08::t_5f189fd8847bb9 1-58
+pi-0.84.2/packages/coding-agent/src/modes/rpc/rpc-client.ts
+  s_332fe529577c08::t_3cacd5abec5924 1-601
+pi-0.84.2/packages/coding-agent/src/modes/rpc/rpc-mode.ts
+  s_332fe529577c08::t_f63c1019196ed9 1-817
+pi-0.84.2/packages/coding-agent/src/modes/rpc/rpc-types.ts
+  s_332fe529577c08::t_b606e1a06488fd 1-289
+pi-0.84.2/packages/coding-agent/src/package-manager-cli.ts
+  s_332fe529577c08::t_b207a804a84c3e 1-889
+pi-0.84.2/packages/coding-agent/src/rpc-entry.ts
+  s_332fe529577c08::t_961ed1fc64a479 1-13
+pi-0.84.2/packages/coding-agent/src/server/create-harness.ts
+  s_332fe529577c08::t_6e5fbda56f8700 1-161
+pi-0.84.2/packages/coding-agent/src/utils/abort.ts
+  s_332fe529577c08::t_b9d0e313ec8146 1-48
+pi-0.84.2/packages/coding-agent/src/utils/ansi.ts
+  s_332fe529577c08::t_6344eba174eb73 1-60
+pi-0.84.2/packages/coding-agent/src/utils/changelog.ts
+  s_332fe529577c08::t_e3125d185b6ad9 1-196
+pi-0.84.2/packages/coding-agent/src/utils/child-process.ts
+  s_332fe529577c08::t_7b3b1e637bc206 1-137
+pi-0.84.2/packages/coding-agent/src/utils/clipboard-image.ts
+  s_332fe529577c08::t_c9c9cb894869b3 1-300
+pi-0.84.2/packages/coding-agent/src/utils/clipboard-native.ts
+  s_332fe529577c08::t_496c55bf761d47 1-33
+pi-0.84.2/packages/coding-agent/src/utils/clipboard.ts
+  s_332fe529577c08::t_858d280840e051 1-175
+pi-0.84.2/packages/coding-agent/src/utils/deprecation.ts
+  s_332fe529577c08::t_3973657b1fc60a 1-14
+pi-0.84.2/packages/coding-agent/src/utils/exif-orientation.ts
+  s_332fe529577c08::t_80159a12b850c2 1-183
+pi-0.84.2/packages/coding-agent/src/utils/frontmatter.ts
+  s_332fe529577c08::t_471978b8a4b1e3 1-39
+pi-0.84.2/packages/coding-agent/src/utils/fs-watch.ts
+  s_332fe529577c08::t_643bb395b05cea 1-30
+pi-0.84.2/packages/coding-agent/src/utils/git.ts
+  s_332fe529577c08::t_01a32e67357c63 1-226
+pi-0.84.2/packages/coding-agent/src/utils/highlight-js-lib-index.d.ts
+  s_332fe529577c08::t_4c1c86569c85ac 1-19
+pi-0.84.2/packages/coding-agent/src/utils/html.ts
+  s_332fe529577c08::t_e42e7723e2e890 1-51
+pi-0.84.2/packages/coding-agent/src/utils/image-convert.ts
+  s_332fe529577c08::t_0862f259e84fc4 1-49
+pi-0.84.2/packages/coding-agent/src/utils/image-process.ts
+  s_332fe529577c08::t_b43ee4402e81f6 1-119
+pi-0.84.2/packages/coding-agent/src/utils/image-resize-core.ts
+  s_332fe529577c08::t_c6a6f9a1136f0f 1-164
+pi-0.84.2/packages/coding-agent/src/utils/image-resize-worker.ts
+  s_332fe529577c08::t_adf41b27f5f4bf 1-42
+pi-0.84.2/packages/coding-agent/src/utils/image-resize.ts
+  s_332fe529577c08::t_ac35f5e98981c0 1-123
+pi-0.84.2/packages/coding-agent/src/utils/json.ts
+  s_332fe529577c08::t_8c3cf1fe62d72c 1-6
+pi-0.84.2/packages/coding-agent/src/utils/management-http.ts
+  s_332fe529577c08::t_344b2875c22d39 1-68
+pi-0.84.2/packages/coding-agent/src/utils/mime.ts
+  s_332fe529577c08::t_7140ca1e0b567c 1-116
+pi-0.84.2/packages/coding-agent/src/utils/open-browser.ts
+  s_332fe529577c08::t_67784292e6f251 1-24
+pi-0.84.2/packages/coding-agent/src/utils/paths.ts
+  s_332fe529577c08::t_4f76f6f58b770e 1-139
+pi-0.84.2/packages/coding-agent/src/utils/photon.ts
+  s_332fe529577c08::t_e35b4386583262 1-139
+pi-0.84.2/packages/coding-agent/src/utils/pi-user-agent.ts
+  s_332fe529577c08::t_bbdc057c6ca58e 1-4
+pi-0.84.2/packages/coding-agent/src/utils/shell.ts
+  s_332fe529577c08::t_1a56c5fa036806 1-225
+pi-0.84.2/packages/coding-agent/src/utils/sleep.ts
+  s_332fe529577c08::t_7381cd8ab2e073 1-18
+pi-0.84.2/packages/coding-agent/src/utils/syntax-highlight.ts
+  s_332fe529577c08::t_f03dd463eef202 1-146
+pi-0.84.2/packages/coding-agent/src/utils/tool-result-images.ts
+  s_332fe529577c08::t_f9f9d28d72f298 1-62
+pi-0.84.2/packages/coding-agent/src/utils/tools-manager.ts
+  s_332fe529577c08::t_c8cdfe5aca0fa0 1-374
+pi-0.84.2/packages/coding-agent/src/utils/version-check.ts
+  s_332fe529577c08::t_5dcad02c116683 1-109
+pi-0.84.2/packages/coding-agent/src/utils/windows-self-update.ts
+  s_332fe529577c08::t_39533c713fd384 1-84
+pi-0.84.2/packages/coding-agent/test/agent-session-auto-compaction-queue.test.ts
+  s_332fe529577c08::t_c7ea449d9a6a6c 1-449
+pi-0.84.2/packages/coding-agent/test/agent-session-branching.test.ts
+  s_332fe529577c08::t_bd0a243d8abada 1-156
+pi-0.84.2/packages/coding-agent/test/agent-session-compaction.test.ts
+  s_332fe529577c08::t_b4404042a5c745 1-209
+pi-0.84.2/packages/coding-agent/test/agent-session-concurrent.test.ts
+  s_332fe529577c08::t_0f7f4c21d5b218 1-629
+pi-0.84.2/packages/coding-agent/test/agent-session-dynamic-provider.test.ts
+  s_332fe529577c08::t_5e6b9eaf65f24d 1-179
+pi-0.84.2/packages/coding-agent/test/agent-session-dynamic-tools.test.ts
+  s_332fe529577c08::t_405dab08ca2633 1-256
+pi-0.84.2/packages/coding-agent/test/agent-session-retry.test.ts
+  s_332fe529577c08::t_a18ed02c70a6a8 1-322
+pi-0.84.2/packages/coding-agent/test/agent-session-runtime-events.test.ts
+  s_332fe529577c08::t_1e96080cf5c0dc 1-257
+pi-0.84.2/packages/coding-agent/test/agent-session-stats.test.ts
+  s_332fe529577c08::t_4108f1de8a2211 1-283
+pi-0.84.2/packages/coding-agent/test/agent-session-tree-navigation.test.ts
+  s_332fe529577c08::t_0a8e4a0a44c9c4 1-323
+pi-0.84.2/packages/coding-agent/test/ansi-utils.test.ts
+  s_332fe529577c08::t_b55c183a1e60b0 1-110
+pi-0.84.2/packages/coding-agent/test/args.test.ts
+  s_332fe529577c08::t_b7719fb4292a86 1-480
+pi-0.84.2/packages/coding-agent/test/assistant-message.test.ts
+  s_332fe529577c08::t_4a7e92ac3cd466 1-241
+pi-0.84.2/packages/coding-agent/test/auth-check.test.ts
+  s_332fe529577c08::t_dcaadbd3f44fed 1-171
+pi-0.84.2/packages/coding-agent/test/auth-storage.test.ts
+  s_332fe529577c08::t_ee4b057f1fb7db 1-535
+pi-0.84.2/packages/coding-agent/test/bash-close-hang-windows.test.ts
+  s_332fe529577c08::t_2f5d3f576ac88c 1-126
+pi-0.84.2/packages/coding-agent/test/bash-execution-width.test.ts
+  s_332fe529577c08::t_7d51f0c8287d93 1-80
+pi-0.84.2/packages/coding-agent/test/block-images.test.ts
+  s_332fe529577c08::t_162f83b0eb3501 1-148
+pi-0.84.2/packages/coding-agent/test/branch-summary-extensions.test.ts
+  s_332fe529577c08::t_fd1e1d42e80f30 1-55
+pi-0.84.2/packages/coding-agent/test/cache-stats.test.ts
+  s_332fe529577c08::t_7fff844287b219 1-143
+pi-0.84.2/packages/coding-agent/test/changelog.test.ts
+  s_332fe529577c08::t_520741f66ed0ba 1-49
+pi-0.84.2/packages/coding-agent/test/client/remote-session-lifecycle.test.ts
+  s_332fe529577c08::t_ada8d7d1d3b5d1 1-190
+pi-0.84.2/packages/coding-agent/test/client/remote-session-ownership.test.ts
+  s_332fe529577c08::t_8f2bcd23397919 1-174
+pi-0.84.2/packages/coding-agent/test/client/remote-session.test.ts
+  s_332fe529577c08::t_c8ed1b2f543a3c 1-196
+pi-0.84.2/packages/coding-agent/test/client/support.ts
+  s_332fe529577c08::t_88fd199f3d5385 1-111
+pi-0.84.2/packages/coding-agent/test/client/transcript.test.ts
+  s_332fe529577c08::t_40c87f472af603 1-220
+pi-0.84.2/packages/coding-agent/test/clipboard-image-bmp-conversion.test.ts
+  s_332fe529577c08::t_3adaba4e925120 1-88
+pi-0.84.2/packages/coding-agent/test/clipboard-image.test.ts
+  s_332fe529577c08::t_c8464d5fdcc0a2 1-184
+pi-0.84.2/packages/coding-agent/test/clipboard-native.test.ts
+  s_332fe529577c08::t_8a1d72f58d5017 1-32
+pi-0.84.2/packages/coding-agent/test/clipboard.test.ts
+  s_332fe529577c08::t_7010fc18c11c37 1-210
+pi-0.84.2/packages/coding-agent/test/compaction-extensions-example.test.ts
+  s_332fe529577c08::t_145fc59356e950 1-152
+pi-0.84.2/packages/coding-agent/test/compaction-extensions.test.ts
+  s_332fe529577c08::t_469f10f4b6b44b 1-416
+pi-0.84.2/packages/coding-agent/test/compaction-serialization.test.ts
+  s_332fe529577c08::t_96b9503fe2edc2 1-79
+pi-0.84.2/packages/coding-agent/test/compaction-summary-reasoning.test.ts
+  s_332fe529577c08::t_9e7967260490ab 1-167
+pi-0.84.2/packages/coding-agent/test/compaction.test.ts
+  s_332fe529577c08::t_28079b4ae332ea 1-596
+pi-0.84.2/packages/coding-agent/test/config-value-migration.test.ts
+  s_332fe529577c08::t_dc15fa644d3823 1-178
+pi-0.84.2/packages/coding-agent/test/config.test.ts
+  s_332fe529577c08::t_2d971a935ee3ec 1-437
+pi-0.84.2/packages/coding-agent/test/credential-print.test.ts
+  s_332fe529577c08::t_f2debc9a5517fd 1-130
+pi-0.84.2/packages/coding-agent/test/custom-editor-history-keybindings.test.ts
+  s_332fe529577c08::t_f3fa6d91bce0af 1-34
+pi-0.84.2/packages/coding-agent/test/custom-message.test.ts
+  s_332fe529577c08::t_2a4a453be46ca8 1-44
+pi-0.84.2/packages/coding-agent/test/default-tools-setting.test.ts
+  s_332fe529577c08::t_8b027eca1a8930 1-150
+pi-0.84.2/packages/coding-agent/test/edit-tool-legacy-input.test.ts
+  s_332fe529577c08::t_29eae3a98af499 1-116
+pi-0.84.2/packages/coding-agent/test/edit-tool-no-full-redraw.test.ts
+  s_332fe529577c08::t_60fc968d1f4b33 1-235
+pi-0.84.2/packages/coding-agent/test/experimental-cli-command.test.ts
+  s_332fe529577c08::t_9752e27e8b11ac 1-163
+pi-0.84.2/packages/coding-agent/test/experimental-cli-resolution.test.ts
+  s_332fe529577c08::t_6f5c212e015bd7 1-96
+pi-0.84.2/packages/coding-agent/test/experimental-tool-strict-mode.test.ts
+  s_332fe529577c08::t_49eef7c5c81b24 1-38
+pi-0.84.2/packages/coding-agent/test/experimental.test.ts
+  s_332fe529577c08::t_cdb7c440b05bcb 1-44
+pi-0.84.2/packages/coding-agent/test/export-html-skill-block.test.ts
+  s_332fe529577c08::t_fc4fc977308c7a 1-40
+pi-0.84.2/packages/coding-agent/test/export-html-whitespace.test.ts
+  s_332fe529577c08::t_cfa49defb47114 1-42
+pi-0.84.2/packages/coding-agent/test/export-html-xss.test.ts
+  s_332fe529577c08::t_70b160b695bd3b 1-67
+pi-0.84.2/packages/coding-agent/test/extensions-discovery.test.ts
+  s_332fe529577c08::t_73bfd6fc6c6abb 1-532
+pi-0.84.2/packages/coding-agent/test/extensions-input-event.test.ts
+  s_332fe529577c08::t_67fb612b0509d3 1-125
+pi-0.84.2/packages/coding-agent/test/extensions-runner.test.ts
+  s_332fe529577c08::t_ce4d00d5bf7bb2 1-1018
+pi-0.84.2/packages/coding-agent/test/external-editor.test.ts
+  s_332fe529577c08::t_9bc741490987e5 1-63
+pi-0.84.2/packages/coding-agent/test/file-mutation-queue.test.ts
+  s_332fe529577c08::t_a85b7d6fe3838e 1-274
+pi-0.84.2/packages/coding-agent/test/first-time-setup-fork.test.ts
+  s_332fe529577c08::t_6ba0392ae26122 1-39
+pi-0.84.2/packages/coding-agent/test/first-time-setup.test.ts
+  s_332fe529577c08::t_40f40471b5cd63 1-95
+pi-0.84.2/packages/coding-agent/test/fixtures/assistant-message-with-thinking-code.json
+  s_332fe529577c08::t_8a9df443b7d4e2 1-33
+pi-0.84.2/packages/coding-agent/test/fixtures/before-compaction.jsonl
+  s_332fe529577c08::t_0d22643da7e188 1-1003
+pi-0.84.2/packages/coding-agent/test/fixtures/fake-external-editor.mjs
+  s_332fe529577c08::t_a5a7ebb7e40dc4 1-25
+pi-0.84.2/packages/coding-agent/test/fixtures/large-session.jsonl
+  s_332fe529577c08::t_4b39e6c98499b3 1-1019
+pi-0.84.2/packages/coding-agent/test/fixtures/skills-collision/first/calendar/SKILL.md
+  s_332fe529577c08::t_ff7fac5b16b972 1-8
+pi-0.84.2/packages/coding-agent/test/fixtures/skills-collision/second/calendar/SKILL.md
+  s_332fe529577c08::t_2775014f2c33b2 1-8
+pi-0.84.2/packages/coding-agent/test/fixtures/skills/consecutive-hyphens/SKILL.md
+  s_332fe529577c08::t_512edc5a4ae985 1-8
+pi-0.84.2/packages/coding-agent/test/fixtures/skills/disable-model-invocation/SKILL.md
+  s_332fe529577c08::t_7d4652c5a927e7 1-9
+pi-0.84.2/packages/coding-agent/test/fixtures/skills/invalid-name-chars/SKILL.md
+  s_332fe529577c08::t_4669bf34665eaf 1-8
+pi-0.84.2/packages/coding-agent/test/fixtures/skills/invalid-yaml/SKILL.md
+  s_332fe529577c08::t_7b88d2d7801090 1-8
+pi-0.84.2/packages/coding-agent/test/fixtures/skills/long-name/SKILL.md
+  s_332fe529577c08::t_6d32245fd50915 1-8
+pi-0.84.2/packages/coding-agent/test/fixtures/skills/missing-description/SKILL.md
+  s_332fe529577c08::t_9621512221b53e 1-7
+pi-0.84.2/packages/coding-agent/test/fixtures/skills/multiline-description/SKILL.md
+  s_332fe529577c08::t_a5742f1e2f90d8 1-11
+pi-0.84.2/packages/coding-agent/test/fixtures/skills/name-mismatch/SKILL.md
+  s_332fe529577c08::t_0a9a30bd482179 1-8
+pi-0.84.2/packages/coding-agent/test/fixtures/skills/nested/child-skill/SKILL.md
+  s_332fe529577c08::t_339fc685be4fc9 1-8
+pi-0.84.2/packages/coding-agent/test/fixtures/skills/no-frontmatter/SKILL.md
+  s_332fe529577c08::t_1d80741ef1f89c 1-3
+pi-0.84.2/packages/coding-agent/test/fixtures/skills/root-skill-preferred/SKILL.md
+  s_332fe529577c08::t_f5409fd2892ddc 1-3
+pi-0.84.2/packages/coding-agent/test/fixtures/skills/root-skill-preferred/nested-child/SKILL.md
+  s_332fe529577c08::t_0da586749dfd27 1-3
+pi-0.84.2/packages/coding-agent/test/fixtures/skills/unknown-field/SKILL.md
+  s_332fe529577c08::t_d65ee42b091ba3 1-10
+pi-0.84.2/packages/coding-agent/test/fixtures/skills/valid-skill/SKILL.md
+  s_332fe529577c08::t_668f67e53e0e6e 1-8
+pi-0.84.2/packages/coding-agent/test/footer-data-provider.test.ts
+  s_332fe529577c08::t_f013472afb13da 1-265
+pi-0.84.2/packages/coding-agent/test/footer-width.test.ts
+  s_332fe529577c08::t_43ab11055ef917 1-252
+pi-0.84.2/packages/coding-agent/test/format-resume-command.test.ts
+  s_332fe529577c08::t_4eb5ada18e09bb 1-135
+pi-0.84.2/packages/coding-agent/test/frontmatter.test.ts
+  s_332fe529577c08::t_41d3fffb5f1ac2 1-60
+pi-0.84.2/packages/coding-agent/test/git-merge-and-resolve-extension.test.ts
+  s_332fe529577c08::t_c861e5843900ac 1-206
+pi-0.84.2/packages/coding-agent/test/git-ssh-url.test.ts
+  s_332fe529577c08::t_3fd8f60e08d929 1-91
+pi-0.84.2/packages/coding-agent/test/git-update.test.ts
+  s_332fe529577c08::t_0245921999caf0 1-486
+pi-0.84.2/packages/coding-agent/test/http-dispatcher.test.ts
+  s_332fe529577c08::t_8899dca71b2306 1-113
+pi-0.84.2/packages/coding-agent/test/image-process.test.ts
+  s_332fe529577c08::t_9892470bb01537 1-53
+pi-0.84.2/packages/coding-agent/test/image-processing.test.ts
+  s_332fe529577c08::t_15f56066003330 1-170
+pi-0.84.2/packages/coding-agent/test/image-resize-callers.test.ts
+  s_332fe529577c08::t_384ebadbf0ae67 1-53
+pi-0.84.2/packages/coding-agent/test/initial-message.test.ts
+  s_332fe529577c08::t_5b7040c19b5915 1-48
+pi-0.84.2/packages/coding-agent/test/input-transform-streaming-example.test.ts
+  s_332fe529577c08::t_00e3ccdabce4ce 1-84
+pi-0.84.2/packages/coding-agent/test/interactive-mode-anthropic-warning.test.ts
+  s_332fe529577c08::t_361895e9f88a8e 1-89
+pi-0.84.2/packages/coding-agent/test/interactive-mode-clone-command.test.ts
+  s_332fe529577c08::t_183c7f7962390d 1-72
+pi-0.84.2/packages/coding-agent/test/interactive-mode-compaction.test.ts
+  s_332fe529577c08::t_7b1c429c1d28f2 1-85
+pi-0.84.2/packages/coding-agent/test/interactive-mode-import-command.test.ts
+  s_332fe529577c08::t_12a8a569383da3 1-143
+pi-0.84.2/packages/coding-agent/test/interactive-mode-startup-input.test.ts
+  s_332fe529577c08::t_1386745eb75542 1-90
+pi-0.84.2/packages/coding-agent/test/interactive-mode-status.test.ts
+  s_332fe529577c08::t_b5d306d6b86e56 1-1251
+pi-0.84.2/packages/coding-agent/test/interactive-mode-suspend.test.ts
+  s_332fe529577c08::t_a7bb4aead361d8 1-149
+pi-0.84.2/packages/coding-agent/test/interactive-tui.test.ts
+  s_332fe529577c08::t_c4fe5a345054b1 1-263
+pi-0.84.2/packages/coding-agent/test/keybindings-migration.test.ts
+  s_332fe529577c08::t_4d0af26aac0307 1-88
+pi-0.84.2/packages/coding-agent/test/llama-extension.test.ts
+  s_332fe529577c08::t_6e3bb3248ed8a9 1-295
+pi-0.84.2/packages/coding-agent/test/management-http.test.ts
+  s_332fe529577c08::t_7f82833a731c3a 1-52
+pi-0.84.2/packages/coding-agent/test/max-thinking.test.ts
+  s_332fe529577c08::t_def33de1a573de 1-45
+pi-0.84.2/packages/coding-agent/test/mermaid.test.ts
+  s_332fe529577c08::t_3184070d379faa 1-99
+pi-0.84.2/packages/coding-agent/test/model-catalog-refresh.test.ts
+  s_332fe529577c08::t_8aa5912aeeec09 1-81
+pi-0.84.2/packages/coding-agent/test/model-registry.test.ts
+  s_332fe529577c08::t_eb461191b07d90 1-1988
+pi-0.84.2/packages/coding-agent/test/model-resolver.test.ts
+  s_332fe529577c08::t_6df83b7b8566c1 1-801
+pi-0.84.2/packages/coding-agent/test/model-runtime-auth-options.test.ts
+  s_332fe529577c08::t_36e8490e8c6d00 1-326
+pi-0.84.2/packages/coding-agent/test/model-runtime-cloudflare-compat.test.ts
+  s_332fe529577c08::t_1c2c13dbd02ddd 1-102
+pi-0.84.2/packages/coding-agent/test/model-runtime-credential-sync.test.ts
+  s_332fe529577c08::t_2d724796aed71b 1-375
+pi-0.84.2/packages/coding-agent/test/model-runtime-modify-models-compat.test.ts
+  s_332fe529577c08::t_54277730de5902 1-332
+pi-0.84.2/packages/coding-agent/test/model-runtime-test-utils.ts
+  s_332fe529577c08::t_11018f233b1f53 1-34
+pi-0.84.2/packages/coding-agent/test/model-selector.test.ts
+  s_332fe529577c08::t_50753723a0a4d4 1-49
+pi-0.84.2/packages/coding-agent/test/models-store.test.ts
+  s_332fe529577c08::t_c2cdc09e17d964 1-136
+pi-0.84.2/packages/coding-agent/test/oauth-selector.test.ts
+  s_332fe529577c08::t_4099732821c5e5 1-147
+pi-0.84.2/packages/coding-agent/test/package-command-paths.test.ts
+  s_332fe529577c08::t_137e4154d4d104 1-799
+pi-0.84.2/packages/coding-agent/test/package-manager-ssh.test.ts
+  s_332fe529577c08::t_cf9e6425b88049 1-97
+pi-0.84.2/packages/coding-agent/test/package-manager.test.ts
+  s_332fe529577c08::t_bdff70ea641db7 1-2593
+pi-0.84.2/packages/coding-agent/test/path-utils.test.ts
+  s_332fe529577c08::t_08b8be6753601b 1-174
+pi-0.84.2/packages/coding-agent/test/paths.test.ts
+  s_332fe529577c08::t_ba1fd3ed4041cf 1-184
+pi-0.84.2/packages/coding-agent/test/pi-user-agent.test.ts
+  s_332fe529577c08::t_67be07514d3c04 1-12
+pi-0.84.2/packages/coding-agent/test/plan-mode-extension.test.ts
+  s_332fe529577c08::t_60ee6acf4ff978 1-167
+pi-0.84.2/packages/coding-agent/test/plan-mode-utils.test.ts
+  s_332fe529577c08::t_66e92746054995 1-261
+pi-0.84.2/packages/coding-agent/test/print-mode.test.ts
+  s_332fe529577c08::t_180fbb14e7e426 1-142
+pi-0.84.2/packages/coding-agent/test/prompt-templates.test.ts
+  s_332fe529577c08::t_3d1eddc2b8332c 1-624
+pi-0.84.2/packages/coding-agent/test/radius.test.ts
+  s_332fe529577c08::t_b301045fd4d1cb 1-171
+pi-0.84.2/packages/coding-agent/test/remote-catalog-provider.test.ts
+  s_332fe529577c08::t_d1a580f15cf1e6 1-241
+pi-0.84.2/packages/coding-agent/test/resolve-config-value.test.ts
+  s_332fe529577c08::t_7701449cefc920 1-121
+pi-0.84.2/packages/coding-agent/test/resource-loader.test.ts
+  s_332fe529577c08::t_a2a1fc6c5287cb 1-1121
+pi-0.84.2/packages/coding-agent/test/restore-sandbox-env.test.ts
+  s_332fe529577c08::t_0ccaa846fdcc55 1-77
+pi-0.84.2/packages/coding-agent/test/rpc-client-clone.test.ts
+  s_332fe529577c08::t_8074b62abae387 1-29
+pi-0.84.2/packages/coding-agent/test/rpc-client-process-exit.test.ts
+  s_332fe529577c08::t_bd3ea28b05b094 1-38
+pi-0.84.2/packages/coding-agent/test/rpc-example.ts
+  s_332fe529577c08::t_f128f6e3006aeb 1-86
+pi-0.84.2/packages/coding-agent/test/rpc-jsonl.test.ts
+  s_332fe529577c08::t_3a736333f4772f 1-65
+pi-0.84.2/packages/coding-agent/test/rpc-prompt-response-semantics.test.ts
+  s_332fe529577c08::t_efba8d79a4b886 1-288
+pi-0.84.2/packages/coding-agent/test/rpc.test.ts
+  s_332fe529577c08::t_c327a8dc16d44a 1-399
+pi-0.84.2/packages/coding-agent/test/runtime-credentials.test.ts
+  s_332fe529577c08::t_8cb18a63853d49 1-86
+pi-0.84.2/packages/coding-agent/test/scrollbar-theme.test.ts
+  s_332fe529577c08::t_bf0a15d8ba6e17 1-70
+pi-0.84.2/packages/coding-agent/test/sdk-codex-cache-probe-tool-loop.ts
+  s_332fe529577c08::t_30f29b284170e7 1-499
+pi-0.84.2/packages/coding-agent/test/sdk-openrouter-attribution.test.ts
+  s_332fe529577c08::t_e05a2e1250e125 1-267
+pi-0.84.2/packages/coding-agent/test/sdk-session-manager.test.ts
+  s_332fe529577c08::t_83b252df341588 1-131
+pi-0.84.2/packages/coding-agent/test/sdk-skills.test.ts
+  s_332fe529577c08::t_8b7484ae6ac004 1-113
+pi-0.84.2/packages/coding-agent/test/sdk-stream-options.test.ts
+  s_332fe529577c08::t_1257d12bc98429 1-197
+pi-0.84.2/packages/coding-agent/test/server/create-harness.test.ts
+  s_332fe529577c08::t_c4c91a715b8e7e 1-352
+pi-0.84.2/packages/coding-agent/test/session-cwd.test.ts
+  s_332fe529577c08::t_3a99fbfaec7d88 1-91
+pi-0.84.2/packages/coding-agent/test/session-file-invalid.test.ts
+  s_332fe529577c08::t_3eb3053c8bdd39 1-65
+pi-0.84.2/packages/coding-agent/test/session-id-readonly.test.ts
+  s_332fe529577c08::t_c6db06eef6232e 1-190
+pi-0.84.2/packages/coding-agent/test/session-info-modified-timestamp.test.ts
+  s_332fe529577c08::t_34bb7e1d2e3503 1-83
+pi-0.84.2/packages/coding-agent/test/session-manager/build-context.test.ts
+  s_332fe529577c08::t_b5042bb56f5fc9 1-305
+pi-0.84.2/packages/coding-agent/test/session-manager/custom-session-id.test.ts
+  s_332fe529577c08::t_75849e55d0debf 1-169
+pi-0.84.2/packages/coding-agent/test/session-manager/file-operations.test.ts
+  s_332fe529577c08::t_46ed6e83102260 1-376
+pi-0.84.2/packages/coding-agent/test/session-manager/labels.test.ts
+  s_332fe529577c08::t_ccfee09ebb1540 1-211
+pi-0.84.2/packages/coding-agent/test/session-manager/migration.test.ts
+  s_332fe529577c08::t_e8185391f1340b 1-78
+pi-0.84.2/packages/coding-agent/test/session-manager/save-entry.test.ts
+  s_332fe529577c08::t_66fea63c4ebab8 1-55
+pi-0.84.2/packages/coding-agent/test/session-manager/tree-traversal.test.ts
+  s_332fe529577c08::t_9d23dbf7428bf9 1-597
+pi-0.84.2/packages/coding-agent/test/session-selector-path-delete.test.ts
+  s_332fe529577c08::t_f680c7920227fd 1-354
+pi-0.84.2/packages/coding-agent/test/session-selector-rename.test.ts
+  s_332fe529577c08::t_7e277e9d37ab9d 1-111
+pi-0.84.2/packages/coding-agent/test/session-selector-search.test.ts
+  s_332fe529577c08::t_4041c030a79d8b 1-195
+pi-0.84.2/packages/coding-agent/test/settings-manager-bug.test.ts
+  s_332fe529577c08::t_530118785d663b 1-147
+pi-0.84.2/packages/coding-agent/test/settings-manager.test.ts
+  s_332fe529577c08::t_285ef307c17874 1-601
+pi-0.84.2/packages/coding-agent/test/settings-selector.test.ts
+  s_332fe529577c08::t_b2775fb7360ba2 1-43
+pi-0.84.2/packages/coding-agent/test/skills.test.ts
+  s_332fe529577c08::t_608f1b27296e29 1-432
+pi-0.84.2/packages/coding-agent/test/startup-session-name.test.ts
+  s_332fe529577c08::t_09df97cd15a1ca 1-135
+pi-0.84.2/packages/coding-agent/test/status-indicator.test.ts
+  s_332fe529577c08::t_fe4c722a7211ab 1-32
+pi-0.84.2/packages/coding-agent/test/stdout-cleanliness.test.ts
+  s_332fe529577c08::t_5e07cf4f6bdfe3 1-133
+pi-0.84.2/packages/coding-agent/test/streaming-render-debug.ts
+  s_332fe529577c08::t_3989881402afa4 1-97
+pi-0.84.2/packages/coding-agent/test/suite/README.md
+  s_332fe529577c08::t_9eed8f08e7ac61 1-16
+pi-0.84.2/packages/coding-agent/test/suite/agent-session-bash-persistence.test.ts
+  s_332fe529577c08::t_68f7db26d57ce5 1-337
+pi-0.84.2/packages/coding-agent/test/suite/agent-session-compaction.test.ts
+  s_332fe529577c08::t_4602b94227db2e 1-633
+pi-0.84.2/packages/coding-agent/test/suite/agent-session-model-extension.test.ts
+  s_332fe529577c08::t_61ca7637a67483 1-397
+pi-0.84.2/packages/coding-agent/test/suite/agent-session-prompt.test.ts
+  s_332fe529577c08::t_19f115ef76c574 1-506
+pi-0.84.2/packages/coding-agent/test/suite/agent-session-queue.test.ts
+  s_332fe529577c08::t_b293b0d1b1012b 1-445
+pi-0.84.2/packages/coding-agent/test/suite/agent-session-retry-events.test.ts
+  s_332fe529577c08::t_a785acf7901490 1-364
+pi-0.84.2/packages/coding-agent/test/suite/agent-session-runtime.test.ts
+  s_332fe529577c08::t_15f06ee525bdfc 1-660
+pi-0.84.2/packages/coding-agent/test/suite/agent-session-tool-result-images.test.ts
+  s_332fe529577c08::t_3555c6102277ee 1-109
+pi-0.84.2/packages/coding-agent/test/suite/harness.ts
+  s_332fe529577c08::t_71039b6d5cd5db 1-225
+pi-0.84.2/packages/coding-agent/test/suite/lax-message-content.test.ts
+  s_332fe529577c08::t_50b8b2d72b86ba 1-162
+pi-0.84.2/packages/coding-agent/test/suite/regressions/1717-2113-agent-session-event-settlement.test.ts
+  s_332fe529577c08::t_05998d7c0ced5f 1-95
+pi-0.84.2/packages/coding-agent/test/suite/regressions/2023-queued-slash-command-followup.test.ts
+  s_332fe529577c08::t_abe1c0e724165b 1-80
+pi-0.84.2/packages/coding-agent/test/suite/regressions/2753-reload-stale-resource-settings.test.ts
+  s_332fe529577c08::t_57aa5e792fbf83 1-105
+pi-0.84.2/packages/coding-agent/test/suite/regressions/2781-skill-collision-precedence.test.ts
+  s_332fe529577c08::t_f608f35e83ed27 1-120
+pi-0.84.2/packages/coding-agent/test/suite/regressions/2791-fswatch-error-crash.test.ts
+  s_332fe529577c08::t_54b5e11cc94e13 1-106
+pi-0.84.2/packages/coding-agent/test/suite/regressions/2835-tools-allowlist-filters-extension-tools.test.ts
+  s_332fe529577c08::t_df74dcc9d6db3b 1-94
+pi-0.84.2/packages/coding-agent/test/suite/regressions/2860-replaced-session-context.test.ts
+  s_332fe529577c08::t_833e90f45e90b4 1-279
+pi-0.84.2/packages/coding-agent/test/suite/regressions/3217-scoped-model-order.test.ts
+  s_332fe529577c08::t_a4143e687c1963 1-104
+pi-0.84.2/packages/coding-agent/test/suite/regressions/3302-find-path-glob.test.ts
+  s_332fe529577c08::t_d11fc20aad439a 1-72
+pi-0.84.2/packages/coding-agent/test/suite/regressions/3303-find-nested-gitignore.test.ts
+  s_332fe529577c08::t_c016215c0fd12b 1-83
+pi-0.84.2/packages/coding-agent/test/suite/regressions/3317-network-connection-lost-retry.test.ts
+  s_332fe529577c08::t_48322be63f2e7a 1-33
+pi-0.84.2/packages/coding-agent/test/suite/regressions/3592-no-builtin-tools-keeps-extension-tools.test.ts
+  s_332fe529577c08::t_c15d9a7282f174 1-119
+pi-0.84.2/packages/coding-agent/test/suite/regressions/3616-settings-inmemory-reload.test.ts
+  s_332fe529577c08::t_628259add52a4e 1-86
+pi-0.84.2/packages/coding-agent/test/suite/regressions/3686-session-name-event.test.ts
+  s_332fe529577c08::t_44db5dfb4aae63 1-61
+pi-0.84.2/packages/coding-agent/test/suite/regressions/3688-tree-cancel-compacting.test.ts
+  s_332fe529577c08::t_1fac790e8eccbf 1-36
+pi-0.84.2/packages/coding-agent/test/suite/regressions/3982-message-end-cost-override.test.ts
+  s_332fe529577c08::t_9af8eee993d3f1 1-56
+pi-0.84.2/packages/coding-agent/test/suite/regressions/4167-thinking-toggle-pending-tool-render.test.ts
+  s_332fe529577c08::t_529056cc2af789 1-182
+pi-0.84.2/packages/coding-agent/test/suite/regressions/5080-signal-shutdown-extension-cleanup.test.ts
+  s_332fe529577c08::t_dba813159caacd 1-185
+pi-0.84.2/packages/coding-agent/test/suite/regressions/5109-exclude-tools.test.ts
+  s_332fe529577c08::t_de2502ce654c2a 1-81
+pi-0.84.2/packages/coding-agent/test/suite/regressions/5208-late-bash-output.test.ts
+  s_332fe529577c08::t_7fe581c75c9053 1-29
+pi-0.84.2/packages/coding-agent/test/suite/regressions/5217-compaction-reason.test.ts
+  s_332fe529577c08::t_39a000746e65a5 1-95
+pi-0.84.2/packages/coding-agent/test/suite/regressions/5303-bash-output-truncation.test.ts
+  s_332fe529577c08::t_84a3c6aaee58d6 1-82
+pi-0.84.2/packages/coding-agent/test/suite/regressions/5433-extension-oauth-prompt-input.test.ts
+  s_332fe529577c08::t_75ad77f7a3fa67 1-119
+pi-0.84.2/packages/coding-agent/test/suite/regressions/5596-missing-theme-export.test.ts
+  s_332fe529577c08::t_bbf6e02faa85cf 1-90
+pi-0.84.2/packages/coding-agent/test/suite/regressions/5661-uppercase-header-values.test.ts
+  s_332fe529577c08::t_40a8ebff6dd238 1-91
+pi-0.84.2/packages/coding-agent/test/suite/regressions/5724-sigterm-signal-exit.test.ts
+  s_332fe529577c08::t_883e32c06bd44f 1-94
+pi-0.84.2/packages/coding-agent/test/suite/regressions/5868-rpc-unknown-command-id.test.ts
+  s_332fe529577c08::t_45ec3b5f09a7c8 1-113
+pi-0.84.2/packages/coding-agent/test/suite/regressions/5943-session-start-notify.test.ts
+  s_332fe529577c08::t_067bbe74ed9a16 1-519
+pi-0.84.2/packages/coding-agent/test/suite/regressions/5996-session-name-newlines.test.ts
+  s_332fe529577c08::t_d753cc4fe76095 1-40
+pi-0.84.2/packages/coding-agent/test/suite/regressions/5998-blocked-tool-terminate.test.ts
+  s_332fe529577c08::t_2d83058f1210a9 1-53
+pi-0.84.2/packages/coding-agent/test/suite/regressions/6019-explicit-provider-retry-message.test.ts
+  s_332fe529577c08::t_8c56eb55d0b0a1 1-31
+pi-0.84.2/packages/coding-agent/test/suite/regressions/6104-find-root-relativization.test.ts
+  s_332fe529577c08::t_a07c6f91db4fb6 1-91
+pi-0.84.2/packages/coding-agent/test/suite/regressions/6162-extension-active-tools-next-turn.test.ts
+  s_332fe529577c08::t_4ac5a726f3ef70 1-192
+pi-0.84.2/packages/coding-agent/test/suite/regressions/6260-inline-extension-naming.test.ts
+  s_332fe529577c08::t_1bc94e7279518a 1-119
+pi-0.84.2/packages/coding-agent/test/suite/regressions/6324-branch-summary-ambient-auth.test.ts
+  s_332fe529577c08::t_06054ea3e2be30 1-62
+pi-0.84.2/packages/coding-agent/test/suite/regressions/6363-agent-settled-event.test.ts
+  s_332fe529577c08::t_79d62735d40492 1-158
+pi-0.84.2/packages/coding-agent/test/suite/regressions/6647-compaction-retries-transient-stream-drop.test.ts
+  s_332fe529577c08::t_6d924abd88ffb9 1-192
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "20078fbd54e9c8fcbf13fe972b48e9c7c083be4c",
+  "prompts": {},
+  "sessions": {
+    "s_332fe529577c08": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a018be-fe0a-76e3-80b3-39e392a76775",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "paul.王群 <paul.wangqun@ksher.com>"
+    },
+    "s_d40cdab206ba5f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019fcb85-e584-7191-b51e-5395df4e1a34",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "paul.王群 <paul.wangqun@ksher.com>"
+    }
+  }
+}
