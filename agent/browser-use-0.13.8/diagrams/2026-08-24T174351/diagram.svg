@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1100" viewBox="0 0 1600 1100">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B1220"/>
+      <stop offset="100%" stop-color="#17213A"/>
+    </linearGradient>
+    <linearGradient id="agent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5B8CFF"/>
+      <stop offset="100%" stop-color="#7857D9"/>
+    </linearGradient>
+    <linearGradient id="browser" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#15B8A6"/>
+      <stop offset="100%" stop-color="#087F8C"/>
+    </linearGradient>
+    <linearGradient id="state" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFB44A"/>
+      <stop offset="100%" stop-color="#EA6C43"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="1600" height="1100" rx="34" fill="url(#bg)"/>
+  <circle cx="1460" cy="100" r="150" fill="#5B8CFF" opacity="0.08"/>
+  <circle cx="180" cy="1000" r="210" fill="#15B8A6" opacity="0.07"/>
+
+  <text x="80" y="88" fill="#F7FAFF" font-size="42" font-weight="700">browser-use 0.13.8：实现架构与控制闭环</text>
+  <text x="82" y="128" fill="#AFC0DD" font-size="21">核心不是“让模型直接操纵浏览器”，而是把推理、结构化动作、事件执行和可验证状态分层</text>
+
+  <rect x="70" y="180" width="440" height="650" rx="28" fill="#111A2C" stroke="#5B8CFF" stroke-width="3"/>
+  <circle cx="122" cy="230" r="22" fill="url(#agent)"/>
+  <path d="M112 232 L120 240 L134 219" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+  <text x="158" y="241" fill="#F7FAFF" font-size="30" font-weight="700">Agent 编排层</text>
+  <text x="100" y="282" fill="#91A9CE" font-size="18">browser_use/agent/service.py</text>
+
+  <rect x="100" y="320" width="380" height="116" rx="20" fill="url(#agent)" opacity="0.96"/>
+  <text x="126" y="360" fill="#FFFFFF" font-size="25" font-weight="700">Agent.run / step</text>
+  <text x="126" y="393" fill="#E9EEFF" font-size="18">预算、暂停、失败阈值、最终完成判定</text>
+
+  <rect x="100" y="465" width="380" height="128" rx="20" fill="#202C49" stroke="#7C9EFF" stroke-width="2"/>
+  <text x="126" y="505" fill="#F7FAFF" font-size="23" font-weight="700">MessageManager</text>
+  <text x="126" y="538" fill="#C4D2EB" font-size="18">任务 / 历史 / DOM / 截图 / 文件 / 计划</text>
+  <text x="126" y="568" fill="#91A9CE" font-size="17">压缩旧历史，保持可缓存前缀</text>
+
+  <rect x="100" y="622" width="380" height="168" rx="20" fill="#202C49" stroke="#7C9EFF" stroke-width="2"/>
+  <text x="126" y="662" fill="#F7FAFF" font-size="23" font-weight="700">LLM 适配器</text>
+  <text x="126" y="697" fill="#C4D2EB" font-size="18">Pydantic AgentOutput → JSON Schema</text>
+  <text x="126" y="728" fill="#C4D2EB" font-size="17">OpenAI strict / Gemini schema</text>
+  <text x="126" y="759" fill="#91A9CE" font-size="16">DeepSeek tool / 模型专用 Prompt 与回退</text>
+
+  <rect x="580" y="180" width="430" height="650" rx="28" fill="#111A2C" stroke="#B08CFF" stroke-width="3"/>
+  <circle cx="632" cy="230" r="22" fill="#9C6CFF"/>
+  <path d="M622 220 L642 240 M642 220 L622 240" stroke="#FFFFFF" stroke-width="4"/>
+  <text x="670" y="241" fill="#F7FAFF" font-size="30" font-weight="700">动作与事件控制面</text>
+  <text x="610" y="282" fill="#91A9CE" font-size="18">Schema 管意图，事件层管执行</text>
+
+  <rect x="610" y="320" width="370" height="112" rx="56" fill="#302454" stroke="#B08CFF" stroke-width="2"/>
+  <text x="659" y="363" fill="#FFFFFF" font-size="24" font-weight="700">AgentOutput.action[]</text>
+  <text x="671" y="396" fill="#D9CFFF" font-size="18">每步最多 N 个、顺序执行</text>
+
+  <polyline points="795,432 795,462" fill="none" stroke="#B08CFF" stroke-width="5"/>
+  <polygon points="795,480 785,462 805,462" fill="#B08CFF"/>
+
+  <rect x="610" y="482" width="370" height="128" rx="22" fill="#241E3B" stroke="#B08CFF" stroke-width="2"/>
+  <text x="640" y="523" fill="#F7FAFF" font-size="24" font-weight="700">Tools + Registry</text>
+  <text x="640" y="557" fill="#D9CFFF" font-size="18">动态动作 Union、参数校验、域名过滤</text>
+  <text x="640" y="587" fill="#AFA3D2" font-size="17">秘密替换、特殊上下文注入</text>
+
+  <polyline points="795,610 795,642" fill="none" stroke="#B08CFF" stroke-width="5"/>
+  <polygon points="795,660 785,642 805,642" fill="#B08CFF"/>
+
+  <rect x="610" y="662" width="370" height="128" rx="22" fill="#241E3B" stroke="#B08CFF" stroke-width="2"/>
+  <text x="640" y="704" fill="#F7FAFF" font-size="24" font-weight="700">EventBus + Watchdogs</text>
+  <text x="640" y="738" fill="#D9CFFF" font-size="18">导航、点击、下载、安全、弹窗、存储</text>
+  <text x="640" y="768" fill="#AFA3D2" font-size="17">事件超时与副作用模块化</text>
+
+  <rect x="1080" y="180" width="450" height="650" rx="28" fill="#111A2C" stroke="#15B8A6" stroke-width="3"/>
+  <circle cx="1132" cy="230" r="22" fill="url(#browser)"/>
+  <path d="M1120 222 H1144 V238 H1120 Z M1124 226 H1140" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+  <text x="1168" y="241" fill="#F7FAFF" font-size="30" font-weight="700">浏览器执行与感知</text>
+  <text x="1110" y="282" fill="#91A9CE" font-size="17">SessionManager 维护 Target / Session 真相</text>
+
+  <rect x="1110" y="320" width="390" height="116" rx="20" fill="url(#browser)"/>
+  <text x="1138" y="360" fill="#FFFFFF" font-size="24" font-weight="700">BrowserSession</text>
+  <text x="1138" y="394" fill="#E2FFF8" font-size="18">本地 / 远程 CDP / Browser Use Cloud</text>
+
+  <rect x="1110" y="465" width="390" height="116" rx="20" fill="#173A42" stroke="#30CEBA" stroke-width="2"/>
+  <text x="1138" y="505" fill="#F7FAFF" font-size="23" font-weight="700">SessionManager + cdp-use</text>
+  <text x="1138" y="538" fill="#C5F3EA" font-size="18">Target / CDP Session / 焦点 / 重连</text>
+
+  <rect x="1110" y="610" width="390" height="180" rx="20" fill="#173A42" stroke="#30CEBA" stroke-width="2"/>
+  <text x="1138" y="650" fill="#F7FAFF" font-size="23" font-weight="700">DOM 感知管线</text>
+  <text x="1138" y="684" fill="#C5F3EA" font-size="18">DOMSnapshot + DOM + AX + 几何</text>
+  <text x="1138" y="715" fill="#C5F3EA" font-size="17">paint order / iframe / shadow DOM</text>
+  <text x="1138" y="746" fill="#C5F3EA" font-size="18">稳定 selector index → backendNodeId</text>
+  <text x="1138" y="774" fill="#84CBBE" font-size="17">截图并行捕获，失败时拒绝陈旧 selector</text>
+
+  <polyline points="510,382 555,382 555,375 580,375" fill="none" stroke="#7C9EFF" stroke-width="5"/>
+  <polygon points="580,375 561,365 561,385" fill="#7C9EFF"/>
+  <polyline points="1010,725 1045,725 1045,523 1080,523" fill="none" stroke="#30CEBA" stroke-width="5"/>
+  <polygon points="1080,523 1061,513 1061,533" fill="#30CEBA"/>
+  <polyline points="1305,790 1305,870 290,870 290,830" fill="none" stroke="#FFB44A" stroke-width="5"/>
+  <polygon points="290,830 280,849 300,849" fill="#FFB44A"/>
+  <text x="678" y="858" fill="#FFCC83" font-size="18">BrowserStateSummary：URL、tabs、DOM 索引、截图、网络与页面统计 → 下一轮上下文</text>
+
+  <rect x="70" y="920" width="1460" height="116" rx="28" fill="#171D2B" stroke="#46536D" stroke-width="2"/>
+  <rect x="94" y="944" width="330" height="68" rx="18" fill="url(#state)"/>
+  <text x="120" y="976" fill="#FFFFFF" font-size="21" font-weight="700">状态与记忆</text>
+  <text x="120" y="1003" fill="#FFF0DB" font-size="16">历史、压缩摘要、计划、文件状态</text>
+  <rect x="452" y="944" width="310" height="68" rx="18" fill="#273148"/>
+  <text x="478" y="976" fill="#F7FAFF" font-size="21" font-weight="700">安全边界</text>
+  <text x="478" y="1003" fill="#C4D2EB" font-size="16">域名/IP、秘密、路径、重定向</text>
+  <rect x="790" y="944" width="330" height="68" rx="18" fill="#273148"/>
+  <text x="816" y="976" fill="#F7FAFF" font-size="21" font-weight="700">可靠性</text>
+  <text x="816" y="1003" fill="#C4D2EB" font-size="16">超时、重试、回退、循环检测</text>
+  <rect x="1148" y="944" width="354" height="68" rx="18" fill="#273148"/>
+  <text x="1174" y="976" fill="#F7FAFF" font-size="21" font-weight="700">可观测性</text>
+  <text x="1174" y="1003" fill="#C4D2EB" font-size="16">事件、步骤、截图、Token、匿名遥测</text>
+</svg>

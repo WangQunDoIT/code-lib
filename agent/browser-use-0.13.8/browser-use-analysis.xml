@@ -1,0 +1,436 @@
+<h1>源码结论总览</h1>
+<callout emoji="💡" background-color="light-blue" border-color="blue"><p><b>一句话结论：</b>browser-use 0.13.8 是一个面向浏览器任务的自研 Agent Runtime。它不依赖 LangGraph，也不让大模型直接持有浏览器句柄，而是把系统拆成“LLM 结构化决策、工具注册与校验、事件驱动的浏览器副作用、CDP 状态感知、历史与文件状态”五部分，用每步重新感知和显式 done 动作形成闭环。</p></callout>
+<p>本分析基于仓库 <b>agent/browser-use-0.13.8</b> 的实际源码，版本来自 <b>pyproject.toml:1-6</b>。核心主线是 Python 实现；可选的 <b>browser-use-core==0.13.3</b> 只服务于 beta 路径中的打包二进制与终端能力，不是经典 Agent 循环的必需内核。</p>
+<table>
+  <thead><tr><th><p>问题</p></th><th><p>源码结论</p></th></tr></thead>
+  <tbody>
+    <tr><td><p>它是 LangChain / LangGraph Agent 吗？</p></td><td><p>不是。核心依赖没有 LangChain 或 LangGraph；仅 examples 可选依赖中出现 langchain-openai。LLM 消息与适配器是项目自建抽象。</p></td></tr>
+    <tr><td><p>Agent 内核是什么？</p></td><td><p>一个有状态的异步 while loop：准备上下文、请求结构化 AgentOutput、顺序执行动作、后处理、写历史、判断是否 done。</p></td></tr>
+    <tr><td><p>浏览器如何被控制？</p></td><td><p>BrowserSession 管生命周期，SessionManager 管 Target/CDP Session 映射，Tools 将动作转换为 bubus 事件，由 Watchdog 通过 CDP 执行。</p></td></tr>
+    <tr><td><p>模型看见什么？</p></td><td><p>任务、压缩后的历史、计划、文件摘要、当前 URL/tabs、精简 DOM、可交互元素索引、可选截图与一次性读取结果。</p></td></tr>
+    <tr><td><p>如何结束？</p></td><td><p>主要靠模型显式调用 done，最后一个 ActionResult.is_done 为真即结束；另有停止标志、失败阈值、步数耗尽和外部中断。</p></td></tr>
+    <tr><td><p>Judge 决定是否结束吗？</p></td><td><p>不决定。Judge 在 done 之后评估轨迹并附加 judgement，不会覆盖模型自己提交的 done.success。</p></td></tr>
+    <tr><td><p>有没有长期记忆？</p></td><td><p>没有内建向量库或跨任务自动召回。所谓 memory 主要是步级文本摘要、压缩上下文、历史 JSON、文件状态与浏览器 storage state。</p></td></tr>
+  </tbody>
+</table>
+
+<h1>架构全景</h1>
+<h2>Agent 编排层</h2>
+<p><b>browser_use/agent/service.py:133-650</b> 的 Agent 是总编排器。它接收任务、LLM、BrowserSession、Tools、输出 Schema、敏感数据、初始动作、文件路径、规划参数、失败上限、超时和 Judge 等配置，并持有 AgentState、MessageManager、TokenCost、历史和截图服务。</p>
+<p>Agent 自己不实现具体点击算法，也不直接拼某一家模型的 HTTP 请求。它负责确定每一步需要什么上下文、选择哪个动态输出模型、何时调用工具、何时重试、何时强制只允许 done，以及何时把状态写回历史。</p>
+
+<h2>消息与结构化决策层</h2>
+<p><b>browser_use/agent/message_manager/service.py:104-600</b> 将系统提示、用户任务、历史、文件系统、计划、敏感数据占位符、页面状态和截图组织成模型输入。<b>browser_use/agent/views.py:388-486</b> 定义 AgentOutput，并根据 Tools 注册表动态生成 action 联合类型。</p>
+<p>这层的设计目的，是把“自然语言推理”收敛为可校验的数据结构。LLM 的输出不能是任意脚本，而必须满足当前页面可用动作的 Pydantic Schema。</p>
+
+<h2>动作与事件控制面</h2>
+<p><b>browser_use/tools/registry/service.py</b> 维护动作注册表，负责函数签名归一化、Pydantic 参数模型生成、页面域名过滤、敏感数据替换和运行期上下文注入。<b>browser_use/tools/service.py</b> 提供默认动作，并把动作执行交给注册表。</p>
+<p>动作处理器通常不直接承担所有浏览器副作用，而是分发 NavigateToUrlEvent、ClickElementEvent、TypeTextEvent、ScrollEvent 等事件。事件由 Watchdog 消费。因而，工具 Schema 是“模型的控制面”，Watchdog 是“浏览器副作用的执行面”。</p>
+
+<h2>浏览器运行时</h2>
+<p><b>browser_use/browser/session.py:134-900</b> 的 BrowserSession 明确声明两层架构：上层事件接口供 Agent/Tools 使用，下层直接 CDP 调用完成具体操作。它支持本地启动、连接远程 CDP，以及创建 Browser Use Cloud 浏览器。</p>
+<p><b>browser_use/browser/session_manager.py:19-150</b> 把自己定义为 Target 和 CDP Session 的“单一真相源”。它监听 Target attached/detached 事件，维护 target、session、target-to-session、session-to-target 映射，并负责恢复 Agent 当前聚焦页面。</p>
+
+<h2>感知层</h2>
+<p><b>browser_use/dom/service.py</b> 同时采集 DOMSnapshot、完整 DOM、Accessibility Tree、布局几何和设备像素比，再合并成 EnhancedDOMTreeNode。<b>browser_use/dom/serializer/serializer.py</b> 过滤不可见、被遮挡或无意义的结构，为可交互节点分配索引，形成给模型阅读的精简树以及给工具使用的 selector_map。</p>
+
+<h1>从收到任务到开始运行</h1>
+<h2>初始化阶段</h2>
+<ol>
+  <li>解析 Agent 配置，创建或复用 BrowserSession 和 Tools。</li>
+  <li>若未提供 LLM，读取默认配置；仍没有时使用 ChatBrowserUse。</li>
+  <li>若模型 provider 为 browser-use，自动开启 flash_mode，并关闭规划字段，因为 flash 输出结构不包含 plan。</li>
+  <li>根据 output_model_schema 重新注册 done 动作。最终结构化输出和逐页 extraction_schema 被刻意分开，避免用“最终答案 Schema”误约束单页抽取。</li>
+  <li>创建 AgentState、MessageManager、文件系统与截图目录，动态生成常规 AgentOutput 和只含 done 的 DoneAgentOutput。</li>
+  <li>从任务文本中提取唯一 URL；若没有 initial_actions，则自动添加 navigate 初始动作。</li>
+  <li>针对模型能力调整视觉、截图尺寸、超时、坐标点击和 Prompt 模板。</li>
+</ol>
+<p>初始化的关键源码位于 <b>browser_use/agent/service.py:133-510</b>。文件系统默认位于系统临时目录下的独立 Agent 目录，并在其内部使用 browseruse_agent_data 子目录。</p>
+
+<h2>运行前的资源准备</h2>
+<p><b>Agent.run</b> 先安装信号处理器，发送任务创建事件，启动浏览器，动态注册 Skills，执行 initial_actions，然后进入主循环。BrowserSession.start 会先挂载全部 Watchdog，再决定是创建云浏览器、启动本地 Chromium，还是连接已有 cdp_url。</p>
+<p>浏览器连接不是“拿到 WebSocket 就结束”。它还会启动 SessionManager 监听、配置 Target.setAutoAttach(flatten=true)、发现页面、建立焦点、恢复存储状态、配置代理认证，并为 WebSocket 异常准备重连。</p>
+
+<h1>Agent 单步循环与退出条件</h1>
+<h2>run 主循环</h2>
+<p><b>browser_use/agent/service.py:2506-2695</b> 的 run 默认 max_steps=500，并使用 <b>while self.state.n_steps &lt;= max_steps</b> 运行。每轮先处理 pause，再检查连续失败、stopped 标志和外部回调，随后构造 AgentStepInfo 并执行 _execute_step。</p>
+<p>需要注意，业务意义上的“最后一步”由 AgentStepInfo.is_last_step 判断，即 step_number &gt;= max_steps - 1。最后一步的上下文会被改成只允许 done。while 条件本身与这个判断并不完全同义；真正的行为约束依赖 _force_done_after_last_step，而不是只靠循环边界。</p>
+
+<h2>step 的五个阶段</h2>
+<ol>
+  <li><b>准备上下文：</b>_prepare_context 获取 BrowserStateSummary、处理下载、刷新当前页面可用动作、准备历史、压缩旧内容、构造状态消息，并注入规划、预算、循环和最终步提醒。</li>
+  <li><b>调用模型：</b>_get_next_action 读取 MessageManager 输入，在 llm_timeout 内调用 LLM，得到通过 AgentOutput 校验的结构化结果。</li>
+  <li><b>执行动作：</b>_execute_actions 调用 multi_act，对 action[] 逐个执行。</li>
+  <li><b>后处理：</b>_post_process 更新下载、计划、循环检测和连续失败计数。</li>
+  <li><b>收尾：</b>_finalize 写入 AgentHistory、保存文件状态、发步骤事件并增加 n_steps。</li>
+</ol>
+<p>源码入口为 <b>browser_use/agent/service.py:1029-1395</b>。每个 step 外层还有 step_timeout；超时会生成 ActionResult.error 并推进步骤，防止同一步永久卡住。</p>
+
+<h2>模型何时认为任务完成</h2>
+<p>完成状态不是通过“没有更多动作”自动推断，而是由 done 动作生成 <b>ActionResult(is_done=True, success=...)</b>。<b>AgentHistoryList.is_done()</b> 只查看最后一个历史项的最后一个 result；因此控制流的核心判断是最后一个动作结果是否显式 is_done。</p>
+<p>done 有普通文本和结构化输出两种注册方式。普通 done 返回 text、success、files_to_display；结构化 done 返回用户 Pydantic 数据，并可附加已下载文件。系统强制 done 只能作为单独一个动作，不能与其他动作混排。</p>
+
+<h2>全部退出路径</h2>
+<ul>
+  <li><b>显式完成：</b>最后一个 ActionResult.is_done 为真。</li>
+  <li><b>程序停止：</b>state.stopped 被设置，或用户/外部回调要求停止。</li>
+  <li><b>连续失败：</b>达到 max_failures；若 final_response_after_failure=true，会额外给一次只允许 done 的总结机会。</li>
+  <li><b>步数耗尽：</b>未完成且循环走完，历史中追加“Failed to complete task in maximum steps”。</li>
+  <li><b>外部中断：</b>SIGINT、KeyboardInterrupt 或浏览器真正关闭。</li>
+</ul>
+<callout emoji="⚠️" background-color="light-yellow" border-color="orange"><p><b>Judge 不是控制状态机：</b>use_judge=true 时，Agent 在识别到 done 后才调用 Judge。Judge 的 verdict、failure_reason、impossible_task、reached_captcha 会附加到结果中，但源码明确不覆盖 done.success。换言之，Agent 是否结束信任 done；Judge 用于评价、日志和遥测。</p></callout>
+
+<h1>结构化输出与 JSON 正确性</h1>
+<h2>AgentOutput 的结构</h2>
+<p><b>browser_use/agent/views.py:388-486</b> 使用 Pydantic v2 定义 AgentOutput，extra='forbid'，常规模式包含 thinking、evaluation_previous_goal、memory、next_goal、current_plan_item、plan_update 和 action。action 至少一个元素，并受 max_actions_per_step 截断。</p>
+<p>项目还生成两个简化变体：no-thinking 移除 thinking；flash mode 进一步移除 evaluation、next_goal 和 plan 字段，只要求 memory 与 action。这不是简单 Prompt 建议，而是输出 Schema 的结构性差异。</p>
+
+<h2>动态动作 Union</h2>
+<p>Registry 会把每个已注册动作转换为“只有一个动作字段”的 Pydantic 模型，再用 RootModel + Union 组合为 ActionModel。当前页面若存在域名限定动作，Agent 每一步都会重新根据 page_url 生成 ActionModel，并更新 AgentOutput。因此，模型看到的动作集合可以随网站变化。</p>
+<p>ActionModel 使用 extra='forbid'；动作参数在真正执行前还会再次实例化 param_model。也就是说，JSON 经过“模型 API 的结构化输出约束”和“本地 Pydantic 二次验证”两道关。</p>
+
+<h2>SchemaOptimizer 做了什么</h2>
+<p><b>browser_use/llm/schema.py:10-217</b> 的 SchemaOptimizer 不是普通 model_json_schema 透传，而是：</p>
+<ul>
+  <li>把 $defs / $ref 全部内联，减少供应商不支持引用结构的概率。</li>
+  <li>保留字段描述、anyOf 动作联合、长度和数值约束。</li>
+  <li>对所有 object 添加 additionalProperties=false。</li>
+  <li>为 OpenAI strict 模式把 object 的全部 properties 写入 required。</li>
+  <li>允许按供应商兼容性递归移除 minItems 和 default。</li>
+</ul>
+<p>这一实现显著提升了“语法正确且字段可解析”的概率，但并不保证“业务语义正确”。例如，模型可能生成合法 click(index=27)，但 27 并不是用户想要的按钮；这需要 DOM 状态、截图和后续结果验证来纠正。</p>
+
+<h2>不同模型供应商的 JSON 路径</h2>
+<table>
+  <thead><tr><th><p>适配器</p></th><th><p>结构化输出策略</p></th><th><p>主要保护</p></th></tr></thead>
+  <tbody>
+    <tr><td><p>OpenAI</p></td><td><p>response_format=json_schema，strict=true</p></td><td><p>扁平 Schema、所有对象禁止额外字段、截断单独报 ModelOutputTruncatedError，最后 model_validate_json。</p></td></tr>
+    <tr><td><p>Google Gemini</p></td><td><p>response_mime_type=application/json + response_schema；不支持时退化为 Prompt JSON</p></td><td><p>Gemini 专用 Schema 清理、$ref 展开、代码围栏剥离、json.loads 后 Pydantic 校验。</p></td></tr>
+    <tr><td><p>DeepSeek</p></td><td><p>优先把 output_format 注册为函数并强制 tool_choice；另有 json_object 路径</p></td><td><p>函数参数 json.loads、SchemaOptimizer、Pydantic model_validate；视觉被 Agent 层关闭。</p></td></tr>
+    <tr><td><p>Anthropic / Bedrock</p></td><td><p>通常以工具输入承载结构化结果</p></td><td><p>解析 tool input，兼容个别字段被字符串化的情况，再做 Pydantic 校验。</p></td></tr>
+    <tr><td><p>Cerebras 等兼容性较弱路径</p></td><td><p>将完整 Schema 放入 Prompt，随后从文本中提取 JSON</p></td><td><p>正则提取对象与 model_validate_json；可靠性低于原生 strict schema。</p></td></tr>
+  </tbody>
+</table>
+
+<h2>空动作与坏 JSON 如何恢复</h2>
+<p>LLM 返回空 action 时，Agent 不会直接执行空步骤。它会添加澄清消息重试一次；若仍为空，则构造安全的 done(success=false)。解析错误、tool_use_failed、截断、限流或供应商错误进入统一错误处理；配置 fallback_llm 时，可切换到备用模型继续后续步骤。</p>
+<p><b>最终输出 Schema</b> 和 <b>页面抽取 Schema</b> 是两条独立通道。output_model_schema 只改变 done 的 data 结构；extraction_schema 只交给 extract 动作。这种分离避免“最终报告字段”污染“单页抽取字段”，是 0.13.8 中非常重要的正确性设计。</p>
+
+<h1>BrowserSession 与 CDP 会话管理</h1>
+<h2>三种浏览器来源</h2>
+<ul>
+  <li><b>本地：</b>没有 cdp_url 且未启用 cloud 时，LocalBrowserWatchdog 启动 Chromium，并把下载、Profile、代理、扩展和安全参数转成启动配置。</li>
+  <li><b>远程：</b>传入 HTTP/WS cdp_url。HTTP URL 会先请求 /json/version 获取 webSocketDebuggerUrl。</li>
+  <li><b>Browser Use Cloud：</b>use_cloud 或 cloud_browser_params 创建云浏览器，再连接返回的 CDP 地址。它解决浏览器托管，不等同于把整个 Python Agent 循环托管到云端。</li>
+</ul>
+
+<h2>SessionManager 为什么是关键</h2>
+<p>一个现代页面可能同时包含主页面、iframe、worker、service worker 和弹窗，每个 Target 还有自己的 CDP Session。SessionManager 集中维护这些映射，并通过 Target.attachedToTarget / detachedFromTarget 更新状态。Agent 聚焦只能指向 page Target，不能误把 iframe 或 worker 当作当前页面。</p>
+<p>cdp-use 的事件注册表对每个 CDP 方法只有一个槽位，所以 0.13.8 避免为每个 Session 重复注册同名回调，而是建立全局生命周期处理器，再按 session_id 路由。这解释了 SessionManager 看起来比普通 CDP 封装复杂很多的原因。</p>
+
+<h2>stop、kill 与 keep_alive</h2>
+<p>BrowserSession.stop 是优雅停止：保存 storage state、通知 Watchdog、停止事件总线、清空本地缓存，但不强杀浏览器进程；kill 发送 force=true 并重置全部状态。Agent.close 还会根据 keep_alive 决定是否关闭共享浏览器。共享 BrowserSession 可以让多个任务复用登录态，但也意味着权限和 Cookie 会被继承。</p>
+
+<h2>状态超时的 fail-closed 处理</h2>
+<p><b>browser_use/browser/session.py:1587-1640</b> 获取浏览器状态若超时，会返回带 state_error 的最小 BrowserStateSummary，并把 selector_map 清空。这样模型仍可以接到一次 LLM 调用并决定等待或报告错误，但不能用上一轮索引点击已经过时的元素。这是防止陈旧 DOM 误操作的重要安全属性。</p>
+
+<h1>事件总线与 Watchdog</h1>
+<p>bubus EventBus 提供异步事件、等待结果和 event_timeout。BrowserSession 启动时挂载不同 Watchdog，把横切逻辑从主 Session 中拆开。</p>
+<table>
+  <thead><tr><th><p>Watchdog</p></th><th><p>职责</p></th></tr></thead>
+  <tbody>
+    <tr><td><p>DefaultActionWatchdog</p></td><td><p>导航、点击、坐标点击、输入、滚动、按键、上传等默认副作用；包含遮挡检查、文件输入识别和多种 CDP 回退。</p></td></tr>
+    <tr><td><p>DOMWatchdog</p></td><td><p>构建 DOM 状态、并行截图、页面统计、网络请求和分页按钮检测。</p></td></tr>
+    <tr><td><p>SecurityWatchdog</p></td><td><p>导航前检查 URL，导航完成后检查重定向，新标签创建后再次检查。</p></td></tr>
+    <tr><td><p>DownloadsWatchdog</p></td><td><p>跟踪下载事件、完成状态与文件路径。</p></td></tr>
+    <tr><td><p>StorageStateWatchdog</p></td><td><p>恢复和保存 Cookie、localStorage 等状态。</p></td></tr>
+    <tr><td><p>PopupsWatchdog</p></td><td><p>自动关闭 JavaScript 对话框，并把消息写入下一轮状态。</p></td></tr>
+    <tr><td><p>PermissionsWatchdog</p></td><td><p>应用浏览器权限配置。</p></td></tr>
+    <tr><td><p>ScreenshotWatchdog</p></td><td><p>通过 Page.captureScreenshot 提供截图。</p></td></tr>
+    <tr><td><p>Recording / HAR Watchdog</p></td><td><p>按配置录制视频和 HAR，属于可观测性与复现能力。</p></td></tr>
+    <tr><td><p>CaptchaWatchdog</p></td><td><p>在云能力可用时等待验证码处理结果。</p></td></tr>
+  </tbody>
+</table>
+<p>事件类型自己声明 event_timeout，例如 BrowserStateRequestEvent 30 秒、ClickElementEvent 15 秒、TypeTextEvent 60 秒、NavigateToUrlEvent 30 秒。Tools.act 外层还设置默认 180 秒的动作级 wall-clock 上限，因此可靠性不是单一超时，而是“动作、事件、CDP 请求、Step、LLM”多层超时。</p>
+
+<h1>DOM 感知管线</h1>
+<h2>并行采集四类事实</h2>
+<p><b>browser_use/dom/service.py:350-760</b> 在一次页面感知中并行发起：</p>
+<ul>
+  <li><b>DOMSnapshot.captureSnapshot：</b>得到计算样式、布局矩形和 paint order。</li>
+  <li><b>DOM.getDocument(depth=-1, pierce=true)：</b>得到完整 DOM，并穿透开放 Shadow DOM。</li>
+  <li><b>Accessibility.getFullAXTree：</b>为主 frame 和子 frame 获取可访问性 role/name。</li>
+  <li><b>Viewport / device pixel ratio：</b>用于几何、截图和坐标转换。</li>
+</ul>
+<p>Snapshot 和 DOM 是必需数据；AX 子树失败时降级为空 AX，而不是丢掉已经可用的 DOM。首轮并行请求预算 10 秒，未完成的任务会取消并短重试。iframe 数量和深度可配置，默认有上限，防止广告页或嵌套页面导致状态爆炸。</p>
+
+<h2>为什么同时需要 DOM、AX、几何与事件监听器</h2>
+<p>单纯 DOM 无法可靠判断元素是否可见、是否被遮挡、是否真能点击，也经常缺少对用户有意义的名称。AX 提供语义角色，Snapshot 提供几何和绘制顺序，DOM 提供属性和层级。项目还会在 DOM 不超过 10,000 个元素时，使用 DevTools 的 getEventListeners 探测 click/mousedown/pointer 监听器，并分批 describeNode，识别由 JavaScript 赋予交互性但没有原生标签语义的节点。</p>
+
+<h2>Enhanced DOM 的合并</h2>
+<p>DomService 以 backendNodeId 为主线，把 DOM 节点、Snapshot 节点、AX 节点、监听器、Shadow Root、iframe 偏移和可见性合并为 EnhancedDOMTreeNode。跨域 iframe 不能从父页面直接读取时，会寻找对应 Target，并递归构建子页面树，同时限制访问深度与总量。</p>
+
+<h2>精简与可交互索引</h2>
+<p>DOMTreeSerializer 会删除无意义父节点、应用 paint-order 和 bounding-box 过滤、保留必要文本，识别 input/button/link/role/listener/scroll container 等交互节点。给模型的表达类似 <b>[index]&lt;button ... /&gt;</b>；只有带数字索引的节点才可被 click/input 直接使用。</p>
+<p>0.13.8 的 selector index 优先复用 CDP backendNodeId。若不同节点发生 ID 冲突，则从已保留 backend ID 之外分配 synthetic index。序列化器还比较上一轮 session_id + backend_node_id，把新出现的节点标为星号。这样模型能识别输入后刚弹出的联想项，同时工具可以把索引稳定映射回真实 CDP 节点。</p>
+
+<h2>截图不是唯一真相，也不是总会发送</h2>
+<p>Agent 每一步都请求截图，以便云同步、调试和历史记录；但是否发送给 LLM 由 use_vision 决定。true 表示总发送，false 表示不发送，auto 只在 screenshot 动作明确请求后发送。新标签页的占位截图会被过滤。Claude Sonnet 默认把截图缩放到 1400×850，坐标点击时再映射回原视口。</p>
+
+<h1>Tools、Registry 与动作执行</h1>
+<h2>动作如何注册</h2>
+<p>Registry.action 装饰器读取函数签名，若没有显式 param_model，则用 Pydantic create_model 生成参数模型；若有显式模型，则把它作为第一个 params 参数。所有动作函数最终被归一化为 keyword-only 包装器。</p>
+<p>Registry 识别 browser_session、cdp_client、page_url、page_extraction_llm、file_system、available_file_paths、extraction_schema 等特殊参数。它们不进入给模型的 JSON Schema，而在执行时由系统注入。这样自定义工具既能获得运行时能力，又不会要求模型伪造系统对象。</p>
+
+<h2>页面域名过滤</h2>
+<p>自定义动作可声明 domains。系统提示只包含无域名限制的通用动作；每一步又根据当前 page_url 添加命中的页面专属动作。空 URL 对受限动作 fail closed，不会误把所有受限动作暴露给模型。</p>
+
+<h2>multi_act 是“顺序批处理”，不是并行工具调用</h2>
+<p><b>browser_use/agent/service.py:2733-2860</b> 会按 action[] 顺序逐个 await，并在动作间等待 wait_between_actions。批处理减少 LLM 往返，但保留确定性。</p>
+<p>为防止第一项动作改变页面后继续点击旧索引，它有两层中止保护：</p>
+<ol>
+  <li><b>静态保护：</b>navigate、search、go_back、switch 等动作注册时设置 terminates_sequence=true，执行后直接丢弃剩余动作。</li>
+  <li><b>运行期保护：</b>每个动作前后比较 URL 和 agent_focus_target_id；只要变化，就停止剩余队列。</li>
+</ol>
+<p>任何 ActionResult.error、is_done 或异常都会停止当前队列。异常发生前已成功的结果仍被保留，下一轮模型可以知道哪一部分已经执行。</p>
+
+<h2>默认工具能力</h2>
+<ul>
+  <li>导航、搜索、后退、标签切换与关闭。</li>
+  <li>按索引点击、按坐标点击、输入、上传、按键、滚动与等待。</li>
+  <li>extract 进行整页语义抽取；search_page 低成本查文本；find_elements 用 CSS 观察结构。</li>
+  <li>evaluate 在浏览器页面上下文执行 JavaScript；它没有 Node.js 的 fs/require/process，但可以改变当前页面 DOM。</li>
+  <li>读写 md/txt/json/jsonl/csv/pdf/docx/html/xml，维护 todo.md，显示结果附件。</li>
+  <li>截图、读取 PDF、下拉框操作以及结构化 done。</li>
+</ul>
+
+<h2>点击为什么相对稳健</h2>
+<p>索引点击先从当前 selector_map 找 EnhancedDOMTreeNode，再通过事件交给 DefaultActionWatchdog。底层会尝试 DOM.getContentQuads、DOM.getBoxModel 和 JavaScript getBoundingClientRect 等几何来源，检查元素是否在视口与是否被遮挡，必要时滚动，并处理 checkbox/radio、select、file input、打印按钮等特殊控件。</p>
+
+<h1>记忆、状态与持久化</h1>
+<callout emoji="🧠" background-color="light-purple" border-color="purple"><p><b>最重要的概念澄清：</b>browser-use 的 memory 不是一个独立的长期记忆服务。它没有内建向量数据库、Embedding 检索、Memory Bank 或跨用户知识库。这里的“记忆”主要服务于当前运行的上下文压缩和状态恢复。</p></callout>
+<table>
+  <thead><tr><th><p>状态类型</p></th><th><p>载体</p></th><th><p>生命周期</p></th></tr></thead>
+  <tbody>
+    <tr><td><p>当前步骤状态</p></td><td><p>AgentState.last_model_output、last_result、n_steps、failures、plan、loop_detector</p></td><td><p>当前 Agent 实例；可通过 injected_agent_state 恢复。</p></td></tr>
+    <tr><td><p>模型自述记忆</p></td><td><p>AgentOutput.current_state.memory</p></td><td><p>写入 agent_history_items，后续步骤继续看到。</p></td></tr>
+    <tr><td><p>动作长期摘要</p></td><td><p>ActionResult.long_term_memory</p></td><td><p>进入历史描述；比完整 extracted_content 更短。</p></td></tr>
+    <tr><td><p>一次性读取状态</p></td><td><p>read_state_description / read_state_images</p></td><td><p>只在下一次模型调用出现，避免大块网页或文件内容永久污染上下文。</p></td></tr>
+    <tr><td><p>压缩记忆</p></td><td><p>MessageManagerState.compacted_memory</p></td><td><p>当前运行的旧历史摘要，持续滚动更新。</p></td></tr>
+    <tr><td><p>历史记录</p></td><td><p>AgentHistoryList</p></td><td><p>可保存为 JSON，包含动作、结果、页面、截图路径和步骤元数据。</p></td></tr>
+    <tr><td><p>文件状态</p></td><td><p>FileSystemState</p></td><td><p>每步保存，含文件内容、类型、base_dir 和抽取计数。</p></td></tr>
+    <tr><td><p>浏览器身份状态</p></td><td><p>storage_state / user_data_dir</p></td><td><p>可跨运行保留 Cookie、localStorage 等；不等同于语义记忆。</p></td></tr>
+  </tbody>
+</table>
+
+<h2>历史如何进入 Prompt</h2>
+<p>MessageManager 不把所有原始 LLM 消息无限追加。它维护 agent_history_items，每项主要记录 step_number、evaluation_previous_goal、memory、next_goal、action_results。构造下一轮输入时，任务始终保留，历史被序列化为带 step 标签的文本块。</p>
+<p>ActionResult.extracted_content 可以选择只显示一次；long_term_memory 会保留。错误超过 200 字符时只保留开头和结尾；read_state 与 action_results 各有 60,000 字符上限。max_history_items 还可以保留首项和最近 N 项，中间显示省略数量。</p>
+
+<h2>消息压缩</h2>
+<p><b>browser_use/agent/message_manager/service.py:216-303</b> 的压缩默认开启。触发需要同时满足“距离上次压缩达到 compact_every_n_steps（默认 25）”和“历史达到 trigger_char_count（默认 40,000，约 10k token）”。</p>
+<p>压缩 LLM 接收之前的 compacted_memory、全部 history，以及可选 read_state，并被要求只把有明确成功证据的步骤标为完成。默认摘要上限 6,000 字符，压缩后保留首个历史项和最近 6 项。</p>
+<p>压缩结果在下一轮以 &lt;compacted_memory&gt; 注入，并明确标为“未经验证的上下文，除非本次会话再次确认，否则不要在 done 中声称已完成”。这是为降低摘要幻觉对最终成功声明的影响。</p>
+
+<h2>历史重放不等于断点续跑</h2>
+<p>AgentHistoryList 可以保存/加载 JSON，Agent 也有 rerun_history 机制。重放时会根据历史元素指纹在新页面 selector_map 中找精确或相似节点，并可让 LLM重新做 extract 摘要。但这更像“可重演自动化”，不是事务型 checkpoint：动作是否已经在外部网站产生副作用，需要页面事实再次确认。</p>
+
+<h2>文件系统的边界</h2>
+<p>FileSystem 只允许固定文本与文档扩展名，写入时先取 basename，自动清理文件名，阻止 ../ 路径穿越。上传动作只允许 available_file_paths、当前下载文件或 FileSystem 管理文件；本地会再次 realpath 检查。CSV 每次写入会通过 csv 模块重新序列化，修复常见引号错误。</p>
+
+<h1>规划、循环检测与失败恢复</h1>
+<h2>轻量规划而非独立 Planner Agent</h2>
+<p>规划字段直接嵌入同一个 AgentOutput：plan_update 用来创建或替换步骤列表，current_plan_item 指示当前索引。AgentState 把前面跳过的项标为 done，再把新索引标为 current。它没有单独 Planner 模型、没有计划 DAG，也不会仅因计划项全部完成就自动 done；系统 Prompt 要求重新核对原始任务。</p>
+
+<h2>循环检测</h2>
+<p>ActionLoopDetector 记录归一化后的动作哈希和页面指纹。搜索会规范化 query token，navigate 主要按域名，click 忽略易变 index 而关注元素语义；页面指纹由 URL、可交互元素数量和 DOM 文本 SHA-256 前 16 位组成。</p>
+<p>重复动作或页面连续不变时，系统不会立刻杀死 Agent，而是注入递增强度的提示，要求改变策略。wait、done、go_back 被排除，避免恢复动作触发假阳性。默认窗口 20。</p>
+
+<h2>预算和最后一步</h2>
+<p>使用达到 75% 时，Agent 注入预算警告，要求优先整理结果并在必要时交付部分成果。最后一步把 AgentOutput 整体替换为 DoneAgentOutput，而不仅是在 Prompt 中说“请结束”。因此不支持严格 Schema 的模型也会尽量被结构层约束为只生成 done。</p>
+
+<h2>失败计数与 fallback LLM</h2>
+<p>单动作步骤失败才直接增加 consecutive_failures；多动作中的部分错误更多交给循环检测和重规划，避免“前面已完成、最后一项失败”被过度惩罚。下一次非失败会重置计数。达到 max_failures 时，若允许最终响应，会增加一次只含 done 的总结调用。</p>
+<p>模型限流、供应商错误、解析失败或截断可以触发 fallback_llm。切换后后续步骤使用备用模型，但已有历史、浏览器和文件状态不变。</p>
+
+<h1>针对特定模型的优化</h1>
+<p>Agent 接口对模型供应商是中立的：只要求 BaseChatModel.ainvoke(messages, output_format)。但项目并非“所有模型完全同路径”，而是做了大量模型专用适配。</p>
+<table>
+  <thead><tr><th><p>优化位置</p></th><th><p>差异</p></th></tr></thead>
+  <tbody>
+    <tr><td><p>System Prompt</p></td><td><p>通用 thinking、no-thinking、flash、Anthropic flash、Browser Use 微调模型三套简化 Prompt。Browser Use 模型的 Prompt 只有约 1KB，而通用 Prompt 超过 20KB。</p></td></tr>
+    <tr><td><p>Anthropic 缓存</p></td><td><p>Opus 4.5 / Haiku 4.5 的 flash 模板保持 4096+ token，以满足缓存阈值；系统消息和状态消息标记 cache=true。</p></td></tr>
+    <tr><td><p>视觉</p></td><td><p>DeepSeek、grok-3、grok-code 自动关闭 vision；Claude Sonnet 自动缩放截图。</p></td></tr>
+    <tr><td><p>坐标点击</p></td><td><p>Claude Sonnet 4、Claude Opus 4、Claude Fable 5、Gemini 3 Pro 和 browser-use 模型可启用坐标字段；其他模型默认只允许 index。</p></td></tr>
+    <tr><td><p>超时</p></td><td><p>Gemini 3 Pro 90 秒、其他 Gemini 75 秒、Groq 30 秒、o3/Claude/Sonnet/DeepSeek 90 秒、默认 75 秒。</p></td></tr>
+    <tr><td><p>思考参数</p></td><td><p>OpenAI reasoning model 移除 temperature/frequency_penalty 并设置 reasoning_effort；Gemini 3 Pro/Flash/2.5 分别使用不同 thinking_level/thinking_budget。</p></td></tr>
+    <tr><td><p>Schema</p></td><td><p>OpenAI strict JSON Schema、Gemini 专用清理、DeepSeek 强制函数调用、弱兼容模型 Prompt JSON。</p></td></tr>
+  </tbody>
+</table>
+<p><b>设计含义：</b>Agent loop 本身不和特定模型绑定，但可靠性高度依赖适配器是否正确处理结构化输出、视觉、思考预算、Prompt 缓存和供应商限制。更换模型不是只改 model 字符串；应同时评估该适配器的 JSON 路径和页面任务能力。</p>
+
+<h1>安全模型与风险边界</h1>
+<h2>导航策略</h2>
+<p>SecurityWatchdog 在三个时机检查 URL：导航前、导航完成后、创建新标签后。allowed_domains 存在时只允许命中项；prohibited_domains 存在时拒绝命中项；block_ip_addresses 可识别标准 IPv4/IPv6，也尝试识别十进制、十六进制、八进制、短格式、百分号编码和 Unicode 数字变体。</p>
+<p>重定向到未允许域名时，它会发送 BrowserErrorEvent 并把页面导航到 about:blank；新标签违规时尝试关闭标签。data: 和 blob: 被允许，因为它们没有普通 hostname。这意味着域名白名单主要控制网络目的地，不是内容安全沙箱。</p>
+
+<h2>敏感数据</h2>
+<p>敏感值不会直接列进 Prompt。模型只看到占位符，要求用 &lt;secret&gt;name&lt;/secret&gt;。执行 input 前，Registry 根据当前 URL 匹配域名专属秘密，再替换真实值；以 bu_2fa_code 结尾的秘密会现场生成 TOTP。</p>
+<p>如果传入 sensitive_data 却没有 allowed_domains，Agent 会给出强警告，因为恶意网页中的 Prompt Injection 可能诱导模型把秘密输入到攻击者网站。旧格式的全局秘密为兼容保留，但风险更高。</p>
+
+<h2>文件和浏览器权限</h2>
+<p>内部 FileSystem 不是完整主机文件系统，写入被限制在独立目录和扩展名集合。外部文件读取/上传必须在 available_file_paths 中。evaluate 只运行页面 JavaScript，不能直接 require('fs')；但它仍能操作当前页面、读取页面可访问数据和发起浏览器允许的网络请求。</p>
+<p>BrowserSession.from_system_chrome 或持久 user_data_dir 可能继承真实 Cookie、登录态和站点权限。disable_security=true 会添加禁用 Web 安全的 Chromium 参数。二者都应被视为高权限配置，不应默认用于处理不可信任务。</p>
+
+<h2>不能误解的安全边界</h2>
+<ul>
+  <li>allowed_domains 不是 Prompt Injection 防火墙；允许域名上的不可信页面仍能诱导模型。</li>
+  <li>结构化 JSON 保证动作格式，不保证动作意图正确。</li>
+  <li>Judge 是事后评估，不是高风险动作的人工审批。</li>
+  <li>系统没有内建“点击支付/提交表单前必须人工确认”的通用审批层，需要用户通过自定义 Tools、域名策略或回调自行实现。</li>
+</ul>
+
+<h1>云端、Skills、MCP 与 Beta 路径</h1>
+<h2>Cloud Browser 和 Cloud Agent 要区分</h2>
+<p>经典 Agent 可以只把浏览器放在 Browser Use Cloud，Python Agent loop 仍在本地进程运行。仓库另外包含 cloud events、browser-use-sdk 与 sandbox 装饰器，用于把任务、步骤和文件同步到服务端或执行远程封装。分析部署边界时，应明确是“远程浏览器”还是“整个 Agent 托管”。</p>
+
+<h2>Skills</h2>
+<p>Agent 启动后可从 SkillService 取回 Skills，把每个 Skill 的参数 Schema 变成独立动作，并在执行时从 BrowserSession 提取 Cookie。Skill 不是子 Agent，而是被动态注册的能力函数；缺少 Cookie 会以结构化错误返回。</p>
+
+<h2>MCP</h2>
+<p>仓库包含 MCP client/server。MCP 可以把外部工具注册进 Agent，也可以把 browser-use 能力作为 MCP Server 暴露。它扩展的是工具边界，不替换 Agent loop、DOM 感知或 BrowserSession。</p>
+
+<h2>Beta 和 browser-use-core</h2>
+<p>可选依赖 browser-use-core==0.13.3 按操作系统和 CPU 提供 wheel。源码中主要由 browser_use/beta/service.py 使用 binary_path、agent_tools_dir 和打包的 browser-use-terminal。这表明 beta 路径正在引入本地二进制/终端运行时，但经典 browser_use.agent.service.Agent 仍是 Python 实现。</p>
+
+<h1>主要依赖及其角色</h1>
+<table>
+  <thead><tr><th><p>依赖</p></th><th><p>版本</p></th><th><p>作用</p></th></tr></thead>
+  <tbody>
+    <tr><td><p>pydantic</p></td><td><p>2.12.5</p></td><td><p>AgentState、BrowserProfile、动作参数、AgentOutput 和 JSON Schema 的核心类型系统。</p></td></tr>
+    <tr><td><p>bubus</p></td><td><p>1.5.6</p></td><td><p>BrowserSession 与 Watchdog 的事件总线、结果等待和事件超时。</p></td></tr>
+    <tr><td><p>cdp-use</p></td><td><p>1.4.5</p></td><td><p>Chrome DevTools Protocol 客户端与生成类型；不是 Playwright。</p></td></tr>
+    <tr><td><p>openai / anthropic / google-genai / groq / ollama</p></td><td><p>2.16.0 / 0.76.0 / 1.65.0 / 1.0.0 / 0.6.1</p></td><td><p>多模型供应商原生 SDK；browser-use 自己统一消息和结构化输出。</p></td></tr>
+    <tr><td><p>httpx / aiohttp / anyio / requests</p></td><td><p>0.28.1 / 3.14.3 / 4.12.1 / 2.33.0</p></td><td><p>异步网络、云 API、CDP 元数据与下载相关 HTTP。</p></td></tr>
+    <tr><td><p>mcp</p></td><td><p>1.26.0</p></td><td><p>Model Context Protocol 客户端与服务器。</p></td></tr>
+    <tr><td><p>browser-use-sdk</p></td><td><p>3.4.2</p></td><td><p>Browser Use 云端服务、任务和浏览器能力的 SDK。</p></td></tr>
+    <tr><td><p>browser-harness</p></td><td><p>0.1.9</p></td><td><p>浏览器任务评测/运行辅助。</p></td></tr>
+    <tr><td><p>posthog</p></td><td><p>7.7.0</p></td><td><p>匿名产品遥测，可通过 ANONYMIZED_TELEMETRY=False 禁用。</p></td></tr>
+    <tr><td><p>pypdf / reportlab / python-docx / markdownify</p></td><td><p>6.14.2 / 4.4.9 / 1.2.0 / 1.2.2</p></td><td><p>PDF/Word 读取与生成、HTML 到 Markdown 抽取。</p></td></tr>
+    <tr><td><p>pillow</p></td><td><p>12.3.0</p></td><td><p>截图缩放和图像处理。</p></td></tr>
+    <tr><td><p>pyotp</p></td><td><p>2.9.0</p></td><td><p>敏感数据占位符的 TOTP 动态验证码。</p></td></tr>
+    <tr><td><p>cloudpickle</p></td><td><p>3.1.2</p></td><td><p>sandbox / 远程运行时序列化 Python 对象。</p></td></tr>
+    <tr><td><p>psutil</p></td><td><p>7.2.2</p></td><td><p>本地浏览器进程管理和资源检查。</p></td></tr>
+    <tr><td><p>click / rich / InquirerPy</p></td><td><p>8.3.1 / 14.3.3 / 0.3.4</p></td><td><p>CLI 参数、终端渲染和交互选择。</p></td></tr>
+  </tbody>
+</table>
+<p><b>特别说明：</b>langchain-openai==1.1.7 只在 examples 可选依赖中，不在核心 dependencies。<b>browser_use/llm/__init__.py</b> 和 <b>browser_use/llm/base.py</b> 还明确注明消息类型已从 LangChain 切换到项目自建、兼容 OpenAI 消息结构的实现。</p>
+
+<h1>可观测性、测试与可复现性</h1>
+<h2>运行记录</h2>
+<ul>
+  <li>AgentHistory 保存每一步模型输出、动作结果、浏览器状态、交互元素指纹、截图路径和时间。</li>
+  <li>save_conversation_path 可保存送入模型的会话。</li>
+  <li>TokenCost 聚合主 LLM、抽取 LLM、Judge 和压缩 LLM 的 token 与可选费用。</li>
+  <li>generate_gif 可从历史截图生成 Agent 执行 GIF。</li>
+  <li>record_har_path、record_video_dir 提供网络和视频证据。</li>
+  <li>Agent 事件与 cloud events 可同步任务创建、步骤和最终状态。</li>
+</ul>
+
+<h2>匿名遥测</h2>
+<p><b>browser_use/telemetry/service.py</b> 默认使用 PostHog，并通过持久 device_id 或硬件指纹形成匿名标识。ANONYMIZED_TELEMETRY=False 时完全禁用。AgentTelemetryEvent 包含版本、模型、步骤数、URL、Token、耗时、错误和 Judge 结果等信息；部署到敏感环境时应显式检查配置。</p>
+
+<h2>测试反映的工程关注点</h2>
+<p>仓库测试覆盖动作参数注入、Schema、坐标点击、结构化输出、Action Loop、DOM paint order、跨域 iframe、事件监听器、状态超时清空 selector、域名/IP 安全、下载、重连、Beta 事件历史等。特别值得注意的回归测试包括：</p>
+<ul>
+  <li>空 URL 时域名受限动作必须隐藏，避免 fail-open。</li>
+  <li>BrowserState 超时后 selector_map 必须为空，下一次成功捕获才能恢复。</li>
+  <li>结构化 done 的内部字段不能污染用户数据 Schema。</li>
+  <li>文件上传不能用 ../ 穿越 FileSystem 目录。</li>
+  <li>paint-order 被遮挡文本不能泄漏回 LLM 表示。</li>
+</ul>
+
+<h1>设计精髓与工程取舍</h1>
+<h2>精髓一：让模型选择动作，让运行时控制副作用</h2>
+<p>模型负责高层判断，但不能直接接触 BrowserSession。Pydantic Schema 把输出变成有限动作；Registry 再校验；EventBus/Watchdog 执行。这个分层使工具可替换、策略可过滤、错误可观察，也比“让模型生成任意 Playwright/Python”更容易约束。</p>
+
+<h2>精髓二：页面不是一张图，也不是一棵原始 DOM</h2>
+<p>browser-use 把 DOM 结构、可访问性语义、布局几何、paint order、事件监听器和截图组合起来。索引是给模型的认知压缩层，backendNodeId 是给 CDP 的执行定位层。两者分离后，模型不需要生成脆弱 CSS/XPath。</p>
+
+<h2>精髓三：多动作减少模型调用，但每次页面变化立即刹车</h2>
+<p>action[] 允许一次 LLM 响应填多个表单字段，降低延迟和成本；顺序执行与页面变化守卫又避免旧索引继续作用于新页面。这是性能和安全之间非常实用的折中。</p>
+
+<h2>精髓四：完成是显式协议，不是启发式猜测</h2>
+<p>done 是工具协议的一部分，最后一步会在结构上只暴露 done。比起“模型停止输出就算完成”，它更容易携带 success、最终文本、结构化数据与附件。但系统仍信任模型自报成功，因此高可靠场景应增加业务验证动作或外部审批。</p>
+
+<h2>精髓五：记忆服务于上下文控制，而不是知识库</h2>
+<p>历史、一次性 read_state、long_term_memory 和压缩摘要被分成不同保留级别，避免把整页内容永远塞回 Prompt。其目标是维持长任务的可操作上下文，不是跨任务学习。</p>
+
+<h2>主要取舍与局限</h2>
+<ul>
+  <li>显式 done 清晰，但 success 仍可能被模型误报；Judge 又不回写控制结果。</li>
+  <li>DOM 索引明显提升可靠性，但动态页面在两个动作间仍可能局部变化而 URL 不变；运行期只比较 URL/焦点，不能捕捉全部 DOM 突变。</li>
+  <li>事件架构可扩展，但调试时需要同时理解 Tools、Event 和 Watchdog 三层。</li>
+  <li>允许 evaluate 是强大逃生口，也扩大了当前页面内的副作用面。</li>
+  <li>BrowserSession 可复用登录态，提高效率，也使一个任务继承浏览器已有权限。</li>
+  <li>压缩可控成本，但摘要仍由 LLM 生成，必须把它当作需验证的上下文。</li>
+  <li>供应商适配覆盖广，但结构化输出质量因模型和 API 能力不同，弱兼容 Prompt JSON 路径明显更脆弱。</li>
+</ul>
+
+<h1>扩展与二次开发建议</h1>
+<h2>增加业务动作</h2>
+<p>优先用 Tools.registry.action 注册窄而明确的动作，为参数定义 Pydantic 模型，并使用 domains 限制暴露范围。对于支付、删除、发布等不可逆动作，建议动作内部要求审批 token，而不是只靠 Prompt 说“请谨慎”。</p>
+
+<h2>提高成功判定可信度</h2>
+<p>将“完成动作”和“验证动作”分开。例如提交表单后，再提供 verify_order_created 动作检查页面或业务 API；done.success=true 前要求验证结果进入 ActionResult.long_term_memory。不要只依赖 Judge 的语言评价。</p>
+
+<h2>提高 JSON 正确率</h2>
+<ul>
+  <li>优先选择支持原生 strict JSON Schema 或稳定工具调用的模型。</li>
+  <li>保持动作 Schema 小而互斥，避免一个动作有大量可选字段。</li>
+  <li>把最终 output_model_schema 与 extraction_schema 分开。</li>
+  <li>对外部 API 参数在动作内部再做业务验证，不把合法性完全交给模型。</li>
+  <li>为目标模型跑真实页面回归，统计 parse error、空 action、错误 index、done 误报和 fallback 次数。</li>
+</ul>
+
+<h2>实现真正跨任务记忆</h2>
+<p>应在 Agent 外部增加明确的 Memory Store：把经过验证的事实结构化保存，按用户/任务/域名隔离，在新任务开始时检索并以“外部证据”注入。不要直接把 compacted_memory 当成跨任务事实，因为它是模型生成摘要且缺少可信来源。</p>
+
+<h2>运行在高风险环境</h2>
+<p>建议使用独立浏览器 Profile、allowed_domains + block_ip_addresses、域名专属 sensitive_data、最小 available_file_paths，并禁用 disable_security。外部网络与下载还应放在容器或网络策略中隔离；BrowserSession 自身不是主机沙箱。</p>
+
+<h1>关键源码导航</h1>
+<table>
+  <thead><tr><th><p>主题</p></th><th><p>路径与定位</p></th></tr></thead>
+  <tbody>
+    <tr><td><p>版本与依赖</p></td><td><p>pyproject.toml:1-90</p></td></tr>
+    <tr><td><p>Agent 初始化</p></td><td><p>browser_use/agent/service.py:133-650</p></td></tr>
+    <tr><td><p>单步流程</p></td><td><p>browser_use/agent/service.py:1029-1395</p></td></tr>
+    <tr><td><p>规划、循环、预算、强制 done</p></td><td><p>browser_use/agent/service.py:1395-1580</p></td></tr>
+    <tr><td><p>Judge</p></td><td><p>browser_use/agent/service.py:1587-1665</p></td></tr>
+    <tr><td><p>run 与退出</p></td><td><p>browser_use/agent/service.py:2444-2695</p></td></tr>
+    <tr><td><p>multi_act</p></td><td><p>browser_use/agent/service.py:2733-2860</p></td></tr>
+    <tr><td><p>AgentOutput / History</p></td><td><p>browser_use/agent/views.py:388-760</p></td></tr>
+    <tr><td><p>消息和压缩</p></td><td><p>browser_use/agent/message_manager/service.py:104-600</p></td></tr>
+    <tr><td><p>Prompt 选择</p></td><td><p>browser_use/agent/prompts.py:20-100；browser_use/agent/system_prompts/</p></td></tr>
+    <tr><td><p>工具注册表</p></td><td><p>browser_use/tools/registry/service.py:60-610</p></td></tr>
+    <tr><td><p>默认工具和 done</p></td><td><p>browser_use/tools/service.py:441-2255</p></td></tr>
+    <tr><td><p>BrowserSession</p></td><td><p>browser_use/browser/session.py:134-2250</p></td></tr>
+    <tr><td><p>SessionManager</p></td><td><p>browser_use/browser/session_manager.py:19-980</p></td></tr>
+    <tr><td><p>浏览器事件</p></td><td><p>browser_use/browser/events.py:1-260</p></td></tr>
+    <tr><td><p>安全策略</p></td><td><p>browser_use/browser/watchdogs/security_watchdog.py:1-300</p></td></tr>
+    <tr><td><p>DOM 采集</p></td><td><p>browser_use/dom/service.py:350-1145</p></td></tr>
+    <tr><td><p>DOM 序列化</p></td><td><p>browser_use/dom/serializer/serializer.py:41-790</p></td></tr>
+    <tr><td><p>浏览器状态与截图</p></td><td><p>browser_use/browser/watchdogs/dom_watchdog.py:245-760</p></td></tr>
+    <tr><td><p>JSON Schema 优化</p></td><td><p>browser_use/llm/schema.py:10-217</p></td></tr>
+    <tr><td><p>模型适配</p></td><td><p>browser_use/llm/openai/chat.py；google/chat.py；deepseek/chat.py；anthropic/chat.py</p></td></tr>
+    <tr><td><p>文件系统</p></td><td><p>browser_use/filesystem/file_system.py:330-940</p></td></tr>
+    <tr><td><p>匿名遥测</p></td><td><p>browser_use/telemetry/service.py；browser_use/telemetry/views.py</p></td></tr>
+    <tr><td><p>Actor API</p></td><td><p>browser_use/actor/page.py；element.py；mouse.py</p></td></tr>
+    <tr><td><p>Beta / 可选二进制</p></td><td><p>browser_use/beta/service.py；pyproject.toml optional-dependencies.core</p></td></tr>
+  </tbody>
+</table>
+
+<h1>最终判断</h1>
+<p>browser-use 0.13.8 的核心竞争力不是某个单独点击算法，而是把“大模型不稳定的决策”放进一套可验证、可恢复、可观测的浏览器运行时：输入端压缩并结构化页面，输出端用动态 JSON Schema 限制动作，中间用事件与 Watchdog 管副作用，执行后重新抓取状态再决策。</p>
+<p>如果把它用在低风险的信息搜索和表单自动化中，这套闭环已经相当完整；如果进入支付、发布、删除、账户管理等高风险业务，则仍需外加人工审批、业务幂等、可验证完成条件和真正的沙箱。它提供的是强大的 Agent Runtime 基础，不是默认满足所有治理要求的全自动业务系统。</p>
