@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1120" viewBox="0 0 1600 1120">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#4B5563"/>
+    </marker>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrowPurple" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#7C3AED"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1600" height="1120" fill="#F8FAFC"/>
+  <text x="72" y="67" font-family="Noto Sans SC, Arial, sans-serif" font-size="34" font-weight="700" fill="#111827">Pi 0.84.2：两代执行架构并存</text>
+  <text x="72" y="104" font-family="Noto Sans SC, Arial, sans-serif" font-size="17" fill="#475569">上半区是用户实际进入的成熟 CLI 路径；下半区是面向耐久化与远程运行的架构方向。</text>
+
+  <rect x="48" y="137" width="1504" height="548" rx="28" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <rect x="72" y="157" width="276" height="45" rx="22" fill="#1D4ED8"/>
+  <text x="210" y="187" text-anchor="middle" font-family="Noto Sans SC, Arial, sans-serif" font-size="19" font-weight="700" fill="#FFFFFF">成熟默认路径 · 当前可用</text>
+
+  <text x="98" y="245" font-family="Noto Sans SC, Arial, sans-serif" font-size="14" font-weight="700" fill="#1E3A8A">输入 / 展示</text>
+  <rect x="82" y="266" width="202" height="88" rx="16" fill="#FFFFFF" stroke="#60A5FA" stroke-width="2"/>
+  <text x="183" y="298" text-anchor="middle" font-family="Noto Sans SC, Arial, sans-serif" font-size="18" font-weight="700" fill="#1E3A8A">四种运行模式</text>
+  <text x="183" y="325" text-anchor="middle" font-family="Noto Sans SC, Arial, sans-serif" font-size="14" fill="#475569">interactive / print</text>
+  <text x="183" y="347" text-anchor="middle" font-family="Noto Sans SC, Arial, sans-serif" font-size="14" fill="#475569">json / 本地 RPC</text>
+
+  <rect x="82" y="394" width="202" height="116" rx="16" fill="#FFFFFF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="183" y="426" text-anchor="middle" font-family="Noto Sans SC, Arial, sans-serif" font-size="18" font-weight="700" fill="#1E3A8A">TUI / 事件投影</text>
+  <text x="183" y="453" text-anchor="middle" font-family="Noto Sans SC, Arial, sans-serif" font-size="14" fill="#475569">差分渲染、覆盖层</text>
+  <text x="183" y="476" text-anchor="middle" font-family="Noto Sans SC, Arial, sans-serif" font-size="14" fill="#475569">只观察 AgentSession</text>
+  <text x="183" y="499" text-anchor="middle" font-family="Noto Sans SC, Arial, sans-serif" font-size="14" fill="#475569">不承载控制逻辑</text>
+
+  <text x="397" y="245" font-family="Noto Sans SC, Arial, sans-serif" font-size="14" font-weight="700" fill="#1E3A8A">CLI 组合根</text>
+  <rect x="352" y="266" width="226" height="88" rx="16" fill="#DBEAFE" stroke="#3B82F6" stroke-width="2"/>
+  <text x="465" y="298" text-anchor="middle" font-family="Noto Sans SC, Arial, sans-serif" font-size="18" font-weight="700" fill="#1E3A8A">main.ts + sdk.ts</text>
+  <text x="465" y="326" text-anchor="middle" font-family="Noto Sans SC, Arial, sans-serif" font-size="14" fill="#475569">配置、信任、模型、资源加载</text>
+
+  <rect x="352" y="394" width="226" height="116" rx="16" fill="#FFFFFF" stroke="#3B82F6" stroke-width="2"/>
+  <text x="465" y="426" text-anchor="middle" font-family="Noto Sans SC, Arial, sans-serif" font-size="18" font-weight="700" fill="#1E3A8A">AgentSession</text>
+  <text x="465" y="453" text-anchor="middle" font-family="Noto Sans SC, Arial, sans-serif" font-size="14" fill="#475569">任务编排、重试、压缩、分支</text>
+  <text x="465" y="476" text-anchor="middle" font-family="Noto Sans SC, Arial, sans-serif" font-size="14" fill="#475569">工具 / 扩展钩子、会话落盘</text>
+  <text x="465" y="499" text-anchor="middle" font-family="Noto Sans SC, Arial, sans-serif" font-size="14" fill="#475569">所有 I/O 模式共享</text>
+
+  <text x="690" y="245" font-family="Noto Sans SC, Arial, sans-serif" font-size="14" font-weight="700" fill="#1E3A8A">执行内核</text>
+  <rect x="642" y="266" width="246" height="116" rx="18" fill="#BFDBFE" stroke="#2563EB" stroke-width="3"/>
+  <text x="765" y="301" text-anchor="middle" font-family="Noto Sans SC, Arial, sans-serif" font-size="20" font-weight="700" fill="#172554">Agent + agentLoop</text>
+  <text x="765" y="330" text-anchor="middle" font-family="Noto Sans SC, Arial, sans-serif" font-size="14" fill="#334155">消息流、工具批次、队列</text>
+  <text x="765" y="353" text-anchor="middle" font-family="Noto Sans SC, Arial, sans-serif" font-size="14" fill="#334155">turn / run 生命周期事件</text>
+
+  <rect x="642" y="421" width="246" height="116" rx="18" fill="#FFFFFF" stroke="#60A5FA" stroke-width="2"/>
+  <text x="765" y="454" text-anchor="middle" font-family="Noto Sans SC, Arial, sans-serif" font-size="18" font-weight="700" fill="#1E3A8A">工具与扩展</text>
+  <text x="765" y="481" text-anchor="middle" font-family="Noto Sans SC, Arial, sans-serif" font-size="14" fill="#475569">read / bash / edit / write</text>
+  <text x="765" y="504" text-anchor="middle" font-family="Noto Sans SC, Arial, sans-serif" font-size="14" fill="#475569">工具、上下文、Provider 钩子</text>
+  <text x="765" y="527" text-anchor="middle" font-family="Noto Sans SC, Arial, sans-serif" font-size="14" fill="#B45309">受信扩展与进程同权</text>
+
+  <text x="1003" y="245" font-family="Noto Sans SC, Arial, sans-serif" font-size="14" font-weight="700" fill="#1E3A8A">模型适配</text>
+  <rect x="950" y="266" width="252" height="116" rx="18" fill="#E0E7FF" stroke="#6366F1" stroke-width="2"/>
+  <text x="1076" y="301" text-anchor="middle" font-family="Noto Sans SC, Arial, sans-serif" font-size="19" font-weight="700" fill="#312E81">ModelRuntime + pi-ai</text>
+  <text x="1076" y="330" text-anchor="middle" font-family="Noto Sans SC, Arial, sans-serif" font-size="14" fill="#475569">统一消息 / 工具 / 流式接口</text>
+  <text x="1076" y="353" text-anchor="middle" font-family="Noto Sans SC, Arial, sans-serif" font-size="14" fill="#475569">模型兼容标志与历史变换</text>
+
+  <rect x="950" y="421" width="252" height="116" rx="18" fill="#FFFFFF" stroke="#818CF8" stroke-width="2"/>
+  <text x="1076" y="454" text-anchor="middle" font-family="Noto Sans SC, Arial, sans-serif" font-size="18" font-weight="700" fill="#312E81">约 40 个 Provider 工厂</text>
+  <text x="1076" y="481" text-anchor="middle" font-family="Noto Sans SC, Arial, sans-serif" font-size="14" fill="#475569">Anthropic / OpenAI / Google</text>
+  <text x="1076" y="504" text-anchor="middle" font-family="Noto Sans SC, Arial, sans-serif" font-size="14" fill="#475569">Bedrock / DeepSeek / OpenRouter…</text>
+
+  <text x="1321" y="245" font-family="Noto Sans SC, Arial, sans-serif" font-size="14" font-weight="700" fill="#1E3A8A">当前记忆</text>
+  <rect x="1266" y="266" width="238" height="116" rx="18" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/>
+  <text x="1385" y="301" text-anchor="middle" font-family="Noto Sans SC, Arial, sans-serif" font-size="19" font-weight="700" fill="#065F46">SessionManager</text>
+  <text x="1385" y="330" text-anchor="middle" font-family="Noto Sans SC, Arial, sans-serif" font-size="14" fill="#475569">追加式 JSONL 树</text>
+  <text x="1385" y="353" text-anchor="middle" font-family="Noto Sans SC, Arial, sans-serif" font-size="14" fill="#475569">分支 / 压缩 / 模型寄存器</text>
+
+  <rect x="1266" y="421" width="238" height="116" rx="18" fill="#FFFFFF" stroke="#34D399" stroke-width="2"/>
+  <text x="1385" y="454" text-anchor="middle" font-family="Noto Sans SC, Arial, sans-serif" font-size="18" font-weight="700" fill="#065F46">结算消息级恢复</text>
+  <text x="1385" y="481" text-anchor="middle" font-family="Noto Sans SC, Arial, sans-serif" font-size="14" fill="#475569">message_end 时追加</text>
+  <text x="1385" y="504" text-anchor="middle" font-family="Noto Sans SC, Arial, sans-serif" font-size="14" fill="#475569">不保存中途流式草稿</text>
+  <text x="1385" y="527" text-anchor="middle" font-family="Noto Sans SC, Arial, sans-serif" font-size="14" fill="#B45309">不是副作用级事务</text>
+
+  <path d="M284 310 L352 310" fill="none" stroke="#2563EB" stroke-width="3" marker-end="url(#arrowBlue)"/>
+  <path d="M465 354 L465 394" fill="none" stroke="#2563EB" stroke-width="3" marker-end="url(#arrowBlue)"/>
+  <path d="M578 446 C610 446 610 330 642 330" fill="none" stroke="#2563EB" stroke-width="3" marker-end="url(#arrowBlue)"/>
+  <path d="M888 324 L950 324" fill="none" stroke="#2563EB" stroke-width="3" marker-end="url(#arrowBlue)"/>
+  <path d="M1202 324 L1266 324" fill="none" stroke="#2563EB" stroke-width="3" marker-end="url(#arrowBlue)"/>
+  <path d="M765 382 L765 421" fill="none" stroke="#4B5563" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <path d="M1076 382 L1076 421" fill="none" stroke="#4B5563" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <path d="M1385 382 L1385 421" fill="none" stroke="#4B5563" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <path d="M284 452 L352 452" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="7 7" marker-end="url(#arrow)"/>
+
+  <rect x="48" y="718" width="1504" height="322" rx="28" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="2"/>
+  <rect x="72" y="738" width="342" height="45" rx="22" fill="#6D28D9"/>
+  <text x="243" y="768" text-anchor="middle" font-family="Noto Sans SC, Arial, sans-serif" font-size="19" font-weight="700" fill="#FFFFFF">耐久化 / 远程方向 · 0.84.2 骨架</text>
+
+  <rect x="82" y="834" width="210" height="96" rx="17" fill="#FFFFFF" stroke="#A78BFA" stroke-width="2"/>
+  <text x="187" y="869" text-anchor="middle" font-family="Noto Sans SC, Arial, sans-serif" font-size="18" font-weight="700" fill="#4C1D95">pi-client / CBOR</text>
+  <text x="187" y="897" text-anchor="middle" font-family="Noto Sans SC, Arial, sans-serif" font-size="14" fill="#475569">握手、命令、快照、增量</text>
+
+  <rect x="346" y="834" width="210" height="96" rx="17" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="2"/>
+  <text x="451" y="869" text-anchor="middle" font-family="Noto Sans SC, Arial, sans-serif" font-size="18" font-weight="700" fill="#4C1D95">pi-server</text>
+  <text x="451" y="897" text-anchor="middle" font-family="Noto Sans SC, Arial, sans-serif" font-size="14" fill="#475569">连接 / 附着 / 会话路由</text>
+
+  <rect x="610" y="834" width="230" height="96" rx="17" fill="#FFFFFF" stroke="#8B5CF6" stroke-width="2"/>
+  <text x="725" y="869" text-anchor="middle" font-family="Noto Sans SC, Arial, sans-serif" font-size="18" font-weight="700" fill="#4C1D95">PiSessionRuntime</text>
+  <text x="725" y="897" text-anchor="middle" font-family="Noto Sans SC, Arial, sans-serif" font-size="14" fill="#475569">服务必须注入的运行适配器</text>
+
+  <rect x="894" y="834" width="232" height="96" rx="17" fill="#FFFFFF" stroke="#8B5CF6" stroke-width="2"/>
+  <text x="1010" y="869" text-anchor="middle" font-family="Noto Sans SC, Arial, sans-serif" font-size="17" font-weight="700" fill="#4C1D95">createCodingAgentHarness</text>
+  <text x="1010" y="897" text-anchor="middle" font-family="Noto Sans SC, Arial, sans-serif" font-size="14" fill="#475569">组装默认提示词与四个工具</text>
+
+  <rect x="1180" y="817" width="324" height="130" rx="20" fill="#FFF7ED" stroke="#F97316" stroke-width="3"/>
+  <text x="1342" y="849" text-anchor="middle" font-family="Noto Sans SC, Arial, sans-serif" font-size="19" font-weight="700" fill="#9A3412">AgentHarness + durable Session</text>
+  <text x="1342" y="877" text-anchor="middle" font-family="Noto Sans SC, Arial, sans-serif" font-size="14" fill="#475569">JSONL / Memory / SQLite、租约、视图</text>
+  <text x="1342" y="903" text-anchor="middle" font-family="Noto Sans SC, Arial, sans-serif" font-size="14" fill="#9A3412">prompt / resume / compact / abort 等</text>
+  <text x="1342" y="927" text-anchor="middle" font-family="Noto Sans SC, Arial, sans-serif" font-size="15" font-weight="700" fill="#C2410C">当前统一返回 HarnessNotImplemented</text>
+
+  <path d="M292 882 L346 882" fill="none" stroke="#7C3AED" stroke-width="3" marker-end="url(#arrowPurple)"/>
+  <path d="M556 882 L610 882" fill="none" stroke="#7C3AED" stroke-width="3" marker-end="url(#arrowPurple)"/>
+  <path d="M840 882 L894 882" fill="none" stroke="#7C3AED" stroke-width="3" marker-end="url(#arrowPurple)"/>
+  <path d="M1126 882 L1180 882" fill="none" stroke="#7C3AED" stroke-width="3" marker-end="url(#arrowPurple)"/>
+
+  <rect x="72" y="1057" width="1456" height="42" rx="14" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="800" y="1084" text-anchor="middle" font-family="Noto Sans SC, Arial, sans-serif" font-size="16" font-weight="700" fill="#92400E">关键边界：默认 CLI 的 JSONL 会话树已可用；“effect sandwich、操作程序计数器、writer lease”属于下一代耐久执行设计。</text>
+</svg>

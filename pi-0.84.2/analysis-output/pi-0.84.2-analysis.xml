@@ -1,0 +1,277 @@
+<h1>Pi 0.84.2 实现原理与架构分析</h1>
+<p>本文基于 pi-0.84.2 仓库源码，沿着“入口如何组装、一次任务如何推进、模型与工具如何适配、记忆如何保存、何时结束、崩溃后能恢复到哪里”六条主线还原实现。分析重点不是枚举文件，而是解释这些文件共同组成的控制结构、可靠性边界和下一代架构方向。</p>
+
+<callout emoji="🎯" background-color="light-blue" border-color="blue"><p><b>一句话结论：</b>Pi 不是一个把所有逻辑塞进 CLI 的单体 Agent。当前默认产品路径由 coding-agent 的 AgentSession 做应用编排、agent 包的 Agent loop 做模型—工具状态机、pi-ai 做多模型协议适配、SessionManager 做追加式 JSONL 会话记忆；与此同时，0.84.2 又加入了一套面向服务端与耐久执行的 AgentHarness、Session Repository、SQLite、CBOR 协议基础设施，但 AgentHarness 的关键执行操作在该版本仍统一返回 HarnessNotImplemented。</p></callout>
+
+<h2>先看结论：两代执行架构必须分开理解</h2>
+<table>
+  <colgroup><col width="150"/><col width="300"/><col width="300"/><col width="170"/></colgroup>
+  <thead><tr><th background-color="light-gray"><p>维度</p></th><th background-color="light-gray"><p>当前默认 CLI 路径</p></th><th background-color="light-gray"><p>新耐久化 / 远程路径</p></th><th background-color="light-gray"><p>0.84.2 状态</p></th></tr></thead>
+  <tbody>
+    <tr><td><p>核心对象</p></td><td><p>AgentSession + Agent + agentLoop</p></td><td><p>AgentHarness + durable Session + PiServer</p></td><td background-color="light-green"><p>前者成熟可用</p></td></tr>
+    <tr><td><p>当前入口</p></td><td><p>pi CLI 的 interactive、print、json、本地 RPC</p></td><td><p>pi-client / pi-protocol / pi-server 与服务注入的 PiSessionRuntime</p></td><td><p>后者为实验路径</p></td></tr>
+    <tr><td><p>记忆</p></td><td><p>每个会话一个追加式 JSONL 树；结算消息级恢复</p></td><td><p>抽象 Session Repository；Memory、JSONL、SQLite 后端与 writer lease</p></td><td><p>存储基础设施已存在</p></td></tr>
+    <tr><td><p>执行操作</p></td><td><p>prompt、continue、steer、followUp、abort、compact 已工作</p></td><td><p>prompt、resume、abort、compact、watch、hooks 等 API 已定义</p></td><td background-color="light-orange"><p>Harness 执行仍未实现</p></td></tr>
+    <tr><td><p>设计目标</p></td><td><p>轻量、可嵌入、交互顺滑、扩展自由</p></td><td><p>操作恢复、effect sandwich、租约、服务端多会话</p></td><td><p>架构迁移方向</p></td></tr>
+  </tbody>
+</table>
+<p>这一区分会影响对每个“能力”的判断。例如，仓库里确实已经有 SQLite migration、物化视图、会话 lease 和 CBOR 远程协议，但不能据此得出“默认 pi CLI 已经具备副作用精确一次执行”的结论。默认 CLI 仍使用 coding-agent 自己的 JSONL SessionManager；新 AgentHarness 在 packages/agent/src/harness/agent-harness.ts:351-383 明确拒绝恢复现有记录，并让 prompt、compact、resume、abort 等进入 notImplemented。</p>
+
+<whiteboard type="svg" path="@./diagrams/2026-08-21T110721/diagram.svg"></whiteboard>
+
+<h2>Monorepo 分层：每个包解决什么问题</h2>
+<p>仓库以 TypeScript monorepo 组织，要求 Node.js 22.19 及以上。其价值不在包数量，而在于把“模型协议、Agent 循环、Coding 产品、终端、远程协议、耐久存储”分成可独立复用的层。</p>
+<table>
+  <colgroup><col width="250"/><col width="310"/><col width="360"/></colgroup>
+  <thead><tr><th background-color="light-gray"><p>包</p></th><th background-color="light-gray"><p>职责</p></th><th background-color="light-gray"><p>关键设计</p></th></tr></thead>
+  <tbody>
+    <tr><td><p>@earendil-works/pi-ai</p></td><td><p>统一多 Provider 的模型、消息、工具、流式与鉴权接口</p></td><td><p>Provider 自己声明模型目录和 API；兼容标志负责模型差异，不把供应商判断散落到 Agent loop</p></td></tr>
+    <tr><td><p>@earendil-works/pi-agent-core</p></td><td><p>通用 Agent 类、低层 agentLoop、工具生命周期、消息队列</p></td><td><p>与 coding 场景解耦；同时容纳下一代 Harness 与 durable session 基础设施</p></td></tr>
+    <tr><td><p>@earendil-works/pi-coding-agent</p></td><td><p>CLI 产品组合根</p></td><td><p>AgentSession、SessionManager、read/bash/edit/write、扩展、Skill、TUI 模式、重试和压缩均在此集成</p></td></tr>
+    <tr><td><p>@earendil-works/pi-tui</p></td><td><p>终端界面与组件</p></td><td><p>组件渲染为行，TUI 计算差异输出；界面是会话事件的投影，不控制 Agent loop</p></td></tr>
+    <tr><td><p>@earendil-works/pi-protocol</p></td><td><p>远程 Agent 的版本化协议</p></td><td><p>CBOR 帧、握手、TypeBox 严格 Schema、命令、快照和增量进度</p></td></tr>
+    <tr><td><p>@earendil-works/pi-client / pi-server</p></td><td><p>远程客户端与实验服务端</p></td><td><p>连接附着、会话路由、权威快照；真正执行由服务实现 PiSessionRuntime 接口</p></td></tr>
+    <tr><td><p>pi-session-backend-sqlite-node</p></td><td><p>耐久 Session 的 Node SQLite 后端</p></td><td><p>迁移、物化视图、可选全文检索、writer lease；服务于新架构方向</p></td></tr>
+    <tr><td><p>pi-telemetry</p></td><td><p>类型化、供应商中立的遥测</p></td><td><p>让运行生命周期、工具和持久化事件可观测，不要求 Agent 核心绑定某一监控产品</p></td></tr>
+  </tbody>
+</table>
+<p>从依赖方向看，coding-agent 是组合层，agent-core 与 pi-ai 是内核层，TUI 是表示层。这样做的直接好处是：同一个 AgentSession 可以被交互终端、单次文本输出、JSON 事件流、本地 RPC 四种 I/O 方式复用；更换 UI 不需要重写模型—工具循环。</p>
+
+<h2>默认 CLI 的启动与对象组装</h2>
+<p>当前用户运行 pi 时，packages/coding-agent/src/main.ts 首先解析参数并根据 TTY 和显式选项决定模式：显式 rpc 进入 RPC，显式 json 进入 JSON；带 print、stdin 或非 TTY 环境进入单次输出；其余进入 interactive。之后加载全局与项目设置、资源、主题、扩展、认证与模型目录，并调用 packages/coding-agent/src/core/sdk.ts:171 的 createAgentSession。</p>
+<p>createAgentSession 是当前路径最关键的 composition root，完成以下工作：</p>
+<ol>
+  <li>创建或接收 ModelRuntime、SettingsManager、SessionManager、ResourceLoader。</li>
+  <li>从 SessionManager.buildSessionContext() 恢复消息、模型与 thinking level；没有历史时选择初始模型。</li>
+  <li>构造 Agent，并把 streamFn 连接到 ModelRuntime.streamSimple；传入 session ID 作为 Provider 缓存亲和键。</li>
+  <li>安装 transformContext，使每次模型调用前都能经过扩展的 context 钩子。</li>
+  <li>用 AgentSession 包裹 Agent，接管持久化、工具钩子、重试、压缩、分支、会话切换和 UI 交互。</li>
+</ol>
+<p>因此 Agent 并不知道“项目设置”“会话文件目录”“TUI 弹窗”“Skill 命令”是什么；它只认识模型函数、消息、工具、队列和事件。AgentSession 则把通用内核转成 Coding Agent 产品。</p>
+
+<h2>一个任务的完整执行流程</h2>
+<p>任务并不是一次“prompt → model → answer”的函数调用，而是两个嵌套闭环。内层 Agent loop 负责一次 run 中的多轮模型—工具循环；外层 AgentSession 在 run 结束后继续判断是否需要重试、压缩或消费扩展新排入的消息。只有两层都不再要求继续，用户任务才 settled。</p>
+
+<whiteboard type="svg" path="@./diagrams/2026-08-21T110722/diagram.svg"></whiteboard>
+
+<h3>AgentSession.prompt 的前置处理</h3>
+<p>packages/coding-agent/src/core/agent-session.ts:1116 的 prompt() 先处理产品层语义：</p>
+<ol>
+  <li>若输入匹配扩展 slash command，命令直接执行，不进入 LLM。</li>
+  <li>压缩进行中时拒绝新 prompt，避免同时改写上下文视图。</li>
+  <li>调用扩展 input 钩子；扩展可拦截、处理或改写输入。</li>
+  <li>展开 Skill 引用和 prompt template，把外部资源转成显式上下文。</li>
+  <li>若 Agent 正在流式运行，普通 prompt 不允许并发进入；调用方必须选择 steer 或 followUp。</li>
+  <li>验证模型和凭证，并在启动前检查自动压缩阈值。</li>
+  <li>组合用户文字、图片、下一轮自定义消息，并执行 before_agent_start 钩子；扩展可注入消息或临时 system prompt。</li>
+  <li>进入 _runAgentPrompt，并等待 Agent 完整 run。</li>
+</ol>
+
+<h3>低层 Agent loop 如何推进</h3>
+<p>packages/agent/src/agent-loop.ts:95 的 runAgentLoop 发出 agent_start 与 turn_start，把输入消息依次发出 message_start / message_end，然后进入 packages/agent/src/agent-loop.ts:155 的 runLoop。每轮都先经过 transformContext，再经过 convertToLlm：前者负责产品裁剪和扩展变换，后者只留下 Provider 能接受的消息结构，并处理跨 Provider 历史兼容。</p>
+<p>Provider 返回的是事件流。Agent 聚合 delta，发出 message_start、若干 message_update 和最终 message_end。最终 AssistantMessage 才是权威消息；JSON/RPC 客户端需要自己拼接 delta，但在 message_end 到达后应以最终消息覆盖临时状态。</p>
+
+<h3>工具调用为何要分成“预检、执行、结算”</h3>
+<p>工具执行从 packages/agent/src/agent-loop.ts:411 开始。设计把“决定能否执行”和“真实执行”拆开，原因是并行工具不能在已经产生副作用之后才发现另一个调用参数无效或被策略阻止。</p>
+<ol>
+  <li><b>参数校验：</b>使用 TypeBox 对模型产出的工具参数做本地 Schema 校验。若模型因 token 长度停止，工具 JSON 可能被截断；此时不执行工具，而是生成错误 ToolResult，让模型下一轮重发。</li>
+  <li><b>beforeToolCall：</b>宿主和扩展可以阻止调用、修改参数或给出 terminate。要注意，扩展在原对象上修改参数后没有再次进行同一轮 TypeBox 校验，这意味着受信扩展承担修改后参数正确性的责任。</li>
+  <li><b>执行模式：</b>默认同一 AssistantMessage 中的多个工具并发执行；只要 Agent 设置为全局串行，或任一工具声明 executionMode=sequential，整批改为串行。</li>
+  <li><b>afterToolCall：</b>可替换工具文本、details、图片、错误和 usage。随后统一进行图片规范化。</li>
+  <li><b>源顺序结算：</b>并发工具的完成事件按真实完成时间到达，但写给模型的 ToolResult 消息仍按原 Assistant 工具调用顺序排列，从而保持 Provider 历史合法。</li>
+</ol>
+<p>批次终止还有一个容易误读的细节：只有整批所有已结算结果都带 terminate=true 才提前结束批次。单个工具 terminate 不会让并行兄弟的结果从历史中凭空消失。</p>
+
+<h2>Agent loop 如何判断“可以结束”</h2>
+<p>Pi 不包含一个独立的“任务语义完成验证器”。默认闭环依据是协议状态，而不是对用户目标做二次评审。一次低层 run 的自然结束条件可以表达为：</p>
+<pre lang="text" caption="低层结束条件"><code>Assistant 没有待执行工具
+AND 没有 steer 消息
+AND 没有 followUp 消息
+AND shouldStopAfterTurn / terminate 没有要求另一种控制转移
+→ emit agent_end</code></pre>
+<p>工具结果或 steer 会直接使内层再开一轮。followUp 的优先级不同：只在 Agent 本来要自然停止时才被取出，因此适合“当前任务完成后再做一件事”；steer 适合“尽快影响下一轮”。两种队列都支持 one-at-a-time 或 all 的 drain 模式。</p>
+<p>agent_end 也不等于对象立刻 idle。Agent 会等待所有 agent_end 监听器完成。AgentSession 的 _handlePostAgentRun（packages/coding-agent/src/core/agent-session.ts:1077）在这里检查三类后续动作：</p>
+<ul>
+  <li>瞬态 Provider 错误是否需要指数退避后重试；上下文溢出不走普通重试，而走压缩恢复。</li>
+  <li>是否已接近上下文阈值，或刚发生 overflow，需要生成压缩摘要。</li>
+  <li>扩展的 agent_end 钩子是否又排入下一轮消息。</li>
+</ul>
+<p>任一条件为真，AgentSession 调用 agent.continue()；全部为假才 settled。由此可见，Pi 的“完成”是<b>控制面没有下一步</b>，不是内建验收器证明仓库状态满足用户需求。需要强验收的团队应通过测试工具、扩展钩子或外层工作流显式加入验证。</p>
+
+<h2>pi-ai：模型无关内核如何容纳模型差异</h2>
+<p>Agent loop 对具体模型基本无感。它依赖统一的 Model、AssistantMessage、Tool 与流式事件抽象；供应商差异集中在 pi-ai。packages/ai/src/models.ts:762 的 createProvider 把一个 Provider 定义为：标识和名称、基础 URL、认证方式、模型目录、可选动态刷新、流式实现，以及必要的能力过滤。</p>
+<p>仓库内置约 40 个 Provider 工厂，覆盖 Anthropic、OpenAI、OpenAI Codex、Google、Vertex、Amazon Bedrock、DeepSeek、Mistral、xAI、OpenRouter、GitHub Copilot、Moonshot/Kimi、MiniMax、Qwen 计划、ZAI 等。API 层并非简单把所有供应商伪装成 OpenAI；它分别实现 Anthropic Messages、OpenAI Responses、OpenAI Completions、OpenAI Codex Responses、Azure、Google Generative AI、Vertex、Bedrock Converse、Mistral Conversations 和 pi-messages，并用 lazy wrapper 降低首次加载成本。</p>
+
+<h3>差异性优化具体在哪里</h3>
+<table>
+  <colgroup><col width="210"/><col width="330"/><col width="380"/></colgroup>
+  <thead><tr><th background-color="light-gray"><p>差异</p></th><th background-color="light-gray"><p>pi-ai 的处理</p></th><th background-color="light-gray"><p>为什么不能只用统一 HTTP 适配</p></th></tr></thead>
+  <tbody>
+    <tr><td><p>角色和消息格式</p></td><td><p>模型 compat 标记声明 developer role、system role、工具结果格式等；convertToLlm 做跨协议转换</p></td><td><p>错误角色会导致请求拒绝，或令模型把系统约束当普通对话</p></td></tr>
+    <tr><td><p>Reasoning / Thinking</p></td><td><p>模型记录声明是否支持推理与 thinking level 映射；保留或规范化 reasoning signature</p></td><td><p>不同 Provider 的推理块、签名和预算参数名称不同，历史重放也有约束</p></td></tr>
+    <tr><td><p>工具 Schema</p></td><td><p>按 Provider 能力选择 strict tool、eager tool input、deferred tool、custom grammar 等</p></td><td><p>并非每个模型都支持相同 JSON Schema 子集或严格模式</p></td></tr>
+    <tr><td><p>工具 ID</p></td><td><p>规范化工具调用 ID，并保持结果与调用一一对应</p></td><td><p>不同协议对字符、长度、历史顺序有不同要求</p></td></tr>
+    <tr><td><p>Prompt cache</p></td><td><p>传 session ID 作为缓存亲和键，并按模型支持设置 cache control / retention</p></td><td><p>缓存标记位置和保留策略是供应商私有协议，错误放置会失去命中</p></td></tr>
+    <tr><td><p>Usage 与费用</p></td><td><p>统一输入、输出、缓存、推理 token 和成本结构</p></td><td><p>Provider 流事件的 usage 时机和字段并不一致</p></td></tr>
+    <tr><td><p>历史中图片</p></td><td><p>按模型输入能力过滤或变换图像内容</p></td><td><p>文本模型不能接受残留图像块，图像限制和编码也不同</p></td></tr>
+  </tbody>
+</table>
+<p>因此“Agent 内核是否和具体大模型有关”的准确答案是：控制状态机不硬绑定某一家模型，但完整产品会按 Provider 和模型能力做协议级、消息级、推理级、工具 Schema 级和缓存级适配。这类优化集中在 pi-ai 的 model compat、API adapter 和消息变换层，而不是为每个模型复制一套 Agent loop。</p>
+
+<h3>JSON 正确率的真正边界</h3>
+<p>Pi 的工具调用有两层防线。第一层由 Provider 决定：模型是否支持 strict tools、原生 JSON Schema、custom grammar 或仅是提示词约束；第二层由本地 TypeBox 校验决定：即使模型返回了 JSON，也必须符合工具参数 Schema 才能执行。不能把“接口返回了 JSON 字符串”和“参数在语义与类型上可执行”视为一回事。</p>
+<callout emoji="🧩" background-color="light-yellow" border-color="orange"><p><b>对 JSON 正确程度的判断：</b>支持 Provider 原生 strict tool schema 的模型通常能减少字段缺失、类型错误和多余属性；不支持 strict schema 的模型更多依赖提示词和采样能力，本地校验会阻止错误参数产生副作用，但会多一次“错误 ToolResult → 模型修复 → 重试”的循环。Pi 没有宣称所有模型在 JSON 产出上等价，它通过能力标志选择最强约束，再用本地校验兜底。</p></callout>
+
+<h2>工具系统：定义优先、生命周期可拦截</h2>
+<p>默认 coding 工具是 read、bash、edit、write；grep、find、ls 等也可作为可用工具按配置启用。system prompt 会根据当前实际工具动态拼接对应操作说明，而不是永远告诉模型不存在的能力。工具定义包括名称、说明、TypeBox 参数 Schema、execute 函数、执行模式和可选流式更新，因此 SDK 自定义工具与扩展工具可以进入同一批处理算法。</p>
+
+<h3>文件与 Shell 工具</h3>
+<ul>
+  <li><b>read：</b>按文本或图像类型读取，并对超大结果截断，避免一次工具输出占满上下文。</li>
+  <li><b>bash：</b>以当前操作系统用户执行 Shell，合并流式 stdout / stderr；超时或 abort 时终止进程树。默认还会注入 PI_SESSION_* 等会话环境信息。</li>
+  <li><b>edit / write：</b>文件突变通过 mutation queue 串行化，防止同一进程中并发写入互相覆盖；这解决的是进程内竞态，不是跨进程事务。</li>
+</ul>
+<p>工具的 usage、details、图片与错误都能进入 ToolResult。工具结果不是日志旁路，而是模型下一轮推理所需的正式消息，这正是源顺序结算的重要性。</p>
+
+<h3>扩展为何强大，也为何必须受信</h3>
+<p>扩展使用 Jiti 在 Pi 进程内加载 TypeScript / JavaScript，可注册工具、命令、Provider、主题、按键、渲染器，也能监听或改写 input、context、before_agent_start、message_end、tool_call、tool_result、Provider 请求头、响应、会话切换、压缩和树导航。扩展上下文还可创建、切换或 fork 会话，改变模型与 thinking level，加入自定义消息和会话条目。</p>
+<p>项目 trust 只决定是否加载项目本地设置、资源、包和扩展，并不是逐工具的权限审批。扩展一旦被信任，就与 Pi 进程同权。会话替换或资源重载时，AgentSession 会让旧扩展上下文失效，避免扩展继续操作已经被替换的会话对象，但这不等于沙箱。</p>
+
+<h2>会话记忆：追加式 JSONL 树，而不是反复覆盖聊天数组</h2>
+<p>当前 SessionManager 的格式版本为 3（packages/coding-agent/src/core/session-manager.ts:30）。一个会话文件由 header 和一系列 entry 组成，每个 entry 有短 ID、parentId、timestamp 与类型。类型包括 message、thinking_level_change、model_change、compaction、branch_summary、custom、custom_message、label、session_info。</p>
+
+<h3>树结构解决了什么问题</h3>
+<p>SessionManager 不修改或删除旧 entry。当前 leaf 指向选中的历史分支；从任意旧节点继续输入时，新 entry 以该节点为 parent，自然形成分叉。这使“回到过去试另一条路”不需要复制整段历史，也不会丢失被放弃的路径。</p>
+<p>packages/coding-agent/src/core/session-manager.ts:461 的 buildSessionContext 从 root 沿 parent 链走到当前 leaf，解析最近一次 model_change 和 thinking_level_change，并把树投影成模型所需的线性消息。custom 记录默认不进入模型，custom_message 会进入模型，标签等 UI 元数据也不会污染上下文。</p>
+
+<h3>压缩不是删除，而是改变上下文视图</h3>
+<p>当上下文过长时，Pi 让模型生成摘要，并记录本次压缩的 summary、firstKeptEntryId、tokensBefore、usage 和细节。以后 buildSessionContext 用“摘要 + 从 firstKeptEntryId 开始保留的尾部 + 压缩之后新消息”替换完整历史。原始 entry 仍留在 JSONL，所以可以查看、分支或做审计。</p>
+<p>压缩有三种入口：</p>
+<ul>
+  <li>用户手动触发并可提供自定义摘要指令。</li>
+  <li>接近上下文阈值时自动触发，通常不重做刚完成的 Provider turn。</li>
+  <li>Provider 报 context overflow 时，先从内存状态移除可重试的错误 / 截断 Assistant，再压缩并重试一次。</li>
+</ul>
+<p>分支导航也可以为被放弃路径生成 branch summary；fork 则创建新的 JSONL 文件，复制所选 root-to-leaf 路径，并记录 parentSession。前者仍在同一棵树内，后者形成独立会话文件。</p>
+
+<h3>当前持久化的可靠性边界</h3>
+<p>AgentSession 在 message_end 阶段把最终用户、Assistant 或 ToolResult 追加到 SessionManager；中间 message_update 只用于实时 UI。新会话在出现第一条 Assistant 之前还可能不创建文件。因此当前机制提供的是<b>结算消息级恢复</b>：</p>
+<ul>
+  <li>崩溃发生在 Provider 流式输出中途：部分 Assistant 草稿丢失，恢复到上一个已结算消息。</li>
+  <li>bash / edit / write 已产生真实副作用，但进程在 ToolResult 落盘前崩溃：磁盘可能已改变，会话却不知道该工具已结算。</li>
+  <li>用户重试任务时，不能由现有 JSONL 自动证明某个外部副作用从未发生，存在重复执行风险。</li>
+</ul>
+<p>这不是 append-only 树的 bug，而是“对话记忆”与“耐久工作流”之间的边界；下一代 Harness 文档中的 intent/effect/settlement effect sandwich 正是要把操作程序计数器与副作用结算变成可恢复事实。</p>
+
+<h2>TUI 与四种 I/O 模式</h2>
+<p>Pi 的四种运行模式共享同一个 AgentSession：</p>
+<ul>
+  <li><b>interactive：</b>完整终端 UI，订阅事件并差分渲染消息、工具、状态、选择器和覆盖层。</li>
+  <li><b>print：</b>执行单次任务，最终只打印文本结果。</li>
+  <li><b>json：</b>把 AgentSession 事件输出为 JSON Lines，适合脚本采集；message_update 只含 delta，message_end 权威。</li>
+  <li><b>rpc：</b>stdin/stdout JSON Lines 命令协议，支持 prompt、steer、follow_up、abort、状态、模型、thinking、压缩、重试、bash、会话树等操作。</li>
+</ul>
+<p>pi-tui 的核心是差分输出：组件渲染为终端行，TUI 比较新旧帧，只更新变化区域；覆盖层可以在主内容之上显示选择器或对话框。硬件光标标记用于输入法定位，终端初始化还协商 Kitty 键盘协议与 bracketed paste。由于控制状态都在 AgentSession 和 Agent 中，TUI 重绘不会改变 Agent 行为。</p>
+
+<h2>两套远程控制面不要混淆</h2>
+<table>
+  <colgroup><col width="220"/><col width="350"/><col width="350"/></colgroup>
+  <thead><tr><th background-color="light-gray"><p>维度</p></th><th background-color="light-gray"><p>coding-agent --mode rpc</p></th><th background-color="light-gray"><p>pi-protocol / pi-server / pi-client</p></th></tr></thead>
+  <tbody>
+    <tr><td><p>传输</p></td><td><p>stdin/stdout 上的 JSON Lines</p></td><td><p>带协议版本握手的 CBOR 帧</p></td></tr>
+    <tr><td><p>执行对象</p></td><td><p>本机同一个成熟 AgentSession</p></td><td><p>服务端会话运行时，由服务注入 PiSessionRuntime</p></td></tr>
+    <tr><td><p>状态模型</p></td><td><p>命令响应 + AgentSession 事件</p></td><td><p>权威 snapshot + 增量 progress</p></td></tr>
+    <tr><td><p>典型用途</p></td><td><p>IDE、父进程或脚本控制本机 Pi</p></td><td><p>远程会话附着、重连、多客户端服务</p></td></tr>
+    <tr><td><p>成熟度</p></td><td background-color="light-green"><p>默认产品的一种模式</p></td><td background-color="light-orange"><p>实验服务路径，需要实现运行适配器</p></td></tr>
+  </tbody>
+</table>
+<p>packages/server/src/types.ts:42 的 PiSessionRuntime 是一个端口，而不是现成的默认 AgentSession。服务器负责连接与 attach / detach、会话列表、prompt / steer / abort / set_model / set_thinking 的路由；服务必须提供真正的执行实现。因此“仓库有 server 包”不等于执行内核自动变成分布式。</p>
+
+<h2>AgentHarness：设计愿景与 0.84.2 的实际成熟度</h2>
+<p>新 Harness 的设计精髓是把 Agent 运行从“内存中的一次 async 调用”提升为“可从持久事实重放的状态机”。设计文档定义了不可变 entry 树、模型与 thinking 寄存器、usage ledger、lane、operation state、writer lease，以及 intent → effect → settlement 的 effect sandwich。理论上，崩溃恢复时可以根据持久化程序计数器判断副作用尚未开始、正在不确定区间，还是已经结算。</p>
+<p>0.84.2 已实现的基础包括：</p>
+<ul>
+  <li>通用 Session / Repository 抽象，以及 Memory、JSONL 和 Node SQLite 后端。</li>
+  <li>SQLite migration、物化视图、可选 FTS 和 writer lease 相关测试。</li>
+  <li>AgentHarness、lane、run / compaction / resume / abort 等类型和结果模型。</li>
+  <li>coding-agent 的 createCodingAgentHarness，可把默认 system prompt 以及 read、bash、edit、write 包装成 Harness 工具定义。</li>
+  <li>pi-protocol、pi-client 和 pi-server 的远程控制基础。</li>
+</ul>
+<p>但 packages/agent/src/harness/agent-harness.ts:351 发现已有 record 时直接抛 HarnessNotImplemented("create.restore")，:365-383 的 prompt、compact、resume、abort 也统一进入 notImplemented；watch、事件和 hooks scaffold 同样未接通。packages/coding-agent/src/server/create-harness.ts:80 只负责把 coding 默认能力组装到这个骨架，并没有补齐耐久执行器。</p>
+<callout emoji="🚧" background-color="light-orange" border-color="orange"><p><b>成熟度结论：</b>可以把 AgentHarness 写成 Pi 的明确架构方向和已落地的存储 / 协议基础，不能把它写成 0.84.2 用户已经能依赖的耐久 Agent loop。当前稳定行为仍应以 AgentSession + Agent + JSONL SessionManager 为准。</p></callout>
+
+<h2>安全边界：默认不是权限沙箱</h2>
+<p>根 README:40 明确说明：Pi 不包含限制文件系统、进程、网络或凭证访问的内建权限系统，默认继承启动它的用户与进程权限。这一事实要和 project trust 分开理解：</p>
+<ul>
+  <li>project trust 决定是否加载项目内设置、资源、安装包和扩展，防止进入陌生仓库时自动执行项目代码。</li>
+  <li>它不是 read / bash / edit / write 的逐次审批器，也不会限制扩展访问主机 API。</li>
+  <li>受信扩展在 Pi 进程内运行；自定义扩展工具同样不自动进入隔离环境。</li>
+</ul>
+<p>仓库文档提供三类隔离思路：Gondolin 扩展把内建工具和感叹号命令送入本地 Linux micro-VM，同时把认证留在主机；Docker 把整个 Pi 放入容器，但密钥也进入容器；OpenShell 以策略控制文件、进程、网络、凭证和推理访问。选择哪一种取决于希望隔离“工具副作用”还是“整个 Agent 进程”。</p>
+
+<h2>可靠性与供应链细节</h2>
+<p>仓库对依赖安装采取较保守的工程策略：依赖精确固定，版本脚本使用 npm install --package-lock-only --ignore-scripts，检查任务验证 pinned dependencies 与 coding-agent shrinkwrap，发布 coding-agent 前生成 npm-shrinkwrap.json。这降低锁文件漂移和依赖生命周期脚本风险，但不改变运行时扩展与 Shell 同权的事实。</p>
+<p>当前运行时还做了几项局部可靠性保护：</p>
+<ul>
+  <li>Agent 对同一实例维持单一 active run，避免两个 prompt 同时改写消息序列。</li>
+  <li>文件 mutation queue 使进程内 edit / write 串行。</li>
+  <li>Provider 动态目录刷新使用代次 fencing，避免较早的网络响应覆盖较新的状态。</li>
+  <li>会话、模型与 thinking 采用追加事件恢复，避免频繁覆盖大 JSON 对象。</li>
+  <li>临时 Provider 错误与上下文 overflow 使用两条不同恢复路径，减少无意义重试。</li>
+</ul>
+<p>这些机制保证“单进程交互式 Agent”足够稳健，但尚不构成跨进程租约、崩溃后自动续跑或外部副作用 exactly-once。评估 Pi 是否适合后台长期任务时，应按这一边界设计外层监督器。</p>
+
+<h2>设计精髓与权衡</h2>
+<h3>精髓一：把状态机做小，把产品能力放在边缘</h3>
+<p>agentLoop 只处理消息、Provider 流、工具、队列和终止；会话、UI、扩展、压缩与 Coding 工具留给 AgentSession。小内核更容易嵌入和测试，代价是理解完整行为必须同时看两层，不能只读 agent-loop.ts。</p>
+
+<h3>精髓二：事件既是 UI 协议，也是持久化边界</h3>
+<p>message_update 支撑即时显示，message_end 给出权威结算消息；AgentSession 正是在 message_end 把消息落到 JSONL。统一事件使 TUI、JSON、RPC、扩展和会话存储共享同一生命周期，但也让“结算消息之前的进度”天然是易失状态。</p>
+
+<h3>精髓三：追加日志让分支、压缩与审计统一</h3>
+<p>分支不是复制数组，压缩不是删历史，模型切换也不是覆盖 header；它们都是新增 entry，再由当前 leaf 投影出运行上下文。这种事件化设计简单而可解释，也为下一代 durable Session 提供了迁移基础。</p>
+
+<h3>精髓四：模型差异通过能力与转换隔离</h3>
+<p>Agent loop 不出现一长串“如果是 Claude / GPT / Gemini”判断。Provider 和 model compat 描述协议能力，消息变换处理历史差异，本地 Schema 校验守住工具边界。这样既保持内核模型无关，又承认不同模型在 JSON、thinking、cache 与工具能力上并不等价。</p>
+
+<h3>精髓五：用两阶段演进解决耐久化，而不是污染成熟 CLI</h3>
+<p>0.84.2 没有把未完成的 Harness 强行接入默认路径，而是先落地 Session Repository、SQLite、lease、协议与类型骨架。这降低对现有 CLI 的回归风险；代价是仓库在一段时间内存在两套名称相似、成熟度不同的 session / harness 概念，阅读者必须明确自己追踪的是哪条调用链。</p>
+
+<h2>适用场景与选型建议</h2>
+<table>
+  <colgroup><col width="300"/><col width="270"/><col width="360"/></colgroup>
+  <thead><tr><th background-color="light-gray"><p>场景</p></th><th background-color="light-gray"><p>匹配度</p></th><th background-color="light-gray"><p>原因 / 补充措施</p></th></tr></thead>
+  <tbody>
+    <tr><td><p>本机交互式 Coding Agent</p></td><td background-color="light-green"><p>高</p></td><td><p>AgentSession、工具、TUI、分支、压缩和多 Provider 已成熟</p></td></tr>
+    <tr><td><p>嵌入 IDE 或父进程</p></td><td background-color="light-green"><p>高</p></td><td><p>可用 SDK 或成熟的 --mode rpc；需要以 message_end 为权威</p></td></tr>
+    <tr><td><p>定制模型 / 私有网关</p></td><td background-color="light-green"><p>高</p></td><td><p>Provider 扩展、models.json、请求 / 响应钩子与兼容标志完整</p></td></tr>
+    <tr><td><p>强权限审批环境</p></td><td background-color="light-yellow"><p>需外加控制</p></td><td><p>默认无逐工具权限系统；使用沙箱、策略代理或扩展审批</p></td></tr>
+    <tr><td><p>长时间无人值守、崩溃后自动续跑</p></td><td background-color="light-orange"><p>当前默认路径不足</p></td><td><p>需要外层监督与幂等工具；不要把 Harness 设计文档当已交付能力</p></td></tr>
+    <tr><td><p>副作用精确一次的生产工作流</p></td><td background-color="light-orange"><p>不直接满足</p></td><td><p>JSONL 是消息级持久化，工具副作用与结算不在同一事务</p></td></tr>
+  </tbody>
+</table>
+
+<h2>源码导航</h2>
+<table>
+  <colgroup><col width="400"/><col width="530"/></colgroup>
+  <thead><tr><th background-color="light-gray"><p>入口 / 文件</p></th><th background-color="light-gray"><p>阅读目的</p></th></tr></thead>
+  <tbody>
+    <tr><td><p>packages/coding-agent/src/main.ts:119-128</p></td><td><p>四种模式如何选择</p></td></tr>
+    <tr><td><p>packages/coding-agent/src/core/sdk.ts:171-330</p></td><td><p>默认 CLI 如何创建 Agent、ModelRuntime、SessionManager 与 AgentSession</p></td></tr>
+    <tr><td><p>packages/coding-agent/src/core/agent-session.ts:1063-1200</p></td><td><p>prompt 前处理与外层 post-run 继续条件</p></td></tr>
+    <tr><td><p>packages/agent/src/agent.ts:348-482</p></td><td><p>active run、steer / followUp 队列、run 快照与事件监听屏障</p></td></tr>
+    <tr><td><p>packages/agent/src/agent-loop.ts:95-274</p></td><td><p>低层 turn 循环、停止判断和 followUp</p></td></tr>
+    <tr><td><p>packages/agent/src/agent-loop.ts:411-582</p></td><td><p>工具串行 / 并行、预检、源顺序结算和 terminate</p></td></tr>
+    <tr><td><p>packages/coding-agent/src/core/session-manager.ts:30,461+</p></td><td><p>JSONL v3 和 root-to-leaf 上下文投影</p></td></tr>
+    <tr><td><p>packages/ai/src/models.ts:762+</p></td><td><p>Provider 模型、动态目录与能力抽象</p></td></tr>
+    <tr><td><p>packages/ai/src/providers/all.ts</p></td><td><p>内置 Provider 工厂集合</p></td></tr>
+    <tr><td><p>packages/coding-agent/src/modes/rpc/rpc-mode.ts</p></td><td><p>本地 JSONL RPC 控制面</p></td></tr>
+    <tr><td><p>packages/server/src/types.ts:42+</p></td><td><p>实验服务端要求注入的 PiSessionRuntime</p></td></tr>
+    <tr><td><p>packages/agent/src/harness/agent-harness.ts:305-383</p></td><td><p>AgentHarness API 与未实现操作的真实边界</p></td></tr>
+    <tr><td><p>packages/coding-agent/src/server/create-harness.ts:80+</p></td><td><p>Coding 工具如何被包装进新 Harness 骨架</p></td></tr>
+    <tr><td><p>packages/agent/docs/harness.md</p></td><td><p>下一代 durable runtime 的完整设计目标；阅读时需与实际实现区分</p></td></tr>
+    <tr><td><p>README.md:40</p></td><td><p>默认权限与沙箱边界</p></td></tr>
+  </tbody>
+</table>
+
+<callout emoji="✅" background-color="light-green" border-color="green"><p><b>最终判断：</b>Pi 0.84.2 的成熟优势是“小而清晰的 Agent 状态机 + 强组合层 + 多 Provider 深度适配 + 可分支的追加会话树 + 高自由度扩展”。它不是依靠某个庞大编排框架运行，也没有把所有模型压成最低公分母。需要谨慎的地方是默认权限很宽、消息落盘不等于副作用事务，以及下一代 AgentHarness 在本版本尚未完成执行闭环。</p></callout>
