@@ -1,0 +1,26 @@
+agent/browser-use-0.13.8/diagrams/2026-08-24T174351/diagram.svg
+  s_d40cdab206ba5f::t_314fad4a1ee5f0 39,46-47,53,71,79,90,92
+  s_d40cdab206ba5f::t_9e52e1dc387e91 1-38,40-45,48-52,54-70,72-78,80-89,91,93-117
+agent/browser-use-0.13.8/browser-use-analysis.xml
+  s_d40cdab206ba5f::t_58aff970927d8e 1-436
+agent/browser-use-0.13.8/diagrams/2026-08-24T174352/diagram.svg
+  s_d40cdab206ba5f::t_314fad4a1ee5f0 29,35,60,62-63,73,76,117,123,125,127-128
+  s_d40cdab206ba5f::t_b4bc58c31d42ba 31
+  s_d40cdab206ba5f::t_9e52e1dc387e91 1-28,30,32-34,36-59,61,64-72,74-75,77-116,118-122,124,126,129
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.23",
+  "base_commit_sha": "c5bb908dfb508c3424994324788f403f9686dead",
+  "prompts": {},
+  "sessions": {
+    "s_d40cdab206ba5f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019fcb85-e584-7191-b51e-5395df4e1a34",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "paul.王群 <paul.wangqun@ksher.com>"
+    }
+  }
+}
