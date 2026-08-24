@@ -1,0 +1,23 @@
+pi-0.84.2/diagrams/2026-08-21T110721/diagram.svg
+  s_d40cdab206ba5f::t_b192aadb5d3093 1-123
+pi-0.84.2/diagrams/2026-08-21T110722/diagram.svg
+  s_d40cdab206ba5f::t_82b6887920c9d5 1-139
+pi-0.84.2/analysis-output/pi-0.84.2-analysis.xml
+  s_d40cdab206ba5f::t_b3a8dd897cff01 1-277
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.23",
+  "base_commit_sha": "062f044f52dfe2d61206fb53b81f28db683fa93d",
+  "prompts": {},
+  "sessions": {
+    "s_d40cdab206ba5f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019fcb85-e584-7191-b51e-5395df4e1a34",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "paul.王群 <paul.wangqun@ksher.com>"
+    }
+  }
+}
