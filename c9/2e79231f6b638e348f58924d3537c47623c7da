@@ -1,0 +1,972 @@
+agent/browser-use-0.13.8/.dockerignore
+  h_1dd1fcf24cf03b 1-46
+agent/browser-use-0.13.8/.env.example
+  h_1dd1fcf24cf03b 1-70
+agent/browser-use-0.13.8/.gitattributes
+  h_1dd1fcf24cf03b 1-2
+agent/browser-use-0.13.8/.github/.git-blame-ignore-revs
+  h_1dd1fcf24cf03b 1-2
+agent/browser-use-0.13.8/.github/CONTRIBUTING.md
+  h_1dd1fcf24cf03b 1-8
+agent/browser-use-0.13.8/.github/ISSUE_TEMPLATE/1_element_detection_bug.yml
+  h_1dd1fcf24cf03b 1-114
+agent/browser-use-0.13.8/.github/ISSUE_TEMPLATE/2_bug_report.yml
+  h_1dd1fcf24cf03b 1-77
+agent/browser-use-0.13.8/.github/ISSUE_TEMPLATE/3_feature_request.yml
+  h_1dd1fcf24cf03b 1-93
+agent/browser-use-0.13.8/.github/ISSUE_TEMPLATE/4_docs_issue.yml
+  h_1dd1fcf24cf03b 1-55
+agent/browser-use-0.13.8/.github/ISSUE_TEMPLATE/config.yml
+  h_1dd1fcf24cf03b 1-11
+agent/browser-use-0.13.8/.github/SECURITY.md
+  h_1dd1fcf24cf03b 1-19
+agent/browser-use-0.13.8/.github/workflows/build-base-image.yml.disabled
+  h_1dd1fcf24cf03b 1-43
+agent/browser-use-0.13.8/.github/workflows/claude.yml
+  h_1dd1fcf24cf03b 1-150
+agent/browser-use-0.13.8/.github/workflows/cloud_evals.yml
+  h_1dd1fcf24cf03b 1-35
+agent/browser-use-0.13.8/.github/workflows/docker.yml
+  h_1dd1fcf24cf03b 1-76
+agent/browser-use-0.13.8/.github/workflows/eval-on-pr.yml
+  h_1dd1fcf24cf03b 1-56
+agent/browser-use-0.13.8/.github/workflows/install-script.yml
+  h_1dd1fcf24cf03b 1-125
+agent/browser-use-0.13.8/.github/workflows/lint.yml
+  h_1dd1fcf24cf03b 1-54
+agent/browser-use-0.13.8/.github/workflows/package.yaml
+  h_1dd1fcf24cf03b 1-64
+agent/browser-use-0.13.8/.github/workflows/publish.yml
+  h_1dd1fcf24cf03b 1-142
+agent/browser-use-0.13.8/.github/workflows/stale-bot.yml
+  h_1dd1fcf24cf03b 1-108
+agent/browser-use-0.13.8/.github/workflows/test.yaml
+  h_1dd1fcf24cf03b 1-337
+agent/browser-use-0.13.8/.gitignore
+  h_1dd1fcf24cf03b 1-87
+agent/browser-use-0.13.8/.pre-commit-config.yaml
+  h_1dd1fcf24cf03b 1-67
+agent/browser-use-0.13.8/.python-version
+  h_1dd1fcf24cf03b 1
+agent/browser-use-0.13.8/AGENTS.md
+  h_1dd1fcf24cf03b 1-1017
+agent/browser-use-0.13.8/BETA_AGENT_INTEGRATION_FEATURES.md
+  h_1dd1fcf24cf03b 1-348
+agent/browser-use-0.13.8/CLAUDE.md
+  h_1dd1fcf24cf03b 1-163
+agent/browser-use-0.13.8/CLOUD.md
+  h_1dd1fcf24cf03b 1-2704
+agent/browser-use-0.13.8/Dockerfile
+  h_1dd1fcf24cf03b 1-213
+agent/browser-use-0.13.8/Dockerfile.fast
+  h_1dd1fcf24cf03b 1-31
+agent/browser-use-0.13.8/LICENSE
+  h_1dd1fcf24cf03b 1-21
+agent/browser-use-0.13.8/README.md
+  h_1dd1fcf24cf03b 1-306
+agent/browser-use-0.13.8/bin/lint.sh
+  h_1dd1fcf24cf03b 1-251
+agent/browser-use-0.13.8/bin/setup.sh
+  h_1dd1fcf24cf03b 1-52
+agent/browser-use-0.13.8/bin/test.sh
+  h_1dd1fcf24cf03b 1-9
+agent/browser-use-0.13.8/browser_use/README.md
+  h_1dd1fcf24cf03b 1-51
+agent/browser-use-0.13.8/browser_use/__init__.py
+  h_1dd1fcf24cf03b 1-172
+agent/browser-use-0.13.8/browser_use/actor/README.md
+  h_1dd1fcf24cf03b 1-251
+agent/browser-use-0.13.8/browser_use/actor/__init__.py
+  h_1dd1fcf24cf03b 1-11
+agent/browser-use-0.13.8/browser_use/actor/element.py
+  h_1dd1fcf24cf03b 1-1182
+agent/browser-use-0.13.8/browser_use/actor/mouse.py
+  h_1dd1fcf24cf03b 1-152
+agent/browser-use-0.13.8/browser_use/actor/page.py
+  h_1dd1fcf24cf03b 1-565
+agent/browser-use-0.13.8/browser_use/actor/playground/flights.py
+  h_1dd1fcf24cf03b 1-41
+agent/browser-use-0.13.8/browser_use/actor/playground/mixed_automation.py
+  h_1dd1fcf24cf03b 1-54
+agent/browser-use-0.13.8/browser_use/actor/playground/playground.py
+  h_1dd1fcf24cf03b 1-236
+agent/browser-use-0.13.8/browser_use/actor/utils.py
+  h_1dd1fcf24cf03b 1-176
+agent/browser-use-0.13.8/browser_use/agent/__init__.py
+  h_1dd1fcf24cf03b 1-32
+agent/browser-use-0.13.8/browser_use/agent/cloud_events.py
+  h_1dd1fcf24cf03b 1-284
+agent/browser-use-0.13.8/browser_use/agent/gif.py
+  h_1dd1fcf24cf03b 1-429
+agent/browser-use-0.13.8/browser_use/agent/judge.py
+  h_1dd1fcf24cf03b 1-225
+agent/browser-use-0.13.8/browser_use/agent/message_manager/service.py
+  h_1dd1fcf24cf03b 1-600
+agent/browser-use-0.13.8/browser_use/agent/message_manager/utils.py
+  h_1dd1fcf24cf03b 1-51
+agent/browser-use-0.13.8/browser_use/agent/message_manager/views.py
+  h_1dd1fcf24cf03b 1-101
+agent/browser-use-0.13.8/browser_use/agent/prompts.py
+  h_1dd1fcf24cf03b 1-600
+agent/browser-use-0.13.8/browser_use/agent/service.py
+  h_1dd1fcf24cf03b 1-4166
+agent/browser-use-0.13.8/browser_use/agent/system_prompts/__init__.py
+  h_1dd1fcf24cf03b 1
+agent/browser-use-0.13.8/browser_use/agent/system_prompts/system_prompt.md
+  h_1dd1fcf24cf03b 1-270
+agent/browser-use-0.13.8/browser_use/agent/system_prompts/system_prompt_anthropic_flash.md
+  h_1dd1fcf24cf03b 1-247
+agent/browser-use-0.13.8/browser_use/agent/system_prompts/system_prompt_browser_use.md
+  h_1dd1fcf24cf03b 1-18
+agent/browser-use-0.13.8/browser_use/agent/system_prompts/system_prompt_browser_use_flash.md
+  h_1dd1fcf24cf03b 1-15
+agent/browser-use-0.13.8/browser_use/agent/system_prompts/system_prompt_browser_use_no_thinking.md
+  h_1dd1fcf24cf03b 1-17
+agent/browser-use-0.13.8/browser_use/agent/system_prompts/system_prompt_flash.md
+  h_1dd1fcf24cf03b 1-16
+agent/browser-use-0.13.8/browser_use/agent/system_prompts/system_prompt_flash_anthropic.md
+  h_1dd1fcf24cf03b 1-31
+agent/browser-use-0.13.8/browser_use/agent/system_prompts/system_prompt_no_thinking.md
+  h_1dd1fcf24cf03b 1-246
+agent/browser-use-0.13.8/browser_use/agent/variable_detector.py
+  h_1dd1fcf24cf03b 1-276
+agent/browser-use-0.13.8/browser_use/agent/views.py
+  h_1dd1fcf24cf03b 1-1002
+agent/browser-use-0.13.8/browser_use/beta/__init__.py
+  h_1dd1fcf24cf03b 1-72
+agent/browser-use-0.13.8/browser_use/beta/service.py
+  h_1dd1fcf24cf03b 1-6811
+agent/browser-use-0.13.8/browser_use/browser/__init__.py
+  h_1dd1fcf24cf03b 1-41
+agent/browser-use-0.13.8/browser_use/browser/_cdp_timeout.py
+  h_1dd1fcf24cf03b 1-125
+agent/browser-use-0.13.8/browser_use/browser/chrome.py
+  h_1dd1fcf24cf03b 1-126
+agent/browser-use-0.13.8/browser_use/browser/cloud/cloud.py
+  h_1dd1fcf24cf03b 1-210
+agent/browser-use-0.13.8/browser_use/browser/cloud/views.py
+  h_1dd1fcf24cf03b 1-96
+agent/browser-use-0.13.8/browser_use/browser/demo_mode.py
+  h_1dd1fcf24cf03b 1-922
+agent/browser-use-0.13.8/browser_use/browser/events.py
+  h_1dd1fcf24cf03b 1-667
+agent/browser-use-0.13.8/browser_use/browser/profile.py
+  h_1dd1fcf24cf03b 1-1288
+agent/browser-use-0.13.8/browser_use/browser/python_highlights.py
+  h_1dd1fcf24cf03b 1-546
+agent/browser-use-0.13.8/browser_use/browser/session.py
+  h_1dd1fcf24cf03b 1-4133
+agent/browser-use-0.13.8/browser_use/browser/session_manager.py
+  h_1dd1fcf24cf03b 1-918
+agent/browser-use-0.13.8/browser_use/browser/video_recorder.py
+  h_1dd1fcf24cf03b 1-141
+agent/browser-use-0.13.8/browser_use/browser/views.py
+  h_1dd1fcf24cf03b 1-202
+agent/browser-use-0.13.8/browser_use/browser/watchdog_base.py
+  h_1dd1fcf24cf03b 1-321
+agent/browser-use-0.13.8/browser_use/browser/watchdogs/aboutblank_watchdog.py
+  h_1dd1fcf24cf03b 1-259
+agent/browser-use-0.13.8/browser_use/browser/watchdogs/captcha_watchdog.py
+  h_1dd1fcf24cf03b 1-207
+agent/browser-use-0.13.8/browser_use/browser/watchdogs/crash_watchdog.py
+  h_1dd1fcf24cf03b 1-336
+agent/browser-use-0.13.8/browser_use/browser/watchdogs/default_action_watchdog.py
+  h_1dd1fcf24cf03b 1-3746
+agent/browser-use-0.13.8/browser_use/browser/watchdogs/dom_watchdog.py
+  h_1dd1fcf24cf03b 1-877
+agent/browser-use-0.13.8/browser_use/browser/watchdogs/downloads_watchdog.py
+  h_1dd1fcf24cf03b 1-1503
+agent/browser-use-0.13.8/browser_use/browser/watchdogs/har_recording_watchdog.py
+  h_1dd1fcf24cf03b 1-779
+agent/browser-use-0.13.8/browser_use/browser/watchdogs/local_browser_watchdog.py
+  h_1dd1fcf24cf03b 1-506
+agent/browser-use-0.13.8/browser_use/browser/watchdogs/permissions_watchdog.py
+  h_1dd1fcf24cf03b 1-43
+agent/browser-use-0.13.8/browser_use/browser/watchdogs/popups_watchdog.py
+  h_1dd1fcf24cf03b 1-145
+agent/browser-use-0.13.8/browser_use/browser/watchdogs/recording_watchdog.py
+  h_1dd1fcf24cf03b 1-223
+agent/browser-use-0.13.8/browser_use/browser/watchdogs/screenshot_watchdog.py
+  h_1dd1fcf24cf03b 1-88
+agent/browser-use-0.13.8/browser_use/browser/watchdogs/security_watchdog.py
+  h_1dd1fcf24cf03b 1-296
+agent/browser-use-0.13.8/browser_use/browser/watchdogs/storage_state_watchdog.py
+  h_1dd1fcf24cf03b 1-373
+agent/browser-use-0.13.8/browser_use/cli.py
+  h_1dd1fcf24cf03b 1-464
+agent/browser-use-0.13.8/browser_use/config.py
+  h_1dd1fcf24cf03b 1-525
+agent/browser-use-0.13.8/browser_use/controller/__init__.py
+  h_1dd1fcf24cf03b 1-3
+agent/browser-use-0.13.8/browser_use/dom/enhanced_snapshot.py
+  h_1dd1fcf24cf03b 1-181
+agent/browser-use-0.13.8/browser_use/dom/markdown_extractor.py
+  h_1dd1fcf24cf03b 1-548
+agent/browser-use-0.13.8/browser_use/dom/playground/extraction.py
+  h_1dd1fcf24cf03b 1-312
+agent/browser-use-0.13.8/browser_use/dom/playground/multi_act.py
+  h_1dd1fcf24cf03b 1-32
+agent/browser-use-0.13.8/browser_use/dom/serializer/clickable_elements.py
+  h_1dd1fcf24cf03b 1-246
+agent/browser-use-0.13.8/browser_use/dom/serializer/eval_serializer.py
+  h_1dd1fcf24cf03b 1-480
+agent/browser-use-0.13.8/browser_use/dom/serializer/html_serializer.py
+  h_1dd1fcf24cf03b 1-298
+agent/browser-use-0.13.8/browser_use/dom/serializer/paint_order.py
+  h_1dd1fcf24cf03b 1-225
+agent/browser-use-0.13.8/browser_use/dom/serializer/serializer.py
+  h_1dd1fcf24cf03b 1-1332
+agent/browser-use-0.13.8/browser_use/dom/service.py
+  h_1dd1fcf24cf03b 1-1231
+agent/browser-use-0.13.8/browser_use/dom/utils.py
+  h_1dd1fcf24cf03b 1-129
+agent/browser-use-0.13.8/browser_use/dom/views.py
+  h_1dd1fcf24cf03b 1-1043
+agent/browser-use-0.13.8/browser_use/exceptions.py
+  h_1dd1fcf24cf03b 1-5
+agent/browser-use-0.13.8/browser_use/filesystem/file_system.py
+  h_1dd1fcf24cf03b 1-941
+agent/browser-use-0.13.8/browser_use/init_cmd.py
+  h_1dd1fcf24cf03b 1-448
+agent/browser-use-0.13.8/browser_use/integrations/gmail/__init__.py
+  h_1dd1fcf24cf03b 1-24
+agent/browser-use-0.13.8/browser_use/integrations/gmail/actions.py
+  h_1dd1fcf24cf03b 1-115
+agent/browser-use-0.13.8/browser_use/integrations/gmail/service.py
+  h_1dd1fcf24cf03b 1-225
+agent/browser-use-0.13.8/browser_use/llm/README.md
+  h_1dd1fcf24cf03b 1-25
+agent/browser-use-0.13.8/browser_use/llm/__init__.py
+  h_1dd1fcf24cf03b 1-161
+agent/browser-use-0.13.8/browser_use/llm/anthropic/chat.py
+  h_1dd1fcf24cf03b 1-520
+agent/browser-use-0.13.8/browser_use/llm/anthropic/serializer.py
+  h_1dd1fcf24cf03b 1-328
+agent/browser-use-0.13.8/browser_use/llm/aws/__init__.py
+  h_1dd1fcf24cf03b 1-36
+agent/browser-use-0.13.8/browser_use/llm/aws/chat_anthropic.py
+  h_1dd1fcf24cf03b 1-274
+agent/browser-use-0.13.8/browser_use/llm/aws/chat_bedrock.py
+  h_1dd1fcf24cf03b 1-279
+agent/browser-use-0.13.8/browser_use/llm/aws/serializer.py
+  h_1dd1fcf24cf03b 1-257
+agent/browser-use-0.13.8/browser_use/llm/azure/chat.py
+  h_1dd1fcf24cf03b 1-287
+agent/browser-use-0.13.8/browser_use/llm/base.py
+  h_1dd1fcf24cf03b 1-59
+agent/browser-use-0.13.8/browser_use/llm/browser_use/__init__.py
+  h_1dd1fcf24cf03b 1-3
+agent/browser-use-0.13.8/browser_use/llm/browser_use/chat.py
+  h_1dd1fcf24cf03b 1-313
+agent/browser-use-0.13.8/browser_use/llm/cerebras/chat.py
+  h_1dd1fcf24cf03b 1-196
+agent/browser-use-0.13.8/browser_use/llm/cerebras/serializer.py
+  h_1dd1fcf24cf03b 1-109
+agent/browser-use-0.13.8/browser_use/llm/deepseek/chat.py
+  h_1dd1fcf24cf03b 1-215
+agent/browser-use-0.13.8/browser_use/llm/deepseek/serializer.py
+  h_1dd1fcf24cf03b 1-109
+agent/browser-use-0.13.8/browser_use/llm/exceptions.py
+  h_1dd1fcf24cf03b 1-43
+agent/browser-use-0.13.8/browser_use/llm/google/__init__.py
+  h_1dd1fcf24cf03b 1-3
+agent/browser-use-0.13.8/browser_use/llm/google/chat.py
+  h_1dd1fcf24cf03b 1-656
+agent/browser-use-0.13.8/browser_use/llm/google/serializer.py
+  h_1dd1fcf24cf03b 1-123
+agent/browser-use-0.13.8/browser_use/llm/groq/chat.py
+  h_1dd1fcf24cf03b 1-257
+agent/browser-use-0.13.8/browser_use/llm/groq/parser.py
+  h_1dd1fcf24cf03b 1-158
+agent/browser-use-0.13.8/browser_use/llm/groq/serializer.py
+  h_1dd1fcf24cf03b 1-159
+agent/browser-use-0.13.8/browser_use/llm/litellm/__init__.py
+  h_1dd1fcf24cf03b 1-3
+agent/browser-use-0.13.8/browser_use/llm/litellm/chat.py
+  h_1dd1fcf24cf03b 1-227
+agent/browser-use-0.13.8/browser_use/llm/litellm/serializer.py
+  h_1dd1fcf24cf03b 1-120
+agent/browser-use-0.13.8/browser_use/llm/messages.py
+  h_1dd1fcf24cf03b 1-238
+agent/browser-use-0.13.8/browser_use/llm/mistral/__init__.py
+  h_1dd1fcf24cf03b 1-5
+agent/browser-use-0.13.8/browser_use/llm/mistral/chat.py
+  h_1dd1fcf24cf03b 1-221
+agent/browser-use-0.13.8/browser_use/llm/mistral/schema.py
+  h_1dd1fcf24cf03b 1-34
+agent/browser-use-0.13.8/browser_use/llm/models.py
+  h_1dd1fcf24cf03b 1-327
+agent/browser-use-0.13.8/browser_use/llm/oci_raw/README.md
+  h_1dd1fcf24cf03b 1-256
+agent/browser-use-0.13.8/browser_use/llm/oci_raw/__init__.py
+  h_1dd1fcf24cf03b 1-10
+agent/browser-use-0.13.8/browser_use/llm/oci_raw/chat.py
+  h_1dd1fcf24cf03b 1-445
+agent/browser-use-0.13.8/browser_use/llm/oci_raw/serializer.py
+  h_1dd1fcf24cf03b 1-229
+agent/browser-use-0.13.8/browser_use/llm/ollama/chat.py
+  h_1dd1fcf24cf03b 1-99
+agent/browser-use-0.13.8/browser_use/llm/ollama/serializer.py
+  h_1dd1fcf24cf03b 1-143
+agent/browser-use-0.13.8/browser_use/llm/openai/chat.py
+  h_1dd1fcf24cf03b 1-323
+agent/browser-use-0.13.8/browser_use/llm/openai/like.py
+  h_1dd1fcf24cf03b 1-15
+agent/browser-use-0.13.8/browser_use/llm/openai/responses_serializer.py
+  h_1dd1fcf24cf03b 1-142
+agent/browser-use-0.13.8/browser_use/llm/openai/serializer.py
+  h_1dd1fcf24cf03b 1-165
+agent/browser-use-0.13.8/browser_use/llm/openrouter/chat.py
+  h_1dd1fcf24cf03b 1-213
+agent/browser-use-0.13.8/browser_use/llm/openrouter/serializer.py
+  h_1dd1fcf24cf03b 1-26
+agent/browser-use-0.13.8/browser_use/llm/schema.py
+  h_1dd1fcf24cf03b 1-217
+agent/browser-use-0.13.8/browser_use/llm/tests/test_anthropic_cache.py
+  h_1dd1fcf24cf03b 1-369
+agent/browser-use-0.13.8/browser_use/llm/tests/test_chat_models.py
+  h_1dd1fcf24cf03b 1-299
+agent/browser-use-0.13.8/browser_use/llm/tests/test_gemini_image.py
+  h_1dd1fcf24cf03b 1-91
+agent/browser-use-0.13.8/browser_use/llm/tests/test_groq_loop.py
+  h_1dd1fcf24cf03b 1-51
+agent/browser-use-0.13.8/browser_use/llm/tests/test_mistral_schema.py
+  h_1dd1fcf24cf03b 1-28
+agent/browser-use-0.13.8/browser_use/llm/tests/test_single_step.py
+  h_1dd1fcf24cf03b 1-243
+agent/browser-use-0.13.8/browser_use/llm/vercel/__init__.py
+  h_1dd1fcf24cf03b 1-3
+agent/browser-use-0.13.8/browser_use/llm/vercel/chat.py
+  h_1dd1fcf24cf03b 1-676
+agent/browser-use-0.13.8/browser_use/llm/vercel/serializer.py
+  h_1dd1fcf24cf03b 1-26
+agent/browser-use-0.13.8/browser_use/llm/views.py
+  h_1dd1fcf24cf03b 1-60
+agent/browser-use-0.13.8/browser_use/logging_config.py
+  h_1dd1fcf24cf03b 1-328
+agent/browser-use-0.13.8/browser_use/mcp/.dxtignore
+  h_1dd1fcf24cf03b 1-180
+agent/browser-use-0.13.8/browser_use/mcp/__init__.py
+  h_1dd1fcf24cf03b 1-18
+agent/browser-use-0.13.8/browser_use/mcp/__main__.py
+  h_1dd1fcf24cf03b 1-12
+agent/browser-use-0.13.8/browser_use/mcp/cli_mcp.py
+  h_1dd1fcf24cf03b 1-177
+agent/browser-use-0.13.8/browser_use/mcp/client.py
+  h_1dd1fcf24cf03b 1-556
+agent/browser-use-0.13.8/browser_use/mcp/controller.py
+  h_1dd1fcf24cf03b 1-264
+agent/browser-use-0.13.8/browser_use/mcp/server.py
+  h_1dd1fcf24cf03b 1-1294
+agent/browser-use-0.13.8/browser_use/observability.py
+  h_1dd1fcf24cf03b 1-204
+agent/browser-use-0.13.8/browser_use/sandbox/__init__.py
+  h_1dd1fcf24cf03b 1-41
+agent/browser-use-0.13.8/browser_use/sandbox/sandbox.py
+  h_1dd1fcf24cf03b 1-669
+agent/browser-use-0.13.8/browser_use/sandbox/views.py
+  h_1dd1fcf24cf03b 1-132
+agent/browser-use-0.13.8/browser_use/screenshots/__init__.py
+  h_1dd1fcf24cf03b 1
+agent/browser-use-0.13.8/browser_use/screenshots/service.py
+  h_1dd1fcf24cf03b 1-52
+agent/browser-use-0.13.8/browser_use/skills/README.md
+  h_1dd1fcf24cf03b 1-33
+agent/browser-use-0.13.8/browser_use/skills/__init__.py
+  h_1dd1fcf24cf03b 1-5
+agent/browser-use-0.13.8/browser_use/skills/browser-use/SKILL.md
+  h_1dd1fcf24cf03b 1-202
+agent/browser-use-0.13.8/browser_use/skills/browser_use.py
+  h_1dd1fcf24cf03b 1-89
+agent/browser-use-0.13.8/browser_use/skills/install.py
+  h_1dd1fcf24cf03b 1-184
+agent/browser-use-0.13.8/browser_use/skills/service.py
+  h_1dd1fcf24cf03b 1-285
+agent/browser-use-0.13.8/browser_use/skills/utils.py
+  h_1dd1fcf24cf03b 1-140
+agent/browser-use-0.13.8/browser_use/skills/views.py
+  h_1dd1fcf24cf03b 1-71
+agent/browser-use-0.13.8/browser_use/sync/__init__.py
+  h_1dd1fcf24cf03b 1-6
+agent/browser-use-0.13.8/browser_use/sync/auth.py
+  h_1dd1fcf24cf03b 1-357
+agent/browser-use-0.13.8/browser_use/sync/service.py
+  h_1dd1fcf24cf03b 1-161
+agent/browser-use-0.13.8/browser_use/telemetry/__init__.py
+  h_1dd1fcf24cf03b 1-48
+agent/browser-use-0.13.8/browser_use/telemetry/service.py
+  h_1dd1fcf24cf03b 1-141
+agent/browser-use-0.13.8/browser_use/telemetry/views.py
+  h_1dd1fcf24cf03b 1-88
+agent/browser-use-0.13.8/browser_use/tokens/custom_pricing.py
+  h_1dd1fcf24cf03b 1-97
+agent/browser-use-0.13.8/browser_use/tokens/mappings.py
+  h_1dd1fcf24cf03b 1-6
+agent/browser-use-0.13.8/browser_use/tokens/openrouter_pricing.py
+  h_1dd1fcf24cf03b 1-140
+agent/browser-use-0.13.8/browser_use/tokens/service.py
+  h_1dd1fcf24cf03b 1-647
+agent/browser-use-0.13.8/browser_use/tokens/tests/test_cost.py
+  h_1dd1fcf24cf03b 1-135
+agent/browser-use-0.13.8/browser_use/tokens/views.py
+  h_1dd1fcf24cf03b 1-112
+agent/browser-use-0.13.8/browser_use/tools/extraction/__init__.py
+  h_1dd1fcf24cf03b 1-4
+agent/browser-use-0.13.8/browser_use/tools/extraction/schema_utils.py
+  h_1dd1fcf24cf03b 1-168
+agent/browser-use-0.13.8/browser_use/tools/extraction/views.py
+  h_1dd1fcf24cf03b 1-17
+agent/browser-use-0.13.8/browser_use/tools/registry/service.py
+  h_1dd1fcf24cf03b 1-611
+agent/browser-use-0.13.8/browser_use/tools/registry/views.py
+  h_1dd1fcf24cf03b 1-187
+agent/browser-use-0.13.8/browser_use/tools/service.py
+  h_1dd1fcf24cf03b 1-2317
+agent/browser-use-0.13.8/browser_use/tools/utils.py
+  h_1dd1fcf24cf03b 1-82
+agent/browser-use-0.13.8/browser_use/tools/views.py
+  h_1dd1fcf24cf03b 1-205
+agent/browser-use-0.13.8/browser_use/utils.py
+  h_1dd1fcf24cf03b 1-870
+agent/browser-use-0.13.8/docker/README.md
+  h_1dd1fcf24cf03b 1-34
+agent/browser-use-0.13.8/docker/base-images/chromium/Dockerfile
+  h_1dd1fcf24cf03b 1-15
+agent/browser-use-0.13.8/docker/base-images/python-deps/Dockerfile
+  h_1dd1fcf24cf03b 1-11
+agent/browser-use-0.13.8/docker/base-images/system/Dockerfile
+  h_1dd1fcf24cf03b 1-10
+agent/browser-use-0.13.8/docker/build-base-images.sh
+  h_1dd1fcf24cf03b 1-58
+agent/browser-use-0.13.8/examples/apps/ad-use/README.md
+  h_1dd1fcf24cf03b 1-87
+agent/browser-use-0.13.8/examples/apps/ad-use/ad_generator.py
+  h_1dd1fcf24cf03b 1-417
+agent/browser-use-0.13.8/examples/apps/msg-use/README.md
+  h_1dd1fcf24cf03b 1-114
+agent/browser-use-0.13.8/examples/apps/msg-use/login.py
+  h_1dd1fcf24cf03b 1-71
+agent/browser-use-0.13.8/examples/apps/msg-use/scheduler.py
+  h_1dd1fcf24cf03b 1-286
+agent/browser-use-0.13.8/examples/apps/news-use/README.md
+  h_1dd1fcf24cf03b 1-87
+agent/browser-use-0.13.8/examples/apps/news-use/news_monitor.py
+  h_1dd1fcf24cf03b 1-303
+agent/browser-use-0.13.8/examples/beta_agent/basic.py
+  h_1dd1fcf24cf03b 1-37
+agent/browser-use-0.13.8/examples/browser/cloud_browser.py
+  h_1dd1fcf24cf03b 1-59
+agent/browser-use-0.13.8/examples/browser/custom_headers.py
+  h_1dd1fcf24cf03b 1-104
+agent/browser-use-0.13.8/examples/browser/parallel_browser.py
+  h_1dd1fcf24cf03b 1-45
+agent/browser-use-0.13.8/examples/browser/playwright_integration.py
+  h_1dd1fcf24cf03b 1-376
+agent/browser-use-0.13.8/examples/browser/real_browser.py
+  h_1dd1fcf24cf03b 1-48
+agent/browser-use-0.13.8/examples/browser/save_cookies.py
+  h_1dd1fcf24cf03b 1-49
+agent/browser-use-0.13.8/examples/browser/using_cdp.py
+  h_1dd1fcf24cf03b 1-51
+agent/browser-use-0.13.8/examples/cloud/01_basic_task.py
+  h_1dd1fcf24cf03b 1-188
+agent/browser-use-0.13.8/examples/cloud/02_fast_mode_gemini.py
+  h_1dd1fcf24cf03b 1-265
+agent/browser-use-0.13.8/examples/cloud/03_structured_output.py
+  h_1dd1fcf24cf03b 1-362
+agent/browser-use-0.13.8/examples/cloud/04_proxy_usage.py
+  h_1dd1fcf24cf03b 1-331
+agent/browser-use-0.13.8/examples/cloud/05_search_api.py
+  h_1dd1fcf24cf03b 1-355
+agent/browser-use-0.13.8/examples/cloud/README.md
+  h_1dd1fcf24cf03b 1-137
+agent/browser-use-0.13.8/examples/cloud/env.example
+  h_1dd1fcf24cf03b 1-21
+agent/browser-use-0.13.8/examples/custom-functions/2fa.py
+  h_1dd1fcf24cf03b 1-32
+agent/browser-use-0.13.8/examples/custom-functions/action_filters.py
+  h_1dd1fcf24cf03b 1-120
+agent/browser-use-0.13.8/examples/custom-functions/actor_use.py
+  h_1dd1fcf24cf03b 1-38
+agent/browser-use-0.13.8/examples/custom-functions/advanced_search.py
+  h_1dd1fcf24cf03b 1-112
+agent/browser-use-0.13.8/examples/custom-functions/cua.py
+  h_1dd1fcf24cf03b 1-347
+agent/browser-use-0.13.8/examples/custom-functions/file_upload.py
+  h_1dd1fcf24cf03b 1-113
+agent/browser-use-0.13.8/examples/custom-functions/notification.py
+  h_1dd1fcf24cf03b 1-43
+agent/browser-use-0.13.8/examples/custom-functions/onepassword_2fa.py
+  h_1dd1fcf24cf03b 1-56
+agent/browser-use-0.13.8/examples/custom-functions/parallel_agents.py
+  h_1dd1fcf24cf03b 1-310
+agent/browser-use-0.13.8/examples/custom-functions/save_to_file_hugging_face.py
+  h_1dd1fcf24cf03b 1-50
+agent/browser-use-0.13.8/examples/demo_mode_example.py
+  h_1dd1fcf24cf03b 1-16
+agent/browser-use-0.13.8/examples/features/add_image_context.py
+  h_1dd1fcf24cf03b 1-113
+agent/browser-use-0.13.8/examples/features/blocked_domains.py
+  h_1dd1fcf24cf03b 1-64
+agent/browser-use-0.13.8/examples/features/csv_file_generation.py
+  h_1dd1fcf24cf03b 1-51
+agent/browser-use-0.13.8/examples/features/custom_output.py
+  h_1dd1fcf24cf03b 1-55
+agent/browser-use-0.13.8/examples/features/custom_system_prompt.py
+  h_1dd1fcf24cf03b 1-38
+agent/browser-use-0.13.8/examples/features/download_file.py
+  h_1dd1fcf24cf03b 1-34
+agent/browser-use-0.13.8/examples/features/fallback_model.py
+  h_1dd1fcf24cf03b 1-55
+agent/browser-use-0.13.8/examples/features/follow_up_task.py
+  h_1dd1fcf24cf03b 1-24
+agent/browser-use-0.13.8/examples/features/follow_up_tasks.py
+  h_1dd1fcf24cf03b 1-32
+agent/browser-use-0.13.8/examples/features/initial_actions.py
+  h_1dd1fcf24cf03b 1-31
+agent/browser-use-0.13.8/examples/features/judge_trace.py
+  h_1dd1fcf24cf03b 1-47
+agent/browser-use-0.13.8/examples/features/large_blocklist.py
+  h_1dd1fcf24cf03b 1-117
+agent/browser-use-0.13.8/examples/features/multi_tab.py
+  h_1dd1fcf24cf03b 1-31
+agent/browser-use-0.13.8/examples/features/parallel_agents.py
+  h_1dd1fcf24cf03b 1-51
+agent/browser-use-0.13.8/examples/features/process_agent_output.py
+  h_1dd1fcf24cf03b 1-55
+agent/browser-use-0.13.8/examples/features/rerun_history.py
+  h_1dd1fcf24cf03b 1-141
+agent/browser-use-0.13.8/examples/features/restrict_urls.py
+  h_1dd1fcf24cf03b 1-43
+agent/browser-use-0.13.8/examples/features/save_as_pdf.py
+  h_1dd1fcf24cf03b 1-51
+agent/browser-use-0.13.8/examples/features/scrolling_page.py
+  h_1dd1fcf24cf03b 1-96
+agent/browser-use-0.13.8/examples/features/secure.py
+  h_1dd1fcf24cf03b 1-83
+agent/browser-use-0.13.8/examples/features/sensitive_data.py
+  h_1dd1fcf24cf03b 1-47
+agent/browser-use-0.13.8/examples/features/small_model_for_extraction.py
+  h_1dd1fcf24cf03b 1-27
+agent/browser-use-0.13.8/examples/features/stop_externally.py
+  h_1dd1fcf24cf03b 1-43
+agent/browser-use-0.13.8/examples/features/video_recording.py
+  h_1dd1fcf24cf03b 1-25
+agent/browser-use-0.13.8/examples/file_system/alphabet_earnings.py
+  h_1dd1fcf24cf03b 1-37
+agent/browser-use-0.13.8/examples/file_system/excel_sheet.py
+  h_1dd1fcf24cf03b 1-37
+agent/browser-use-0.13.8/examples/file_system/file_system.py
+  h_1dd1fcf24cf03b 1-50
+agent/browser-use-0.13.8/examples/getting_started/01_basic_search.py
+  h_1dd1fcf24cf03b 1-29
+agent/browser-use-0.13.8/examples/getting_started/02_form_filling.py
+  h_1dd1fcf24cf03b 1-55
+agent/browser-use-0.13.8/examples/getting_started/03_data_extraction.py
+  h_1dd1fcf24cf03b 1-54
+agent/browser-use-0.13.8/examples/getting_started/04_multi_step_task.py
+  h_1dd1fcf24cf03b 1-58
+agent/browser-use-0.13.8/examples/getting_started/05_fast_agent.py
+  h_1dd1fcf24cf03b 1-64
+agent/browser-use-0.13.8/examples/integrations/README.md
+  h_1dd1fcf24cf03b 1-30
+agent/browser-use-0.13.8/examples/integrations/agentmail/2fa.py
+  h_1dd1fcf24cf03b 1-42
+agent/browser-use-0.13.8/examples/integrations/agentmail/email_tools.py
+  h_1dd1fcf24cf03b 1-187
+agent/browser-use-0.13.8/examples/integrations/discord/discord_api.py
+  h_1dd1fcf24cf03b 1-123
+agent/browser-use-0.13.8/examples/integrations/discord/discord_example.py
+  h_1dd1fcf24cf03b 1-71
+agent/browser-use-0.13.8/examples/integrations/gmail_2fa_integration.py
+  h_1dd1fcf24cf03b 1-331
+agent/browser-use-0.13.8/examples/integrations/slack/README.md
+  h_1dd1fcf24cf03b 1-76
+agent/browser-use-0.13.8/examples/integrations/slack/slack_api.py
+  h_1dd1fcf24cf03b 1-130
+agent/browser-use-0.13.8/examples/integrations/slack/slack_example.py
+  h_1dd1fcf24cf03b 1-45
+agent/browser-use-0.13.8/examples/models/aws.py
+  h_1dd1fcf24cf03b 1-100
+agent/browser-use-0.13.8/examples/models/azure_openai.py
+  h_1dd1fcf24cf03b 1-51
+agent/browser-use-0.13.8/examples/models/browser_use_llm.py
+  h_1dd1fcf24cf03b 1-38
+agent/browser-use-0.13.8/examples/models/browser_use_provider_models.py
+  h_1dd1fcf24cf03b 1-46
+agent/browser-use-0.13.8/examples/models/bu_oss.py
+  h_1dd1fcf24cf03b 1-30
+agent/browser-use-0.13.8/examples/models/cerebras_example.py
+  h_1dd1fcf24cf03b 1-79
+agent/browser-use-0.13.8/examples/models/claude-4-sonnet.py
+  h_1dd1fcf24cf03b 1-31
+agent/browser-use-0.13.8/examples/models/deepseek-chat.py
+  h_1dd1fcf24cf03b 1-36
+agent/browser-use-0.13.8/examples/models/gemini-3.py
+  h_1dd1fcf24cf03b 1-31
+agent/browser-use-0.13.8/examples/models/gemini.py
+  h_1dd1fcf24cf03b 1-30
+agent/browser-use-0.13.8/examples/models/gpt-4.1.py
+  h_1dd1fcf24cf03b 1-28
+agent/browser-use-0.13.8/examples/models/gpt-5-mini.py
+  h_1dd1fcf24cf03b 1-28
+agent/browser-use-0.13.8/examples/models/langchain/README.md
+  h_1dd1fcf24cf03b 1-33
+agent/browser-use-0.13.8/examples/models/langchain/chat.py
+  h_1dd1fcf24cf03b 1-195
+agent/browser-use-0.13.8/examples/models/langchain/example.py
+  h_1dd1fcf24cf03b 1-60
+agent/browser-use-0.13.8/examples/models/langchain/serializer.py
+  h_1dd1fcf24cf03b 1-149
+agent/browser-use-0.13.8/examples/models/lazy_import.py
+  h_1dd1fcf24cf03b 1-6
+agent/browser-use-0.13.8/examples/models/llama4-groq.py
+  h_1dd1fcf24cf03b 1-39
+agent/browser-use-0.13.8/examples/models/mistral.py
+  h_1dd1fcf24cf03b 1-28
+agent/browser-use-0.13.8/examples/models/modelscope_example.py
+  h_1dd1fcf24cf03b 1-34
+agent/browser-use-0.13.8/examples/models/moonshot.py
+  h_1dd1fcf24cf03b 1-38
+agent/browser-use-0.13.8/examples/models/novita.py
+  h_1dd1fcf24cf03b 1-45
+agent/browser-use-0.13.8/examples/models/oci_models.py
+  h_1dd1fcf24cf03b 1-253
+agent/browser-use-0.13.8/examples/models/ollama.py
+  h_1dd1fcf24cf03b 1-10
+agent/browser-use-0.13.8/examples/models/openrouter.py
+  h_1dd1fcf24cf03b 1-34
+agent/browser-use-0.13.8/examples/models/qwen.py
+  h_1dd1fcf24cf03b 1-27
+agent/browser-use-0.13.8/examples/models/skills.py
+  h_1dd1fcf24cf03b 1-26
+agent/browser-use-0.13.8/examples/models/vercel_ai_gateway.py
+  h_1dd1fcf24cf03b 1-94
+agent/browser-use-0.13.8/examples/observability/openLLMetry.py
+  h_1dd1fcf24cf03b 1-25
+agent/browser-use-0.13.8/examples/sandbox/example.py
+  h_1dd1fcf24cf03b 1-63
+agent/browser-use-0.13.8/examples/sandbox/structured_output.py
+  h_1dd1fcf24cf03b 1-57
+agent/browser-use-0.13.8/examples/simple.py
+  h_1dd1fcf24cf03b 1-17
+agent/browser-use-0.13.8/examples/ui/README.md
+  h_1dd1fcf24cf03b 1-7
+agent/browser-use-0.13.8/examples/ui/command_line.py
+  h_1dd1fcf24cf03b 1-98
+agent/browser-use-0.13.8/examples/ui/gradio_demo.py
+  h_1dd1fcf24cf03b 1-111
+agent/browser-use-0.13.8/examples/ui/streamlit_demo.py
+  h_1dd1fcf24cf03b 1-87
+agent/browser-use-0.13.8/examples/use-cases/apply_to_job.py
+  h_1dd1fcf24cf03b 1-134
+agent/browser-use-0.13.8/examples/use-cases/buy_groceries.py
+  h_1dd1fcf24cf03b 1-83
+agent/browser-use-0.13.8/examples/use-cases/captcha.py
+  h_1dd1fcf24cf03b 1-35
+agent/browser-use-0.13.8/examples/use-cases/check_appointment.py
+  h_1dd1fcf24cf03b 1-52
+agent/browser-use-0.13.8/examples/use-cases/extract_pdf_content.py
+  h_1dd1fcf24cf03b 1-38
+agent/browser-use-0.13.8/examples/use-cases/find_influencer_profiles.py
+  h_1dd1fcf24cf03b 1-89
+agent/browser-use-0.13.8/examples/use-cases/onepassword.py
+  h_1dd1fcf24cf03b 1-185
+agent/browser-use-0.13.8/examples/use-cases/pcpartpicker.py
+  h_1dd1fcf24cf03b 1-36
+agent/browser-use-0.13.8/examples/use-cases/phone_comparison.py
+  h_1dd1fcf24cf03b 1-91
+agent/browser-use-0.13.8/examples/use-cases/shopping.py
+  h_1dd1fcf24cf03b 1-120
+agent/browser-use-0.13.8/pyproject.toml
+  h_1dd1fcf24cf03b 1-246
+agent/browser-use-0.13.8/scripts/sync_browser_harness_skill.py
+  h_1dd1fcf24cf03b 1-78
+agent/browser-use-0.13.8/server.json
+  h_1dd1fcf24cf03b 1-29
+agent/browser-use-0.13.8/skills/browser-use/SKILL.md
+  h_1dd1fcf24cf03b 1-202
+agent/browser-use-0.13.8/skills/cloud/SKILL.md
+  h_1dd1fcf24cf03b 1-55
+agent/browser-use-0.13.8/skills/cloud/references/api-v2.md
+  h_1dd1fcf24cf03b 1-328
+agent/browser-use-0.13.8/skills/cloud/references/api-v3.md
+  h_1dd1fcf24cf03b 1-257
+agent/browser-use-0.13.8/skills/cloud/references/browser-api.md
+  h_1dd1fcf24cf03b 1-122
+agent/browser-use-0.13.8/skills/cloud/references/features.md
+  h_1dd1fcf24cf03b 1-231
+agent/browser-use-0.13.8/skills/cloud/references/guides/chat-ui.md
+  h_1dd1fcf24cf03b 1-237
+agent/browser-use-0.13.8/skills/cloud/references/guides/subagent.md
+  h_1dd1fcf24cf03b 1-241
+agent/browser-use-0.13.8/skills/cloud/references/guides/tools-integration.md
+  h_1dd1fcf24cf03b 1-199
+agent/browser-use-0.13.8/skills/cloud/references/patterns.md
+  h_1dd1fcf24cf03b 1-182
+agent/browser-use-0.13.8/skills/cloud/references/quickstart.md
+  h_1dd1fcf24cf03b 1-175
+agent/browser-use-0.13.8/skills/cloud/references/sessions.md
+  h_1dd1fcf24cf03b 1-177
+agent/browser-use-0.13.8/skills/open-source/SKILL.md
+  h_1dd1fcf24cf03b 1-42
+agent/browser-use-0.13.8/skills/open-source/references/actor.md
+  h_1dd1fcf24cf03b 1-147
+agent/browser-use-0.13.8/skills/open-source/references/agent.md
+  h_1dd1fcf24cf03b 1-303
+agent/browser-use-0.13.8/skills/open-source/references/browser.md
+  h_1dd1fcf24cf03b 1-238
+agent/browser-use-0.13.8/skills/open-source/references/examples.md
+  h_1dd1fcf24cf03b 1-183
+agent/browser-use-0.13.8/skills/open-source/references/integrations.md
+  h_1dd1fcf24cf03b 1-188
+agent/browser-use-0.13.8/skills/open-source/references/models.md
+  h_1dd1fcf24cf03b 1-280
+agent/browser-use-0.13.8/skills/open-source/references/monitoring.md
+  h_1dd1fcf24cf03b 1-106
+agent/browser-use-0.13.8/skills/open-source/references/quickstart.md
+  h_1dd1fcf24cf03b 1-209
+agent/browser-use-0.13.8/skills/open-source/references/tools.md
+  h_1dd1fcf24cf03b 1-189
+agent/browser-use-0.13.8/skills/qa/SKILL.md
+  h_1dd1fcf24cf03b 1-86
+agent/browser-use-0.13.8/skills/qa/references/browser-use-v2.md
+  h_1dd1fcf24cf03b 1-213
+agent/browser-use-0.13.8/skills/qa/references/methodology.md
+  h_1dd1fcf24cf03b 1-158
+agent/browser-use-0.13.8/skills/remote-browser/SKILL.md
+  h_1dd1fcf24cf03b 1-179
+agent/browser-use-0.13.8/skills/x402/SKILL.md
+  h_1dd1fcf24cf03b 1-331
+agent/browser-use-0.13.8/tests/agent_tasks/README.md
+  h_1dd1fcf24cf03b 1-33
+agent/browser-use-0.13.8/tests/agent_tasks/amazon_laptop.yaml
+  h_1dd1fcf24cf03b 1-7
+agent/browser-use-0.13.8/tests/agent_tasks/browser_use_pip.yaml
+  h_1dd1fcf24cf03b 1-5
+agent/browser-use-0.13.8/tests/ci/browser/iframe_template.html
+  h_1dd1fcf24cf03b 1-21
+agent/browser-use-0.13.8/tests/ci/browser/test_cdp_headers.py
+  h_1dd1fcf24cf03b 1-177
+agent/browser-use-0.13.8/tests/ci/browser/test_cloud_browser.py
+  h_1dd1fcf24cf03b 1-259
+agent/browser-use-0.13.8/tests/ci/browser/test_cross_origin_click.py
+  h_1dd1fcf24cf03b 1-138
+agent/browser-use-0.13.8/tests/ci/browser/test_dom_listener_detection.py
+  h_1dd1fcf24cf03b 1-225
+agent/browser-use-0.13.8/tests/ci/browser/test_dom_selector_index_collisions.py
+  h_1dd1fcf24cf03b 1-241
+agent/browser-use-0.13.8/tests/ci/browser/test_dom_serializer.py
+  h_1dd1fcf24cf03b 1-585
+agent/browser-use-0.13.8/tests/ci/browser/test_dom_serializer_session_identity.py
+  h_1dd1fcf24cf03b 1-140
+agent/browser-use-0.13.8/tests/ci/browser/test_navigation.py
+  h_1dd1fcf24cf03b 1-396
+agent/browser-use-0.13.8/tests/ci/browser/test_navigation_readiness.py
+  h_1dd1fcf24cf03b 1-139
+agent/browser-use-0.13.8/tests/ci/browser/test_navigation_slow_pages.py
+  h_1dd1fcf24cf03b 1-188
+agent/browser-use-0.13.8/tests/ci/browser/test_output_paths.py
+  h_1dd1fcf24cf03b 1-219
+agent/browser-use-0.13.8/tests/ci/browser/test_page_stacked_template.html
+  h_1dd1fcf24cf03b 1-129
+agent/browser-use-0.13.8/tests/ci/browser/test_page_template.html
+  h_1dd1fcf24cf03b 1-118
+agent/browser-use-0.13.8/tests/ci/browser/test_profile_copy.py
+  h_1dd1fcf24cf03b 1-63
+agent/browser-use-0.13.8/tests/ci/browser/test_proxy.py
+  h_1dd1fcf24cf03b 1-113
+agent/browser-use-0.13.8/tests/ci/browser/test_screenshot.py
+  h_1dd1fcf24cf03b 1-163
+agent/browser-use-0.13.8/tests/ci/browser/test_session_start.py
+  h_1dd1fcf24cf03b 1-436
+agent/browser-use-0.13.8/tests/ci/browser/test_tabs.py
+  h_1dd1fcf24cf03b 1-671
+agent/browser-use-0.13.8/tests/ci/browser/test_true_cross_origin_click.py
+  h_1dd1fcf24cf03b 1-136
+agent/browser-use-0.13.8/tests/ci/conftest.py
+  h_1dd1fcf24cf03b 1-238
+agent/browser-use-0.13.8/tests/ci/evaluate_tasks.py
+  h_1dd1fcf24cf03b 1-372
+agent/browser-use-0.13.8/tests/ci/infrastructure/test_config.py
+  h_1dd1fcf24cf03b 1-120
+agent/browser-use-0.13.8/tests/ci/infrastructure/test_filesystem.py
+  h_1dd1fcf24cf03b 1-1423
+agent/browser-use-0.13.8/tests/ci/infrastructure/test_registry_action_parameter_injection.py
+  h_1dd1fcf24cf03b 1-394
+agent/browser-use-0.13.8/tests/ci/infrastructure/test_registry_core.py
+  h_1dd1fcf24cf03b 1-551
+agent/browser-use-0.13.8/tests/ci/infrastructure/test_registry_validation.py
+  h_1dd1fcf24cf03b 1-547
+agent/browser-use-0.13.8/tests/ci/infrastructure/test_url_shortening.py
+  h_1dd1fcf24cf03b 1-161
+agent/browser-use-0.13.8/tests/ci/infrastructure/test_version_check.py
+  h_1dd1fcf24cf03b 1-13
+agent/browser-use-0.13.8/tests/ci/interactions/test_autocomplete_interaction.py
+  h_1dd1fcf24cf03b 1-382
+agent/browser-use-0.13.8/tests/ci/interactions/test_dropdown_aria_menus.py
+  h_1dd1fcf24cf03b 1-275
+agent/browser-use-0.13.8/tests/ci/interactions/test_dropdown_native.py
+  h_1dd1fcf24cf03b 1-517
+agent/browser-use-0.13.8/tests/ci/interactions/test_radio_buttons.py
+  h_1dd1fcf24cf03b 1-274
+agent/browser-use-0.13.8/tests/ci/models/model_test_helper.py
+  h_1dd1fcf24cf03b 1-109
+agent/browser-use-0.13.8/tests/ci/models/test_azure_responses_api.py
+  h_1dd1fcf24cf03b 1-266
+agent/browser-use-0.13.8/tests/ci/models/test_chat_anthropic_bedrock_empty_content.py
+  h_1dd1fcf24cf03b 1-34
+agent/browser-use-0.13.8/tests/ci/models/test_llm_anthropic.py
+  h_1dd1fcf24cf03b 1-15
+agent/browser-use-0.13.8/tests/ci/models/test_llm_azure.py
+  h_1dd1fcf24cf03b 1-15
+agent/browser-use-0.13.8/tests/ci/models/test_llm_browseruse.py
+  h_1dd1fcf24cf03b 1-147
+agent/browser-use-0.13.8/tests/ci/models/test_llm_google.py
+  h_1dd1fcf24cf03b 1-129
+agent/browser-use-0.13.8/tests/ci/models/test_llm_groq.py
+  h_1dd1fcf24cf03b 1-96
+agent/browser-use-0.13.8/tests/ci/models/test_llm_model_factory.py
+  h_1dd1fcf24cf03b 1-23
+agent/browser-use-0.13.8/tests/ci/models/test_llm_openai.py
+  h_1dd1fcf24cf03b 1-15
+agent/browser-use-0.13.8/tests/ci/models/test_llm_schema_optimizer.py
+  h_1dd1fcf24cf03b 1-76
+agent/browser-use-0.13.8/tests/ci/security/test_domain_filtering.py
+  h_1dd1fcf24cf03b 1-569
+agent/browser-use-0.13.8/tests/ci/security/test_download_filename_sanitization.py
+  h_1dd1fcf24cf03b 1-116
+agent/browser-use-0.13.8/tests/ci/security/test_ip_blocking.py
+  h_1dd1fcf24cf03b 1-675
+agent/browser-use-0.13.8/tests/ci/security/test_mcp_allowed_domains.py
+  h_1dd1fcf24cf03b 1-100
+agent/browser-use-0.13.8/tests/ci/security/test_security_flags.py
+  h_1dd1fcf24cf03b 1-83
+agent/browser-use-0.13.8/tests/ci/security/test_sensitive_data.py
+  h_1dd1fcf24cf03b 1-590
+agent/browser-use-0.13.8/tests/ci/security/test_upload_file_containment.py
+  h_1dd1fcf24cf03b 1-196
+agent/browser-use-0.13.8/tests/ci/test_action_LoadStorageStateEvent.py
+  h_1dd1fcf24cf03b 1-66
+agent/browser-use-0.13.8/tests/ci/test_action_blank_page.py
+  h_1dd1fcf24cf03b 1-195
+agent/browser-use-0.13.8/tests/ci/test_action_loop_detection.py
+  h_1dd1fcf24cf03b 1-404
+agent/browser-use-0.13.8/tests/ci/test_action_record.py
+  h_1dd1fcf24cf03b 1-152
+agent/browser-use-0.13.8/tests/ci/test_action_save_as_pdf.py
+  h_1dd1fcf24cf03b 1-384
+agent/browser-use-0.13.8/tests/ci/test_action_timeout.py
+  h_1dd1fcf24cf03b 1-176
+agent/browser-use-0.13.8/tests/ci/test_actor_mouse_scroll_anchor.py
+  h_1dd1fcf24cf03b 1-27
+agent/browser-use-0.13.8/tests/ci/test_agent_planning.py
+  h_1dd1fcf24cf03b 1-387
+agent/browser-use-0.13.8/tests/ci/test_ai_step.py
+  h_1dd1fcf24cf03b 1-120
+agent/browser-use-0.13.8/tests/ci/test_anthropic_serialized_tool_input.py
+  h_1dd1fcf24cf03b 1-126
+agent/browser-use-0.13.8/tests/ci/test_async_task_error_handling.py
+  h_1dd1fcf24cf03b 1-50
+agent/browser-use-0.13.8/tests/ci/test_ax_name_matching.py
+  h_1dd1fcf24cf03b 1-558
+agent/browser-use-0.13.8/tests/ci/test_beta_agent.py
+  h_1dd1fcf24cf03b 1-7907
+agent/browser-use-0.13.8/tests/ci/test_browser_error_passthrough.py
+  h_1dd1fcf24cf03b 1-46
+agent/browser-use-0.13.8/tests/ci/test_browser_use_cli.py
+  h_1dd1fcf24cf03b 1-48
+agent/browser-use-0.13.8/tests/ci/test_browser_use_skill_install_docs.py
+  h_1dd1fcf24cf03b 1-138
+agent/browser-use-0.13.8/tests/ci/test_budget_warning.py
+  h_1dd1fcf24cf03b 1-156
+agent/browser-use-0.13.8/tests/ci/test_cdp_timeout.py
+  h_1dd1fcf24cf03b 1-116
+agent/browser-use-0.13.8/tests/ci/test_chrome_profile_helpers.py
+  h_1dd1fcf24cf03b 1-54
+agent/browser-use-0.13.8/tests/ci/test_coordinate_clicking.py
+  h_1dd1fcf24cf03b 1-183
+agent/browser-use-0.13.8/tests/ci/test_dom_paint_order_serialization.py
+  h_1dd1fcf24cf03b 1-81
+agent/browser-use-0.13.8/tests/ci/test_dom_visibility.py
+  h_1dd1fcf24cf03b 1-129
+agent/browser-use-0.13.8/tests/ci/test_downloads_watchdog.py
+  h_1dd1fcf24cf03b 1-51
+agent/browser-use-0.13.8/tests/ci/test_element_click_error.py
+  h_1dd1fcf24cf03b 1-66
+agent/browser-use-0.13.8/tests/ci/test_event_bus_resilience.py
+  h_1dd1fcf24cf03b 1-85
+agent/browser-use-0.13.8/tests/ci/test_extension_config.py
+  h_1dd1fcf24cf03b 1-123
+agent/browser-use-0.13.8/tests/ci/test_extract_images.py
+  h_1dd1fcf24cf03b 1-296
+agent/browser-use-0.13.8/tests/ci/test_fallback_llm.py
+  h_1dd1fcf24cf03b 1-439
+agent/browser-use-0.13.8/tests/ci/test_file_system_docx.py
+  h_1dd1fcf24cf03b 1-192
+agent/browser-use-0.13.8/tests/ci/test_file_system_images.py
+  h_1dd1fcf24cf03b 1-249
+agent/browser-use-0.13.8/tests/ci/test_file_system_llm_integration.py
+  h_1dd1fcf24cf03b 1-386
+agent/browser-use-0.13.8/tests/ci/test_history_wait_time.py
+  h_1dd1fcf24cf03b 1-119
+agent/browser-use-0.13.8/tests/ci/test_llm_output_truncation.py
+  h_1dd1fcf24cf03b 1-141
+agent/browser-use-0.13.8/tests/ci/test_llm_retries.py
+  h_1dd1fcf24cf03b 1-304
+agent/browser-use-0.13.8/tests/ci/test_markdown_chunking.py
+  h_1dd1fcf24cf03b 1-372
+agent/browser-use-0.13.8/tests/ci/test_markdown_extractor.py
+  h_1dd1fcf24cf03b 1-146
+agent/browser-use-0.13.8/tests/ci/test_mcp_client_error_result.py
+  h_1dd1fcf24cf03b 1-97
+agent/browser-use-0.13.8/tests/ci/test_mcp_tool_annotations.py
+  h_1dd1fcf24cf03b 1-75
+agent/browser-use-0.13.8/tests/ci/test_message_compaction.py
+  h_1dd1fcf24cf03b 1-32
+agent/browser-use-0.13.8/tests/ci/test_message_manager_state_isolation.py
+  h_1dd1fcf24cf03b 1-52
+agent/browser-use-0.13.8/tests/ci/test_multi_act_guards.py
+  h_1dd1fcf24cf03b 1-290
+agent/browser-use-0.13.8/tests/ci/test_openrouter_token_cost.py
+  h_1dd1fcf24cf03b 1-153
+agent/browser-use-0.13.8/tests/ci/test_prompt_step_meta_suffix.py
+  h_1dd1fcf24cf03b 1-119
+agent/browser-use-0.13.8/tests/ci/test_redact_cascade.py
+  h_1dd1fcf24cf03b 1-48
+agent/browser-use-0.13.8/tests/ci/test_registry_empty_url_domain_filter.py
+  h_1dd1fcf24cf03b 1-54
+agent/browser-use-0.13.8/tests/ci/test_remote_download_complete_callback.py
+  h_1dd1fcf24cf03b 1-129
+agent/browser-use-0.13.8/tests/ci/test_rerun_ai_summary.py
+  h_1dd1fcf24cf03b 1-1297
+agent/browser-use-0.13.8/tests/ci/test_sandbox_structured_output.py
+  h_1dd1fcf24cf03b 1-227
+agent/browser-use-0.13.8/tests/ci/test_screenshot_exclusion.py
+  h_1dd1fcf24cf03b 1-173
+agent/browser-use-0.13.8/tests/ci/test_search_find.py
+  h_1dd1fcf24cf03b 1-465
+agent/browser-use-0.13.8/tests/ci/test_structured_extraction.py
+  h_1dd1fcf24cf03b 1-670
+agent/browser-use-0.13.8/tests/ci/test_tools.py
+  h_1dd1fcf24cf03b 1-668
+agent/browser-use-0.13.8/tests/ci/test_variable_detection.py
+  h_1dd1fcf24cf03b 1-408
+agent/browser-use-0.13.8/tests/ci/test_variable_substitution.py
+  h_1dd1fcf24cf03b 1-272
+agent/browser-use-0.13.8/tests/scripts/debug_iframe_scrolling.py
+  h_1dd1fcf24cf03b 1-299
+agent/browser-use-0.13.8/tests/scripts/test_frame_hierarchy.py
+  h_1dd1fcf24cf03b 1-260
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.23",
+  "base_commit_sha": "c92e79231f6b638e348f58924d3537c47623c7da",
+  "prompts": {},
+  "humans": {
+    "h_1dd1fcf24cf03b": {
+      "author": "paul.王群 <paul.wangqun@ksher.com>"
+    }
+  }
+}
