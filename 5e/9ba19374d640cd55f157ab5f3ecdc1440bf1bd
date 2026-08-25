@@ -1,0 +1,28 @@
+agent/agent-core-challenges.xml
+  s_d40cdab206ba5f::t_71b297c88dc6c1 1-269
+agent/opencode-task-understanding-detail.xml
+  s_d40cdab206ba5f::t_c5086beb7e2c08 1-116
+agent/opencode-user-intent-detail.xml
+  s_d40cdab206ba5f::t_f80f89ed9aa8b7 1-89
+agent/opencode-user-intent-detail-green.xml
+  s_d40cdab206ba5f::t_c2bfd04c5f1bbf 1-4,6-14,16-17,19-20,22-28,30,32-37,39,41-49,51,53-56,58-64,67-73,75,77-79
+  s_d40cdab206ba5f::t_812a5d8f6ee47f 5,15,18,21,29,31,38,40,50,52,57,65-66,74,76
+agent/browser-use-0.13.8/browser-use-playwright-target-terms.xml
+  s_d40cdab206ba5f::t_f8dafde34a68c7 1-63
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "5e9ba19374d640cd55f157ab5f3ecdc1440bf1bd",
+  "prompts": {},
+  "sessions": {
+    "s_d40cdab206ba5f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019fcb85-e584-7191-b51e-5395df4e1a34",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "paul.王群 <paul.wangqun@ksher.com>"
+    }
+  }
+}
