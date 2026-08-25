@@ -1,0 +1,116 @@
+<h3>3.1 OpenCode 并没有独立的“任务理解器”</h3>
+<callout emoji="💡" background-color="light-blue" border-color="blue"><p><b>最重要的源码结论：</b>OpenCode 1.17.11 与 1.18.4 都没有一个把自然语言需求确定性转换成“任务规格 + 验收规则”的中心模块，也没有统一的 <code>isTaskSuccessfullyCompleted()</code>。所谓任务理解，是模型在多层上下文约束下形成的运行时解释；所谓完成，是 Todo、工具状态、模型 finish reason、测试/LSP 证据和最终输出协议共同形成的一组信号。</p></callout>
+<p>这意味着 OpenCode 的实现不是传统工作流引擎：它不会先生成一份强类型的 Requirement 对象，再严格按状态机逐项验收。它更像一个<b>受约束的证据收集循环</b>。自然语言仍由模型解释，宿主程序负责把项目规则、工作区状态、可用工具、权限和历史轨迹送入上下文，并把执行结果重新反馈给模型。</p>
+<p>从源码职责看，可以把它分成五层：</p>
+<table><colgroup><col width="105"/><col width="205"/><col width="276"/><col width="152"/></colgroup><thead><tr><th background-color="light-gray"><p>层次</p></th><th background-color="light-gray"><p>OpenCode 中的载体</p></th><th background-color="light-gray"><p>解决的问题</p></th><th background-color="light-gray"><p>是否能证明任务成功</p></th></tr></thead><tbody>
+<tr><td><p>意图层</p></td><td><p>User Message、Command Template、附件、Question</p></td><td><p>用户到底要求什么，缺少哪些信息</p></td><td><p>不能，只形成模型可解释输入</p></td></tr>
+<tr><td><p>约束层</p></td><td><p>Agent、Permission、AGENTS.md、Skills、MCP Instructions</p></td><td><p>允许做什么、项目约定是什么</p></td><td><p>不能，只缩小合法解空间</p></td></tr>
+<tr><td><p>计划层</p></td><td><p>Plan Mode、Plan File、Todo</p></td><td><p>如何拆分和追踪多步骤工作</p></td><td><p>不能，状态主要由模型写入</p></td></tr>
+<tr><td><p>证据层</p></td><td><p>Tool Result、Exit Code、LSP Diagnostics、Tests、Diff/Snapshot</p></td><td><p>动作是否执行、代码是否出现可观测问题</p></td><td><p>部分可以，取决于证据覆盖范围</p></td></tr>
+<tr><td><p>协议层</p></td><td><p>finish reason、StructuredOutput、Loop break</p></td><td><p>本轮是否还需调用工具、输出是否符合 Schema</p></td><td><p>不能等同于业务成功</p></td></tr>
+</tbody></table>
+
+<h3>3.2 用户请求如何变成模型实际看到的任务</h3>
+<p>入口在 <code>packages/opencode/src/session/prompt.ts</code>。<code>prompt()</code> 先取得 Session、清理 revert 状态、调用 <code>createUserMessage()</code> 构造并持久化用户消息，再更新 Session 时间；除非设置 <code>noReply</code>，随后进入 Agent Loop（1.18.4：1052—1070 行）。这里保存的不只是字符串，还包括所选 Agent、Provider/Model、输出格式、工具开关和多个 Part。</p>
+<ol>
+<li><b>文本不是唯一输入。</b>文件、目录、图片、MCP Resource 和显式 Agent 引用都会转换成 Message Part。文件或目录可先由 Read 工具展开，并加入“调用了哪个工具、读取到了什么”的 synthetic text，使模型拿到的是规范化后的上下文，而非一个不可解释的本地路径（<code>prompt.ts</code>：699—992 行）。</li>
+<li><b>输入在落库前经过结构校验。</b><code>SessionV1.Info</code> 与 <code>SessionV1.Part</code> 的 Schema decoder 会检查 User Message 和各 Part；验证失败会记录详细日志。随后 Message 与 Part 分别持久化（1022—1048 行）。这保证了“输入记录结构合法”，但不检查用户目标在语义上是否完整。</li>
+<li><b>插件可以改写用户消息。</b><code>chat.message</code> hook 在消息保存前获得 message 和 resolved parts（999—1009 行）。因此企业发行版或插件可以注入元数据、补充上下文或实现额外策略；同时也意味着任务语义不只来自用户原文。</li>
+<li><b>Agent 引用会变成委派提示。</b>当 Part 类型是 <code>agent</code> 时，OpenCode 加入 synthetic 指令，要求模型根据当前消息与上下文生成 Task Tool Prompt，并调用对应子 Agent（974—989 行）。这不是把原始任务原样转交，而是让父模型再次解释和重写任务。</li>
+</ol>
+<p>因此，OpenCode 的“任务对象”实际上是一个<b>带来源和类型的消息图</b>：用户原文只是其中一个 Part，附件解析结果、运行时提醒、历史工具结果和项目规则都会参与最终解释。</p>
+
+<h3>3.3 项目规则怎样参与任务理解</h3>
+<p>每一步调用模型前，<code>runLoop()</code> 并行收集环境说明、项目 Instructions、MCP Instructions、Skills 描述和已经转换好的历史消息，再拼成 System Prompt（<code>prompt.ts</code>：1257—1286 行）。这是 OpenCode 把“一句模糊需求”放回具体仓库语境的核心。</p>
+<ul>
+<li><b>AGENTS.md / CLAUDE.md / CONTEXT.md：</b><code>session/instruction.ts</code> 会寻找全局配置目录和项目目录中的规则文件。项目级规则采用“第一类命中”的策略，避免把每级祖先目录的 AGENTS.md 与 CLAUDE.md 全部堆叠；配置还可声明本地 glob 或远程 URL（60—68、110—168 行）。</li>
+<li><b>环境信息：</b>System Prompt 注入工作目录、平台、日期、是否处于 Git 仓库等运行时事实。模型由此判断使用什么命令和路径，但这些环境事实仍可能在长任务期间变化。</li>
+<li><b>Skills 与 MCP：</b>可用技能说明和 MCP Server Instructions 会进入 System Prompt；工具本身则经过 Agent/Session 权限过滤。OpenCode 不是先推导完整领域本体，而是通过“按需加载说明 + 可调用工具”让模型逐步获得领域能力。</li>
+<li><b>模型族 Prompt：</b>System Prompt 还会根据 Provider/Model 走不同适配路径。任务理解层保持同一 Session 状态机，但提示词、JSON Schema 转换、reasoning 与缓存参数可能按模型变化。</li>
+</ul>
+<p>项目规则的价值在于把隐含验收标准写成可复用约束。例如 AGENTS.md 若明确规定“修改 TypeScript 后必须运行 <code>pnpm typecheck</code>，单测命令是 <code>pnpm test --filter ...</code>”，模型就更有机会把它加入完成条件。反之，仓库没有告诉 OpenCode怎样验证，OpenCode 不会凭空知道最权威的验收命令。</p>
+
+<h3>3.4 Command、Question、Plan 和 Todo 如何逐步消除歧义</h3>
+<p><b>Command 是可复用的任务模板，不是普通字符串别名。</b><code>SessionPrompt.command()</code> 会解析命令配置，替换 <code>$1</code>、<code>$2</code> 与 <code>$ARGUMENTS</code>，解析模板中的文件引用和 Agent 引用，选择 Agent/Model，并触发 <code>command.execute.before</code> hook，最后把结果送回普通 <code>prompt()</code> 入口（<code>prompt.ts</code>：1356—1480 行）。模板中的 <code>!`command`</code> 还会先在宿主 Shell 执行并把输出替换进 Prompt（1397—1408 行）。这使团队能把“修复 Issue”预展开为固定调查步骤和验证提示，但也要求模板来源可信。</p>
+<p><b>Question Tool 用于把无法安全推断的选择交还用户。</b>其工具说明明确列出“收集偏好、澄清歧义、取得实现决策、提供方向选项”；执行后，用户答案作为工具结果返回到同一循环，模型据此继续（<code>tool/question.txt</code>：1—10 行；<code>tool/question.ts</code>：20—40 行）。它解决的是交互式澄清，而不是自动判断何时必须提问；是否调用仍主要由模型决定。</p>
+<p><b>Plan Mode 首先是权限隔离，其次才是文本计划。</b>内建 <code>plan</code> Agent 禁止普通 edit，只允许写指定 Plan 文件，并允许 Question 与 <code>plan_exit</code>；<code>build</code> Agent 才拥有执行修改的能力（<code>agent/agent.ts</code>：140—195 行）。<code>SessionReminders.apply()</code> 在进入 Plan 时注入只读约束和 Plan 文件位置，在从 Plan 切回 Build 时注入“按计划执行”的 synthetic reminder（<code>session/reminders.ts</code>：15—89 行）。所以 Plan Mode 的硬保证是“规划阶段不能随意改代码”，不是“计划一定正确且执行器逐条机械验收”。</p>
+<p><b>Todo 是会话内持久化的进度账本。</b><code>todowrite</code> 说明要求：三步以上或非平凡任务应使用 Todo；实时更新；工作和必要验证真正完成后才能标记 <code>completed</code>；阻塞或部分完成时保持 <code>in_progress</code> 并增加 blocker（<code>tool/todowrite.txt</code>：3—30 行）。Todo 会写入 SQLite 的 <code>TodoTable</code>，保留 content、status、priority 和 position，并发布 Updated 事件（<code>session/todo.ts</code>：29—66 行）。</p>
+<callout emoji="⚠️" background-color="light-yellow" border-color="orange"><p><b>Todo 的真实边界：</b>数据库保证 Todo 状态被持久化和展示，不保证状态真实。<code>completed</code> 仍是模型通过工具写入的声明；源码没有在 Todo 更新时自动查找对应测试记录，也没有阻止模型把未经验证的工作标为完成。Todo 是控制与沟通结构，不是独立验收器。</p></callout>
+
+<h3>3.5 OpenCode 使用哪些“完成证据”</h3>
+<p>OpenCode 没有单一证据，而是把不同强度的信号返回给模型：</p>
+<table><colgroup><col width="128"/><col width="220"/><col width="230"/><col width="160"/></colgroup><thead><tr><th background-color="light-gray"><p>证据</p></th><th background-color="light-gray"><p>实现</p></th><th background-color="light-gray"><p>能证明什么</p></th><th background-color="light-gray"><p>不能证明什么</p></th></tr></thead><tbody>
+<tr><td><p>工具 completed</p></td><td><p>Tool Part 从 pending/running 进入 completed，保存 input、output、metadata、时间</p></td><td><p>工具调用已返回可记录结果</p></td><td><p>结果符合用户业务目标</p></td></tr>
+<tr><td><p>Shell Exit Code</p></td><td><p>Bash/Shell 返回退出码、stdout/stderr、超时信息</p></td><td><p>某个命令按进程协议成功或失败</p></td><td><p>命令本身是否是正确验收项</p></td></tr>
+<tr><td><p>LSP Diagnostics</p></td><td><p>edit、write、apply_patch 后 touch 文件并读取诊断</p></td><td><p>LSP 能发现的语法、类型或静态问题</p></td><td><p>运行时行为、业务语义和无 LSP 文件</p></td></tr>
+<tr><td><p>Tests/Lint/Typecheck</p></td><td><p>默认 Prompt 要求发现正确命令并尽可能运行；结果由 Shell 返回</p></td><td><p>被实际执行的检查集合通过</p></td><td><p>未覆盖路径、错误测试、外部依赖行为</p></td></tr>
+<tr><td><p>Snapshot/Diff</p></td><td><p>step-start/step-finish Snapshot 计算文件差异并写入 Session Summary</p></td><td><p>改了哪些文件、增删规模和 Patch</p></td><td><p>修改是正确还是必要</p></td></tr>
+<tr><td><p>JSON Schema</p></td><td><p>动态注册 StructuredOutput Tool，AI SDK 在 execute 前校验参数</p></td><td><p>最终 JSON 的结构、类型与必填项符合 Schema</p></td><td><p>字段值在业务上真实、充分和一致</p></td></tr>
+</tbody></table>
+<p>其中 edit 与 apply_patch 体现了“动作后立即产生反馈”的设计：修改成功后通知 LSP、收集 diagnostics，并把错误附到 Tool Result，迫使模型在下一步看到（<code>tool/edit.ts</code>：196—211 行；<code>tool/apply_patch.ts</code>：265—303 行）。但是诊断默认是反馈而非全局硬门禁：模型仍可能忽略诊断并生成最终回答。</p>
+<p>测试也不是内核自动扫描并强制执行。默认任务 Prompt 要求先搜索 README/仓库来确定测试方式，完成时运行已提供的 lint/typecheck 命令（<code>session/prompt/default.txt</code>：70—76 行）。因此可靠程度高度取决于仓库是否提供明确、快速、可重复的检查命令，以及模型是否实际调用它们。</p>
+<p>Snapshot/Diff 用于可观测性和回滚。<code>SessionSummary.computeDiff()</code> 从 step-start 与 step-finish Snapshot 计算文件差异并关联到 User Message（<code>session/summary.ts</code>：82—127 行）。这回答“Agent 改了什么”，但不能回答“为什么这样改就是正确答案”。</p>
+
+<h3>3.6 StructuredOutput 是强协议验收，不是业务验收</h3>
+<p>当 User Message 的 format 是 <code>json_schema</code> 时，OpenCode 动态增加 <code>StructuredOutput</code> 工具，把用户 Schema 转成 Tool Input Schema，并设置 <code>toolChoice: required</code>。System Prompt 要求模型必须通过该工具交付最终答案，且先完成所有研究和其他工具调用（<code>session/prompt.ts</code>：74—82、1243—1286 行）。</p>
+<p>工具执行前由 AI SDK 校验参数；校验成功后 <code>onSuccess</code> 捕获结构化对象，并结束循环（1565—1590、1288—1292 行）。若模型以普通文本结束却没有调用 StructuredOutput，OpenCode 写入 <code>StructuredOutputError: Model did not produce structured output</code>（1309—1315 行）。</p>
+<p>这是 OpenCode 最接近“机器可验证完成条件”的机制，但验证对象仍只是输出协议。例如 Schema 规定 <code>{"testsPassed": true}</code>，只能证明模型产出了布尔值 <code>true</code>，不能证明测试真的运行过。若要验证事实，需要把字段与真实工具证据绑定：由测试工具产生不可由模型伪造的结果 ID、退出码或报告，再由上层验收器检查。</p>
+
+<h3>3.7 Agent Loop 到底在什么条件下结束</h3>
+<p>OpenCode 1.18.4 的 V1 成熟路径在 <code>SessionPrompt.runLoop()</code> 中使用 <code>while (true)</code>。它判断的是<b>控制状态是否还要继续</b>，不是重新执行用户定义的业务断言：</p>
+<pre lang="text" caption="OpenCode 完成判定的三个不同层次"><code>工具完成：某次 Tool Part 已得到 completed / error
+        ↓
+回合完成：Provider 给出 finish reason，当前没有待回传的 Tool Call
+        ↓
+循环结束：stop / structured output / blocked / error / content filter / max steps
+        ↓
+业务成功：需要测试、查询、文件、页面或其他外部事实证明</code></pre>
+<ol>
+<li><b>正常文本结束：</b>最新 Assistant 已有 finish，finish 不是 <code>tool-calls</code>，消息中也没有尚需回传的 Tool Call，并且 Assistant 晚于最后一条 User Message，则退出循环（<code>prompt.ts</code>：1092—1129 行）。</li>
+<li><b>工具调用继续：</b>即使某些 Provider 错误地返回 <code>stop</code>，只要 Assistant Message 中实际包含 Tool Call，循环仍继续，以便把 Tool Result 回传模型（1103—1115 行）。这是协议兼容保护，不是业务验证。</li>
+<li><b>StructuredOutput 成功：</b>Schema 合法的结构化对象被捕获后直接 break（1288—1292 行）。</li>
+<li><b>拒绝或错误：</b>权限拒绝、Question 被拒绝或 Assistant Error 会使 Processor 返回 <code>stop</code>；content filter 被显式转成错误并结束（<code>session/processor.ts</code>：186—204、679—681 行；<code>prompt.ts</code>：1295—1319 行）。</li>
+<li><b>需要压缩：</b>上下文溢出时不是完成，而是创建 Compaction Task，然后继续循环（<code>prompt.ts</code>：1149—1167、1320—1329 行）。</li>
+<li><b>达到步骤上限：</b>Agent 的 <code>steps</code> 决定 maxSteps；最后一步注入 <code>MAX_STEPS_PROMPT</code>，禁用进一步工具调用，要求总结已完成与未完成工作。它是一种防失控停止，不是成功（1178—1181、1281 行；<code>packages/core/src/session/runner/max-steps.ts</code>：1—16 行）。</li>
+</ol>
+<callout emoji="💡" background-color="light-blue" border-color="blue"><p><b>必须区分：</b><code>finish=stop</code> 的含义接近“模型本回合不再生成工具调用”，并不等于“登录 Bug 已修复”。<code>ToolPart.status=completed</code> 接近“工具正常返回”，并不等于“工具产生了正确业务结果”。<code>Todo.status=completed</code> 接近“模型声明该事项完成”，也不是外部证明。</p></callout>
+
+<h3>3.8 以“修复登录 Bug 并增加回归测试”为例</h3>
+<p>理想执行轨迹可以具体拆成以下步骤：</p>
+<ol>
+<li><b>接收目标：</b>User Message 保存“修复登录 Bug 并增加回归测试”，关联当前 Agent、Model、附件与输出格式。</li>
+<li><b>装配约束：</b>加载项目 AGENTS.md、环境、Skills、MCP Instructions 和历史消息。若规则规定不可改认证协议或必须兼容某版本，它们在此进入模型上下文。</li>
+<li><b>消除歧义：</b>如果“登录问题”没有复现条件、期望行为或账号类型，模型应调用 Question；OpenCode 只提供机制，不保证模型一定识别到歧义。</li>
+<li><b>拆分工作：</b>Todo 可写成“定位失败路径 → 复现 → 修改 → 添加测试 → 运行测试/typecheck”。Plan Mode 可先只读探索并生成 Plan 文件，然后切到 Build。</li>
+<li><b>建立失败基线：</b>先运行相关测试或最小复现命令。若没有失败基线，后续“测试通过”可能只是测试从未覆盖该 Bug。</li>
+<li><b>执行修改：</b>edit/apply_patch 产生 Diff 和 LSP Diagnostics。工具成功只说明 Patch 已应用。</li>
+<li><b>执行外部验收：</b>运行定向回归测试，再按仓库规则运行 lint/typecheck 或更大测试集。记录真实命令、退出码和关键输出。</li>
+<li><b>检查变更范围：</b>Session Diff 应只包含预期文件；如果出现无关变更，模型需要回查或回滚。</li>
+<li><b>更新 Todo 与最终回答：</b>只有外部检查完成后才把对应 Todo 标成 completed；最终回答报告修改、证据和未运行的检查。随后模型 stop，Loop 结束。</li>
+</ol>
+<p>如果第 7 步因依赖缺失无法运行，正确状态不是“任务成功”，而是“实现已完成、验证受阻”。OpenCode 能通过 Todo、工具错误和最终文本表达这种部分完成，但当前内核不会自动生成一个强类型的 <code>partial_success</code> 业务状态。</p>
+
+<h3>3.9 这一实现还缺少什么</h3>
+<ul>
+<li><b>缺少显式 Acceptance Criteria 数据模型：</b>Todo 只有 content/status/priority，没有 assertion、evidence、validator、freshness、owner 等字段，无法把“每条标准”绑定到证据。</li>
+<li><b>缺少统一 Verifier Registry：</b>测试、LSP、Schema、文件存在性、HTTP 查询和人工审批没有被抽象成统一验收接口。不同项目的“成功”仍由 Prompt 与工具组合约定。</li>
+<li><b>缺少完成声明与证据的强绑定：</b>模型可以在没有 Test Tool Result 的情况下把 Todo 标为 completed，也可以忽略 LSP Diagnostics 后结束。</li>
+<li><b>缺少覆盖率语义：</b>命令退出 0 只证明命令自身通过，不证明它覆盖了用户目标。建立失败基线、回归测试质量和测试选择仍依赖模型判断。</li>
+<li><b>缺少业务级结束状态：</b>Session 有 busy/idle、Assistant 有 finish/error、Tool 有 completed/error，但没有跨领域统一的 <code>succeeded / partially_succeeded / blocked / needs_human_validation</code> 及其证据清单。</li>
+</ul>
+<p>如果在 OpenCode 之上构建更可靠的企业 Agent，最值得增加的不是更长 Prompt，而是 <b>Acceptance Contract</b>：在执行前形成可编辑的验收条目；每条条目指定 validator；工具结果写入不可变 Evidence；只有所有 required validator 通过，控制面才能把业务任务标为 succeeded。OpenCode 已经提供 Session、Tool、Permission、Diff、Schema 和 Event 等基础设施，但这层业务验收仍应由上层系统或专用插件实现。</p>
+
+<h3>3.10 OpenCode 源码定位</h3>
+<table><colgroup><col width="255"/><col width="483"/></colgroup><thead><tr><th background-color="light-gray"><p>主题</p></th><th background-color="light-gray"><p>源码位置</p></th></tr></thead><tbody>
+<tr><td><p>User Message 构造与 Agent Loop 入口</p></td><td><p>opencode-1.18.4/packages/opencode/src/session/prompt.ts:699—1070</p></td></tr>
+<tr><td><p>Loop 继续/结束条件</p></td><td><p>opencode-1.18.4/packages/opencode/src/session/prompt.ts:1081—1339</p></td></tr>
+<tr><td><p>项目 Instructions</p></td><td><p>opencode-1.18.4/packages/opencode/src/session/instruction.ts:60—168</p></td></tr>
+<tr><td><p>Plan/Build Reminder</p></td><td><p>opencode-1.18.4/packages/opencode/src/session/reminders.ts:15—89</p></td></tr>
+<tr><td><p>Agent 与权限预设</p></td><td><p>opencode-1.18.4/packages/opencode/src/agent/agent.ts:119—248</p></td></tr>
+<tr><td><p>Todo 行为规则与持久化</p></td><td><p>opencode-1.18.4/packages/opencode/src/tool/todowrite.txt:1—44；session/todo.ts:29—66</p></td></tr>
+<tr><td><p>Question 澄清</p></td><td><p>opencode-1.18.4/packages/opencode/src/tool/question.txt:1—10；tool/question.ts:20—40</p></td></tr>
+<tr><td><p>StructuredOutput</p></td><td><p>opencode-1.18.4/packages/opencode/src/session/prompt.ts:74—82、1243—1315、1565—1590</p></td></tr>
+<tr><td><p>编辑后 LSP 诊断</p></td><td><p>opencode-1.18.4/packages/opencode/src/tool/edit.ts:196—211；tool/apply_patch.ts:265—303</p></td></tr>
+<tr><td><p>Session Diff/Snapshot</p></td><td><p>opencode-1.18.4/packages/opencode/src/session/summary.ts:82—144</p></td></tr>
+</tbody></table>
+<p>以上核心机制在 1.17.11 中已经存在，包括 StructuredOutput、Plan Reminder、Todo 规则和基于 finish/tool-calls 的 Loop；1.18.4 延续并修补了这条成熟 V1 路径。阅读两个版本时，应把“运行时控制结束”与“业务目标已被外部证据证明”始终分开。</p>

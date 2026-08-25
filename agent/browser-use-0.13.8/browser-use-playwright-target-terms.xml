@@ -1,0 +1,63 @@
+<h2>底层是否基于 Playwright</h2>
+<callout emoji="💡" background-color="light-blue" border-color="blue"><p><b>准确结论：</b>browser-use 0.13.8 的浏览器运行时不是建立在 Playwright Page、Locator 或 BrowserContext API 之上。它自研 Agent、浏览器会话、Target 管理、DOM 合并、动作和可靠性控制层，底层使用第三方包 <b>cdp-use==1.4.5</b> 作为 CDP WebSocket 客户端，直接向 Chrome/Chromium 发送 Chrome DevTools Protocol 命令。</p></callout>
+<p>因此，“browser-use 基于 Playwright”和“browser-use 从 WebSocket 编解码开始全部自行实现”都不准确。更准确的分层是：<b>browser-use 自研控制层 → cdp-use 协议客户端 → CDP WebSocket → Chrome/Chromium</b>。cdp-use 负责连接、命令类型、事件注册和协议消息收发；browser-use 负责面向 Agent 的业务语义。</p>
+<table>
+  <thead><tr><th><p>能力</p></th><th><p>browser-use 0.13.8 的实际实现</p></th><th><p>是否依赖 Playwright 运行时</p></th></tr></thead>
+  <tbody>
+    <tr><td><p>启动浏览器</p></td><td><p>LocalBrowserWatchdog 使用 asyncio.create_subprocess_exec 直接启动浏览器可执行文件，附加 --remote-debugging-port。</p></td><td><p>否</p></td></tr>
+    <tr><td><p>连接浏览器</p></td><td><p>BrowserSession 查询 /json/version 获得 webSocketDebuggerUrl，再创建 TimeoutWrappedCDPClient。</p></td><td><p>否</p></td></tr>
+    <tr><td><p>导航、点击、输入</p></td><td><p>发送 Page.navigate、Input.dispatchMouseEvent、Input.dispatchKeyEvent、Runtime.evaluate 等 CDP 命令。</p></td><td><p>否</p></td></tr>
+    <tr><td><p>DOM 与可访问性</p></td><td><p>调用 DOMSnapshot.captureSnapshot、DOM.getDocument、Accessibility.getFullAXTree 并自行合并。</p></td><td><p>否</p></td></tr>
+    <tr><td><p>安装 Chromium</p></td><td><p>本机找不到浏览器时执行 uvx playwright install chromium，并在 Playwright 缓存目录寻找可执行文件。</p></td><td><p>只把 Playwright CLI 当作安装器</p></td></tr>
+    <tr><td><p>可选 Playwright MCP</p></td><td><p>用户可以额外注册 @playwright/mcp，把其工具加入 Registry；这不是默认 Agent 浏览器链路。</p></td><td><p>可选扩展</p></td></tr>
+  </tbody>
+</table>
+<p>源码证据集中在 <b>pyproject.toml:42</b>、<b>browser_use/browser/session.py:15、1832-1930</b>、<b>browser_use/browser/watchdogs/local_browser_watchdog.py:90-160、361-383</b> 和 <b>browser_use/cli.py:86-105</b>。项目依赖列表固定了 cdp-use，却没有把 Playwright Python 包列为核心运行依赖。</p>
+
+<h2>CDP 专业术语：Target、Session 与 Tab</h2>
+<p>CDP 把浏览器看成一组可以独立发现、挂载和调试的实体，而不是一个单独的 Page 对象。理解 browser-use 的 SessionManager，关键是不要把 Target、Tab、CDP Session 和 DOM Node 混为一谈。</p>
+<table>
+  <thead><tr><th><p>术语</p></th><th><p>准确含义</p></th><th><p>在 browser-use 中的作用</p></th></tr></thead>
+  <tbody>
+    <tr><td><p>CDP</p></td><td><p>Chrome DevTools Protocol。Chrome 暴露的调试和自动化协议，通常通过 WebSocket 传输 JSON 消息。</p></td><td><p>browser-use 控制浏览器、采集 DOM、截图、网络和生命周期事件的底层协议。</p></td></tr>
+    <tr><td><p>CDP Domain</p></td><td><p>协议的功能命名空间，例如 Target、Page、DOM、DOMSnapshot、Accessibility、Runtime、Input、Network。</p></td><td><p>不同动作调用不同 Domain；例如导航属于 Page，鼠标输入属于 Input，执行页面 JavaScript 属于 Runtime。</p></td></tr>
+    <tr><td><p>Target</p></td><td><p>Chrome 中可被独立发现和调试的运行实体。常见类型包括 page、iframe、worker、service_worker。</p></td><td><p>browser_use/browser/session.py 的 Target 保存 target_id、target_type、url 和 title。它不是任务目标，也不是 DOM 元素。</p></td></tr>
+    <tr><td><p>TargetID</p></td><td><p>Chrome 为 Target 分配的标识。</p></td><td><p>用于定位具体标签页或 iframe，维护焦点和 Target 到 Session 的映射；它不能当作跨浏览器重启的永久业务 ID。</p></td></tr>
+    <tr><td><p>CDP Session</p></td><td><p>挂载到某个 Target 后建立的逻辑通信通道。命令会携带 sessionId，表示应该由哪个 Target 执行。</p></td><td><p>browser-use 的 CDPSession 同时保存 cdp_client、target_id 和 session_id。一个 Target 可能先后或同时关联多个 Session。</p></td></tr>
+    <tr><td><p>SessionID</p></td><td><p>一次 CDP 挂载通道的标识。</p></td><td><p>SessionManager 用它把事件和命令路由回对应 Target。它不是 Agent 对话 Session，也不是 BrowserSession.id。</p></td></tr>
+    <tr><td><p>Tab</p></td><td><p>用户界面中的浏览器标签页，通常对应一个 type=page 的 Target。</p></td><td><p>Tab 是方便用户理解的上层概念；不是所有 Target 都是 Tab。iframe 和 Worker 可以有 Target，但不会显示为标签页。</p></td></tr>
+    <tr><td><p>OOPIF</p></td><td><p>Out-of-Process Iframe。因站点隔离而运行在独立渲染进程中的 iframe，可能形成独立 iframe Target。</p></td><td><p>解释了为什么只控制主 page Target 不足以覆盖所有跨域 iframe。</p></td></tr>
+    <tr><td><p>DOM Node</p></td><td><p>页面文档中的 HTML、文本或 Shadow DOM 节点，属于某个页面或 iframe Target 内部。</p></td><td><p>层级低于 Target；点击工具最终针对具体 DOM 节点，而不是直接“点击 Target”。</p></td></tr>
+    <tr><td><p>backendNodeId</p></td><td><p>CDP DOM 后端为节点提供的标识，相比前端 NodeId 更适合跨多个 CDP 调用重新解析节点。</p></td><td><p>browser-use 用它关联 DOMSnapshot、Accessibility、几何信息和后续点击操作。</p></td></tr>
+    <tr><td><p>selector_map</p></td><td><p>browser-use 为当前页面快照生成的“数字索引 → Enhanced DOM 节点”映射，并不是 CSS Selector。</p></td><td><p>模型输出 click(index=12) 时，运行时通过该映射找到 backendNodeId。页面刷新后索引可能失效，因此状态超时时必须清空。</p></td></tr>
+    <tr><td><p>BrowserSession</p></td><td><p>browser-use 的浏览器级运行时对象，不是 CDP 原生概念。</p></td><td><p>统一管理浏览器进程、CDP 根连接、事件总线、Watchdog、配置、存储状态和当前焦点。</p></td></tr>
+    <tr><td><p>SessionManager</p></td><td><p>browser-use 自研的 Target/CDP Session 管理器。</p></td><td><p>作为 Target 和 Session 的单一真相源，维护 attach、detach、焦点、生命周期事件和重连恢复。</p></td></tr>
+    <tr><td><p>Watchdog</p></td><td><p>browser-use 的事件处理组件，不是 CDP 原生术语。</p></td><td><p>监听导航、点击、下载、安全、存储、截图等高层事件，把它们转换为 CDP 调用和状态更新。</p></td></tr>
+  </tbody>
+</table>
+
+<h2>Target 与 CDP Session 为什么必须分开</h2>
+<p>Target 是“被控制的实体”，CDP Session 是“连接到该实体的通信通道”。两者不是一一永久绑定：一个 Target 可以有多个挂载通道；Session 断开后 Target 可能仍然存在；页面、弹窗、iframe 和 Worker 的创建销毁还会持续改变 Target 集合。</p>
+<pre lang="text" caption="Target 与 Session 的关系"><code>Chrome / Chromium
+├─ Target A: page（主标签页）
+│  └─ CDP Session A1
+├─ Target B: page（新弹窗）
+│  └─ CDP Session B1
+├─ Target C: iframe（跨进程 iframe）
+│  └─ CDP Session C1
+└─ Target D: service_worker
+   └─ CDP Session D1</code></pre>
+<p>browser-use 连接后调用 Target.setDiscoverTargets，并启用 Target.setAutoAttach(autoAttach=true, flatten=true)，随后监听 attachedToTarget、detachedFromTarget 和 targetInfoChanged。flatten=true 使不同 Target 的 Session 通过同一根 CDP 连接复用，并依靠 sessionId 路由，而不是为每个子 Target 建立一棵嵌套连接。</p>
+<p>SessionManager 因而维护四类核心状态：TargetID 到 Target、SessionID 到 CDPSession、TargetID 到 SessionID 集合，以及 SessionID 到 TargetID 的反向映射。Agent 的“当前标签页”实际是当前聚焦的 page Target；执行页面命令时再解析出其 CDP Session。</p>
+
+<h2>从 click(index=12) 到浏览器点击</h2>
+<ol>
+  <li>Agent 输出受 JSON Schema 约束的 click(index=12)。</li>
+  <li>Tools 从当前 selector_map 找到索引 12 对应的 Enhanced DOM 节点。</li>
+  <li>BrowserSession 确认当前聚焦的 page TargetID，并通过 SessionManager 找到有效 SessionID。</li>
+  <li>DOM/Actor 根据 backendNodeId 获取节点位置、可见性和命中区域。</li>
+  <li>运行时通过该 Session 发送 Input.dispatchMouseEvent，或者在特殊场景执行 Runtime.callFunctionOn。</li>
+  <li>如果点击导致跳转、打开弹窗或焦点变化，Target 事件更新 SessionManager；multi_act 停止使用旧页面状态。</li>
+  <li>下一轮重新抓取 DOMSnapshot 和截图，生成新的 selector_map，旧索引不再被视为稳定标识。</li>
+</ol>
+<callout emoji="⚠️" background-color="light-yellow" border-color="orange"><p><b>最容易混淆的三点：</b>Target 不是 Agent 的任务目标；SessionID 不是聊天会话 ID；selector_map 中的数字也不是长期稳定的 CSS Selector。它们分别属于浏览器实体层、CDP 通道层和单次页面快照层。</p></callout>

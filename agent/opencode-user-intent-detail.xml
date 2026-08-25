@@ -1,0 +1,89 @@
+<h4>3.2.1 核心结论：没有独立的 Intent Classifier</h4>
+<callout emoji="💡" background-color="light-blue" border-color="blue"><p><b>OpenCode 1.17.11 与 1.18.4 判断用户意图的方式相同：</b>显式 Agent、Command、附件、工具开关和输出格式由程序确定性路由；“用户是在提问、要求修改、要求调查，还是需要澄清”等自然语言语义由大模型结合上下文推断。源码中没有 <code>IntentType</code>、意图置信度、关键词分类树或独立的意图识别模型。</p></callout>
+<p>因此，“判断用户意图”不是 Agent Loop 之前的一次性预处理，而是每轮推理都会重新进行的过程。工具结果、用户补充说明、权限拒绝和子 Agent 返回内容进入历史后，模型会基于新的上下文再次判断下一步。</p>
+<pre lang="text" caption="OpenCode 的用户意图处理链"><code>用户文本 + 显式 Agent/Command/附件/格式
+        ↓
+程序规范化为 User Message 与多个 Part
+        ↓
+拼接模型族 Prompt、环境、项目规则、Skills、MCP、历史
+        ↓
+大模型解释当前目标并选择：回答 / 提问 / 搜索 / 修改 / 委派
+        ↓
+运行时校验 Schema、权限并执行工具
+        ↓
+结果进入历史，下一轮重新解释意图</code></pre>
+
+<h4>3.2.2 程序能够确定性判断哪些信号</h4>
+<p>两个版本的 <code>PromptInput</code> Schema 基本相同，字段包括 <code>sessionID</code>、<code>messageID</code>、<code>model</code>、<code>agent</code>、<code>noReply</code>、<code>tools</code>、<code>format</code>、<code>system</code>、<code>variant</code> 和 <code>parts</code>。其中没有 <code>intent</code> 字段（1.17.11：<code>session/prompt.ts</code> 1635—1657 行；1.18.4：1499—1521 行）。</p>
+<table><colgroup><col width="142"/><col width="268"/><col width="328"/></colgroup><thead><tr><th background-color="light-gray"><p>显式信号</p></th><th background-color="light-gray"><p>确定性处理</p></th><th background-color="light-gray"><p>边界</p></th></tr></thead><tbody>
+<tr><td><p><code>agent</code></p></td><td><p>直接选择指定 Agent；未指定则读取 <code>default_agent</code> 或首个可见 Primary Agent</p></td><td><p>不会根据“只分析”“帮我修改”等文字自动切换 Agent</p></td></tr>
+<tr><td><p>Slash Command</p></td><td><p>展开 Command Template、参数、文件引用，选择配置的 Agent/Model</p></td><td><p>意图来自命令配置，而不是运行时 NLP 分类</p></td></tr>
+<tr><td><p>Agent Part</p></td><td><p>将显式 Agent 引用转换成委派提示，要求父模型调用 Task Tool</p></td><td><p>子任务 Prompt 仍由父模型重新解释和生成</p></td></tr>
+<tr><td><p>File/Resource Part</p></td><td><p>读取或展开文件、目录、图片和 MCP Resource，形成模型可见上下文</p></td><td><p>只提供证据，不自动判断用户希望怎样使用证据</p></td></tr>
+<tr><td><p><code>format=json_schema</code></p></td><td><p>注册 StructuredOutput Tool 并强制结构化交付</p></td><td><p>判断的是输出协议，不是业务意图或事实正确性</p></td></tr>
+<tr><td><p><code>tools</code>/Permission</p></td><td><p>过滤、允许、拒绝或询问工具能力</p></td><td><p>决定“能不能做”，不决定“用户想做什么”</p></td></tr>
+</tbody></table>
+<p><code>createUserMessage()</code> 中的选择逻辑非常直接：若 <code>input.agent</code> 存在就获取该 Agent，否则使用 <code>agents.defaultInfo()</code>；模型选择也按照 input → Agent 默认 → Session 当前模型的优先级解析（1.17.11：<code>prompt.ts</code> 656—697 行；1.18.4：635—670 行）。</p>
+<p>默认 Agent 也不是通过文本分类得到的。<code>defaultInfo()</code> 优先使用配置中的 <code>default_agent</code>；否则查找第一个非 subagent、非 hidden 的可见 Agent。内建顺序下通常是 <code>build</code>（两个版本的 <code>agent/agent.ts</code> 328—343 行）。</p>
+
+<h4>3.2.3 隐含语义由大模型判断</h4>
+<p>下面这些问题没有对应的 TypeScript 规则函数，而是交给模型：</p>
+<ul>
+<li>用户是在请求解释，还是授权修改代码；</li>
+<li>是否需要先搜索和阅读仓库；</li>
+<li>信息是否不足，是否应调用 Question；</li>
+<li>任务是否足够复杂，需要 Todo 或子 Agent；</li>
+<li>应该使用 Read、Grep、Bash、Edit、Apply Patch 还是 Task；</li>
+<li>用户的新消息是在追加要求、纠正方向，还是开启新任务；</li>
+<li>当前证据是否足以生成最终回答。</li>
+</ul>
+<p>OpenCode 提升判断质量的方法不是单独训练分类器，而是<b>增加模型可见上下文</b>。每一步调用模型前，运行时把以下内容拼入请求：</p>
+<ul>
+<li>按模型族选择的 System Prompt；</li>
+<li>工作目录、Workspace Root、Git 状态、平台和日期；</li>
+<li>AGENTS.md、CLAUDE.md、CONTEXT.md 和配置 Instructions；</li>
+<li>当前 Agent 的 Prompt 与权限过滤后的工具；</li>
+<li>Skills 描述和允许访问的 MCP Instructions；</li>
+<li>User Message、附件、synthetic reminder、历史 Tool Call 与 Tool Result。</li>
+</ul>
+<p>对应入口主要位于 <code>session/prompt.ts</code> 的 System/Message 装配、<code>session/instruction.ts</code> 和 <code>session/system.ts</code>。它们负责给模型足够的判断材料，却不把语义压缩成固定的 Intent 枚举。</p>
+
+<h4>3.2.4 工具选择就是模型对“当前局部意图”的表达</h4>
+<p>Tool Registry 会把工具说明、参数 Schema，以及允许调用的子 Agent 名称和 description 发给模型。模型输出某个 Tool Call，相当于表达它对当前下一步的判断：</p>
+<table><colgroup><col width="248"/><col width="245"/><col width="245"/></colgroup><thead><tr><th background-color="light-gray"><p>模型推断的局部意图</p></th><th background-color="light-gray"><p>典型选择</p></th><th background-color="light-gray"><p>运行时后续处理</p></th></tr></thead><tbody>
+<tr><td><p>缺少用户偏好或需求不明确</p></td><td><p>Question</p></td><td><p>暂停工具流程，等待用户答案后继续</p></td></tr>
+<tr><td><p>需要理解代码</p></td><td><p>Read、Grep、Glob、Explore</p></td><td><p>检查可见性和读取权限，返回代码证据</p></td></tr>
+<tr><td><p>需要执行或验证</p></td><td><p>Bash/Shell</p></td><td><p>检查命令权限，返回退出码和输出</p></td></tr>
+<tr><td><p>需要修改代码</p></td><td><p>Edit、Write、Apply Patch</p></td><td><p>检查 edit 权限，生成 Diff 和 LSP 诊断</p></td></tr>
+<tr><td><p>任务复杂或适合并行</p></td><td><p>Todo、Task</p></td><td><p>持久化进度或创建子 Session</p></td></tr>
+<tr><td><p>无需更多动作</p></td><td><p>直接生成文本或 StructuredOutput</p></td><td><p>依据 finish reason 和待处理 Tool Call 决定退出</p></td></tr>
+</tbody></table>
+<p>这是“模型判断、运行时约束”的分工：模型决定想调用什么，OpenCode 根据 Tool Schema、Agent Permission 和 Session Permission 决定调用是否合法。换言之，<b>意图属于决策面，权限属于执行控制面</b>。</p>
+
+<h4>3.2.5 Question、Todo 和子 Agent 并不会自动识别意图</h4>
+<p>Question Tool 的说明告诉模型在收集偏好、澄清模糊指令、取得实现选择时使用；但是源码没有 ambiguity score，也没有“检测到多个可能解释就强制提问”的规则。是否提问仍由模型判断。</p>
+<p>Todo 同样由 Prompt 指导：三步以上、非平凡任务或用户给出多个事项时应创建 Todo，完成工作和必要验证后才能标记 completed。运行时只负责校验 Todo 结构并持久化，不会自动数出用户请求包含几个任务。</p>
+<p>Task Tool 的说明甚至明确要求父 Agent 告诉子 Agent“是写代码还是只做研究，以及怎样验证”，因为新建子 Agent 不知道原始用户意图。这说明 User Intent 并不是一个由内核自动、无损传播的全局对象；父模型委派时可能遗漏或改写约束（<code>tool/task.txt</code> 16—18 行）。</p>
+
+<h4>3.2.6 软语义约束与硬能力约束必须区分</h4>
+<p>例如用户说“只分析，不要修改代码”，在默认 <code>build</code> Agent 中，这首先是一条模型需要遵守的自然语言约束。OpenCode不会因出现“不修改”三个字自动关闭 Edit Tool。如果模型误解或忽略，仍可能尝试编辑。</p>
+<p>更强的方案是显式选择 <code>plan</code> Agent，或在 Session Permission 中 deny edit。此时即使模型产生 Edit Tool Call，运行时也会拒绝。因此两种约束的可靠性不同：</p>
+<table><colgroup><col width="154"/><col width="292"/><col width="292"/></colgroup><thead><tr><th background-color="light-gray"><p>类型</p></th><th background-color="light-gray"><p>例子</p></th><th background-color="light-gray"><p>保证强度</p></th></tr></thead><tbody>
+<tr><td><p>软语义约束</p></td><td><p>“不要修改”“先分析”“尽量不要运行测试”</p></td><td><p>依赖模型正确理解并持续记住</p></td></tr>
+<tr><td><p>显式路由</p></td><td><p>选择 plan Agent、指定 Command Agent</p></td><td><p>由代码确定 Agent 和相应工具集合</p></td></tr>
+<tr><td><p>硬权限约束</p></td><td><p>deny edit、deny bash、external_directory ask</p></td><td><p>即使模型意图错误，执行层也会阻止副作用</p></td></tr>
+</tbody></table>
+
+<h4>3.2.7 1.17.11 与 1.18.4 的差异</h4>
+<p>两版在意图判断主链路上没有实质性变化：PromptInput 字段、显式 Agent 选择、默认 Agent、Question/Todo 说明、Command 展开、Agent Part、Skills/MCP 上下文和由模型选择工具的方式基本一致。</p>
+<table><colgroup><col width="185"/><col width="261"/><col width="292"/></colgroup><thead><tr><th background-color="light-gray"><p>变化</p></th><th background-color="light-gray"><p>1.17.11</p></th><th background-color="light-gray"><p>1.18.4</p></th></tr></thead><tbody>
+<tr><td><p>Agent/Model 状态记录</p></td><td><p>带有 experimental event system 的临时双写路径</p></td><td><p>改为通过 Session <code>setAgentModel()</code> 更新，并移除旧双写</p></td></tr>
+<tr><td><p>模型族 Prompt</p></td><td><p>GPT、Gemini、Claude、Kimi、Trinity 等</p></td><td><p>增加 <code>muse-spark</code> 对应的 Meta Prompt</p></td></tr>
+<tr><td><p>Skill Command 上下文</p></td><td><p>主要返回 Skill 内容</p></td><td><p>额外注入 Skill Base Directory，改善相对路径理解</p></td></tr>
+<tr><td><p>意图分类器</p></td><td><p>没有</p></td><td><p>仍然没有</p></td></tr>
+</tbody></table>
+<p>因此 1.18.4 的改进主要是状态写入、Skill 路径语境和模型适配，而不是新增一套 NLP 意图识别引擎。</p>
+
+<h4>3.2.8 最终判断</h4>
+<callout emoji="💡" background-color="light-blue" border-color="blue"><p><b>一句话概括：</b>OpenCode 不是先判断出一个固定的 User Intent，再交给工作流执行；它把显式信号路由、上下文装配、模型推理、工具选择和权限检查组合成持续循环。代码负责“明确的元数据怎么路由、能力能否执行”，大模型负责“用户真正想要什么、当前下一步是什么”。</p></callout>
+<p>这一设计灵活，能够处理开放式编码任务，但也有明确风险：自然语言中的关键限制可能被模型误解，父 Agent 委派时可能丢失约束，默认 Build Agent 不会因“只读”措辞自动收紧权限。生产系统应把高风险意图尽量转换成显式 Agent、Command、Permission 和可验证的 Acceptance Contract，而不是只依赖 Prompt。</p>

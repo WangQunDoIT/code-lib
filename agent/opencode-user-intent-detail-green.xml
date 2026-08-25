@@ -1,0 +1,79 @@
+<h4><span background-color="light-green">3.2.1 核心结论：没有独立的 Intent Classifier</span></h4>
+<callout emoji="💡" background-color="light-green" border-color="green"><p><span background-color="light-green"><b>OpenCode 1.17.11 与 1.18.4 判断用户意图的方式相同：</b>显式 Agent、Command、附件、工具开关和输出格式由程序确定性路由；“用户是在提问、要求修改、要求调查，还是需要澄清”等自然语言语义由大模型结合上下文推断。源码中没有 <code>IntentType</code>、意图置信度、关键词分类树或独立的意图识别模型。</span></p></callout>
+<p><span background-color="light-green">因此，“判断用户意图”不是 Agent Loop 之前的一次性预处理，而是每轮推理都会重新进行的过程。工具结果、用户补充说明、权限拒绝和子 Agent 返回内容进入历史后，模型会基于新的上下文再次判断下一步。</span></p>
+<callout emoji="🔄" background-color="light-green" border-color="green"><p><span background-color="light-green"><code>用户文本 + 显式 Agent/Command/附件/格式</code><br/><code>↓</code><br/><code>程序规范化为 User Message 与多个 Part</code><br/><code>↓</code><br/><code>拼接模型族 Prompt、环境、项目规则、Skills、MCP、历史</code><br/><code>↓</code><br/><code>大模型解释当前目标并选择：回答 / 提问 / 搜索 / 修改 / 委派</code><br/><code>↓</code><br/><code>运行时校验 Schema、权限并执行工具</code><br/><code>↓</code><br/><code>结果进入历史，下一轮重新解释意图</code></span></p></callout>
+
+<h4><span background-color="light-green">3.2.2 程序能够确定性判断哪些信号</span></h4>
+<p><span background-color="light-green">两个版本的 <code>PromptInput</code> Schema 基本相同，字段包括 <code>sessionID</code>、<code>messageID</code>、<code>model</code>、<code>agent</code>、<code>noReply</code>、<code>tools</code>、<code>format</code>、<code>system</code>、<code>variant</code> 和 <code>parts</code>。其中没有 <code>intent</code> 字段（1.17.11：<code>session/prompt.ts</code> 1635—1657 行；1.18.4：1499—1521 行）。</span></p>
+<table><colgroup><col width="142"/><col width="268"/><col width="328"/></colgroup><thead><tr><th background-color="light-green"><p><span background-color="light-green">显式信号</span></p></th><th background-color="light-green"><p><span background-color="light-green">确定性处理</span></p></th><th background-color="light-green"><p><span background-color="light-green">边界</span></p></th></tr></thead><tbody>
+<tr><td background-color="light-green"><p><span background-color="light-green"><code>agent</code></span></p></td><td background-color="light-green"><p><span background-color="light-green">直接选择指定 Agent；未指定则读取 <code>default_agent</code> 或首个可见 Primary Agent</span></p></td><td background-color="light-green"><p><span background-color="light-green">不会根据“只分析”“帮我修改”等文字自动切换 Agent</span></p></td></tr>
+<tr><td background-color="light-green"><p><span background-color="light-green">Slash Command</span></p></td><td background-color="light-green"><p><span background-color="light-green">展开 Command Template、参数、文件引用，选择配置的 Agent/Model</span></p></td><td background-color="light-green"><p><span background-color="light-green">意图来自命令配置，而不是运行时 NLP 分类</span></p></td></tr>
+<tr><td background-color="light-green"><p><span background-color="light-green">Agent Part</span></p></td><td background-color="light-green"><p><span background-color="light-green">将显式 Agent 引用转换成委派提示，要求父模型调用 Task Tool</span></p></td><td background-color="light-green"><p><span background-color="light-green">子任务 Prompt 仍由父模型重新解释和生成</span></p></td></tr>
+<tr><td background-color="light-green"><p><span background-color="light-green">File/Resource Part</span></p></td><td background-color="light-green"><p><span background-color="light-green">读取或展开文件、目录、图片和 MCP Resource，形成模型可见上下文</span></p></td><td background-color="light-green"><p><span background-color="light-green">只提供证据，不自动判断用户希望怎样使用证据</span></p></td></tr>
+<tr><td background-color="light-green"><p><span background-color="light-green"><code>format=json_schema</code></span></p></td><td background-color="light-green"><p><span background-color="light-green">注册 StructuredOutput Tool 并强制结构化交付</span></p></td><td background-color="light-green"><p><span background-color="light-green">判断的是输出协议，不是业务意图或事实正确性</span></p></td></tr>
+<tr><td background-color="light-green"><p><span background-color="light-green"><code>tools</code>/Permission</span></p></td><td background-color="light-green"><p><span background-color="light-green">过滤、允许、拒绝或询问工具能力</span></p></td><td background-color="light-green"><p><span background-color="light-green">决定“能不能做”，不决定“用户想做什么”</span></p></td></tr>
+</tbody></table>
+<p><span background-color="light-green"><code>createUserMessage()</code> 中的选择逻辑非常直接：若 <code>input.agent</code> 存在就获取该 Agent，否则使用 <code>agents.defaultInfo()</code>；模型选择也按照 input → Agent 默认 → Session 当前模型的优先级解析（1.17.11：<code>prompt.ts</code> 656—697 行；1.18.4：635—670 行）。</span></p>
+<p><span background-color="light-green">默认 Agent 也不是通过文本分类得到的。<code>defaultInfo()</code> 优先使用配置中的 <code>default_agent</code>；否则查找第一个非 subagent、非 hidden 的可见 Agent。内建顺序下通常是 <code>build</code>（两个版本的 <code>agent/agent.ts</code> 328—343 行）。</span></p>
+
+<h4><span background-color="light-green">3.2.3 隐含语义由大模型判断</span></h4>
+<p><span background-color="light-green">下面这些问题没有对应的 TypeScript 规则函数，而是交给模型：</span></p>
+<ul>
+<li><span background-color="light-green">用户是在请求解释，还是授权修改代码；</span></li>
+<li><span background-color="light-green">是否需要先搜索和阅读仓库；</span></li>
+<li><span background-color="light-green">信息是否不足，是否应调用 Question；</span></li>
+<li><span background-color="light-green">任务是否足够复杂，需要 Todo 或子 Agent；</span></li>
+<li><span background-color="light-green">应该使用 Read、Grep、Bash、Edit、Apply Patch 还是 Task；</span></li>
+<li><span background-color="light-green">用户的新消息是在追加要求、纠正方向，还是开启新任务；</span></li>
+<li><span background-color="light-green">当前证据是否足以生成最终回答。</span></li>
+</ul>
+<p><span background-color="light-green">OpenCode 提升判断质量的方法不是单独训练分类器，而是<b>增加模型可见上下文</b>。每一步调用模型前，运行时把以下内容拼入请求：</span></p>
+<ul>
+<li><span background-color="light-green">按模型族选择的 System Prompt；</span></li>
+<li><span background-color="light-green">工作目录、Workspace Root、Git 状态、平台和日期；</span></li>
+<li><span background-color="light-green">AGENTS.md、CLAUDE.md、CONTEXT.md 和配置 Instructions；</span></li>
+<li><span background-color="light-green">当前 Agent 的 Prompt 与权限过滤后的工具；</span></li>
+<li><span background-color="light-green">Skills 描述和允许访问的 MCP Instructions；</span></li>
+<li><span background-color="light-green">User Message、附件、synthetic reminder、历史 Tool Call 与 Tool Result。</span></li>
+</ul>
+<p><span background-color="light-green">对应入口主要位于 <code>session/prompt.ts</code> 的 System/Message 装配、<code>session/instruction.ts</code> 和 <code>session/system.ts</code>。它们负责给模型足够的判断材料，却不把语义压缩成固定的 Intent 枚举。</span></p>
+
+<h4><span background-color="light-green">3.2.4 工具选择就是模型对“当前局部意图”的表达</span></h4>
+<p><span background-color="light-green">Tool Registry 会把工具说明、参数 Schema，以及允许调用的子 Agent 名称和 description 发给模型。模型输出某个 Tool Call，相当于表达它对当前下一步的判断：</span></p>
+<table><colgroup><col width="248"/><col width="245"/><col width="245"/></colgroup><thead><tr><th background-color="light-green"><p><span background-color="light-green">模型推断的局部意图</span></p></th><th background-color="light-green"><p><span background-color="light-green">典型选择</span></p></th><th background-color="light-green"><p><span background-color="light-green">运行时后续处理</span></p></th></tr></thead><tbody>
+<tr><td background-color="light-green"><p><span background-color="light-green">缺少用户偏好或需求不明确</span></p></td><td background-color="light-green"><p><span background-color="light-green">Question</span></p></td><td background-color="light-green"><p><span background-color="light-green">暂停工具流程，等待用户答案后继续</span></p></td></tr>
+<tr><td background-color="light-green"><p><span background-color="light-green">需要理解代码</span></p></td><td background-color="light-green"><p><span background-color="light-green">Read、Grep、Glob、Explore</span></p></td><td background-color="light-green"><p><span background-color="light-green">检查可见性和读取权限，返回代码证据</span></p></td></tr>
+<tr><td background-color="light-green"><p><span background-color="light-green">需要执行或验证</span></p></td><td background-color="light-green"><p><span background-color="light-green">Bash/Shell</span></p></td><td background-color="light-green"><p><span background-color="light-green">检查命令权限，返回退出码和输出</span></p></td></tr>
+<tr><td background-color="light-green"><p><span background-color="light-green">需要修改代码</span></p></td><td background-color="light-green"><p><span background-color="light-green">Edit、Write、Apply Patch</span></p></td><td background-color="light-green"><p><span background-color="light-green">检查 edit 权限，生成 Diff 和 LSP 诊断</span></p></td></tr>
+<tr><td background-color="light-green"><p><span background-color="light-green">任务复杂或适合并行</span></p></td><td background-color="light-green"><p><span background-color="light-green">Todo、Task</span></p></td><td background-color="light-green"><p><span background-color="light-green">持久化进度或创建子 Session</span></p></td></tr>
+<tr><td background-color="light-green"><p><span background-color="light-green">无需更多动作</span></p></td><td background-color="light-green"><p><span background-color="light-green">直接生成文本或 StructuredOutput</span></p></td><td background-color="light-green"><p><span background-color="light-green">依据 finish reason 和待处理 Tool Call 决定退出</span></p></td></tr>
+</tbody></table>
+<p><span background-color="light-green">这是“模型判断、运行时约束”的分工：模型决定想调用什么，OpenCode 根据 Tool Schema、Agent Permission 和 Session Permission 决定调用是否合法。换言之，<b>意图属于决策面，权限属于执行控制面</b>。</span></p>
+
+<h4><span background-color="light-green">3.2.5 Question、Todo 和子 Agent 并不会自动识别意图</span></h4>
+<p><span background-color="light-green">Question Tool 的说明告诉模型在收集偏好、澄清模糊指令、取得实现选择时使用；但是源码没有 ambiguity score，也没有“检测到多个可能解释就强制提问”的规则。是否提问仍由模型判断。</span></p>
+<p><span background-color="light-green">Todo 同样由 Prompt 指导：三步以上、非平凡任务或用户给出多个事项时应创建 Todo，完成工作和必要验证后才能标记 completed。运行时只负责校验 Todo 结构并持久化，不会自动数出用户请求包含几个任务。</span></p>
+<p><span background-color="light-green">Task Tool 的说明甚至明确要求父 Agent 告诉子 Agent“是写代码还是只做研究，以及怎样验证”，因为新建子 Agent 不知道原始用户意图。这说明 User Intent 并不是一个由内核自动、无损传播的全局对象；父模型委派时可能遗漏或改写约束（<code>tool/task.txt</code> 16—18 行）。</span></p>
+
+<h4><span background-color="light-green">3.2.6 软语义约束与硬能力约束必须区分</span></h4>
+<p><span background-color="light-green">例如用户说“只分析，不要修改代码”，在默认 <code>build</code> Agent 中，这首先是一条模型需要遵守的自然语言约束。OpenCode不会因出现“不修改”三个字自动关闭 Edit Tool。如果模型误解或忽略，仍可能尝试编辑。</span></p>
+<p><span background-color="light-green">更强的方案是显式选择 <code>plan</code> Agent，或在 Session Permission 中 deny edit。此时即使模型产生 Edit Tool Call，运行时也会拒绝。因此两种约束的可靠性不同：</span></p>
+<table><colgroup><col width="154"/><col width="292"/><col width="292"/></colgroup><thead><tr><th background-color="light-green"><p><span background-color="light-green">类型</span></p></th><th background-color="light-green"><p><span background-color="light-green">例子</span></p></th><th background-color="light-green"><p><span background-color="light-green">保证强度</span></p></th></tr></thead><tbody>
+<tr><td background-color="light-green"><p><span background-color="light-green">软语义约束</span></p></td><td background-color="light-green"><p><span background-color="light-green">“不要修改”“先分析”“尽量不要运行测试”</span></p></td><td background-color="light-green"><p><span background-color="light-green">依赖模型正确理解并持续记住</span></p></td></tr>
+<tr><td background-color="light-green"><p><span background-color="light-green">显式路由</span></p></td><td background-color="light-green"><p><span background-color="light-green">选择 plan Agent、指定 Command Agent</span></p></td><td background-color="light-green"><p><span background-color="light-green">由代码确定 Agent 和相应工具集合</span></p></td></tr>
+<tr><td background-color="light-green"><p><span background-color="light-green">硬权限约束</span></p></td><td background-color="light-green"><p><span background-color="light-green">deny edit、deny bash、external_directory ask</span></p></td><td background-color="light-green"><p><span background-color="light-green">即使模型意图错误，执行层也会阻止副作用</span></p></td></tr>
+</tbody></table>
+
+<h4><span background-color="light-green">3.2.7 1.17.11 与 1.18.4 的差异</span></h4>
+<p><span background-color="light-green">两版在意图判断主链路上没有实质性变化：PromptInput 字段、显式 Agent 选择、默认 Agent、Question/Todo 说明、Command 展开、Agent Part、Skills/MCP 上下文和由模型选择工具的方式基本一致。</span></p>
+<table><colgroup><col width="185"/><col width="261"/><col width="292"/></colgroup><thead><tr><th background-color="light-green"><p><span background-color="light-green">变化</span></p></th><th background-color="light-green"><p><span background-color="light-green">1.17.11</span></p></th><th background-color="light-green"><p><span background-color="light-green">1.18.4</span></p></th></tr></thead><tbody>
+<tr><td background-color="light-green"><p><span background-color="light-green">Agent/Model 状态记录</span></p></td><td background-color="light-green"><p><span background-color="light-green">带有 experimental event system 的临时双写路径</span></p></td><td background-color="light-green"><p><span background-color="light-green">改为通过 Session <code>setAgentModel()</code> 更新，并移除旧双写</span></p></td></tr>
+<tr><td background-color="light-green"><p><span background-color="light-green">模型族 Prompt</span></p></td><td background-color="light-green"><p><span background-color="light-green">GPT、Gemini、Claude、Kimi、Trinity 等</span></p></td><td background-color="light-green"><p><span background-color="light-green">增加 <code>muse-spark</code> 对应的 Meta Prompt</span></p></td></tr>
+<tr><td background-color="light-green"><p><span background-color="light-green">Skill Command 上下文</span></p></td><td background-color="light-green"><p><span background-color="light-green">主要返回 Skill 内容</span></p></td><td background-color="light-green"><p><span background-color="light-green">额外注入 Skill Base Directory，改善相对路径理解</span></p></td></tr>
+<tr><td background-color="light-green"><p><span background-color="light-green">意图分类器</span></p></td><td background-color="light-green"><p><span background-color="light-green">没有</span></p></td><td background-color="light-green"><p><span background-color="light-green">仍然没有</span></p></td></tr>
+</tbody></table>
+<p><span background-color="light-green">因此 1.18.4 的改进主要是状态写入、Skill 路径语境和模型适配，而不是新增一套 NLP 意图识别引擎。</span></p>
+
+<h4><span background-color="light-green">3.2.8 最终判断</span></h4>
+<callout emoji="💡" background-color="light-green" border-color="green"><p><span background-color="light-green"><b>一句话概括：</b>OpenCode 不是先判断出一个固定的 User Intent，再交给工作流执行；它把显式信号路由、上下文装配、模型推理、工具选择和权限检查组合成持续循环。代码负责“明确的元数据怎么路由、能力能否执行”，大模型负责“用户真正想要什么、当前下一步是什么”。</span></p></callout>
+<p><span background-color="light-green">这一设计灵活，能够处理开放式编码任务，但也有明确风险：自然语言中的关键限制可能被模型误解，父 Agent 委派时可能丢失约束，默认 Build Agent 不会因“只读”措辞自动收紧权限。生产系统应把高风险意图尽量转换成显式 Agent、Command、Permission 和可验证的 Acceptance Contract，而不是只依赖 Prompt。</span></p>

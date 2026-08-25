@@ -1,0 +1,269 @@
+<h2>1. 范围、项目类型与核心结论</h2>
+<callout emoji="💡" background-color="light-blue" border-color="blue"><p><b>核心结论：</b>AI Agent 最困难的部分不是“调用一次大模型”，而是把一个非确定、会犯错、只能看到有限上下文的决策器，放进一套能够持续感知真实状态、约束副作用、验证结果、处理中断并恢复运行的软件系统。Prompt 只是其中一层，真正决定工程上限的是状态模型、工具协议、权限边界、上下文管理、持久化、并发控制和结果验证。</p></callout>
+<p>本节分析 <b>agent/</b> 目录下的 browser-use 0.13.8、DeepSeek Harness、Hermes Agent、Open Design 0.19.2、OpenCode 1.17.11/1.18.4、OpenWork 0.18.13 与 Pi 0.84.2。它们并不处在同一产品层：有些实现 Agent 内核，有些实现领域运行时，有些主要提供控制面和产品外壳。因此，“是否解决某项挑战”不能只看项目中有没有同名模块，还要看这项责任由内核、宿主平台还是外部 Agent CLI 承担。</p>
+<table>
+  <thead><tr><th><p>项目谱系</p></th><th><p>主要角色</p></th><th><p>最受压力的能力</p></th></tr></thead>
+  <tbody>
+    <tr><td><p>OpenCode 1.17/1.18</p></td><td><p>代码 Agent 与会话运行时</p></td><td><p>代码上下文、工具权限、模型适配、长会话压缩、子任务和持久化演进</p></td></tr>
+    <tr><td><p>Pi 0.84.2</p></td><td><p>可嵌入 Agent Harness、扩展框架和远程会话协议</p></td><td><p>简洁而正确的工具循环、流式事件、Session 所有权、扩展兼容</p></td></tr>
+    <tr><td><p>DeepSeek Harness</p></td><td><p>插件化 Agent Harness</p></td><td><p>组合式能力、持久化事件、子 Agent、模型原生能力与组件替换</p></td></tr>
+    <tr><td><p>Hermes Agent</p></td><td><p>通用个人 Agent、消息网关和远程执行系统</p></td><td><p>多渠道长期运行、危险命令审批、MCP 生命周期、并发会话</p></td></tr>
+    <tr><td><p>browser-use 0.13.8</p></td><td><p>浏览器领域 Agent Runtime</p></td><td><p>动态网页感知、DOM/Target 失效、视觉与结构融合、登录态风险</p></td></tr>
+    <tr><td><p>Open Design 0.19.2</p></td><td><p>设计产物工作台和多 Agent 适配平台</p></td><td><p>非文本产物质量、渲染验证、视觉一致性、多 CLI 运行时兼容</p></td></tr>
+    <tr><td><p>OpenWork 0.18.13</p></td><td><p>Agent 产品层、本地/远程工作区与组织控制面</p></td><td><p>Worker、审批、审计、组织权限、企业连接、能力发现与治理</p></td></tr>
+  </tbody>
+</table>
+<p>OpenCode 的两个版本属于同一谱系，分析时主要以 1.18.4 的成熟路径为准，并用 1.17.11 的 V1/V2 并存情况说明持久化运行时演进的难度。OpenWork 建立在 OpenCode 能力之上，但把问题扩展到了桌面应用、远程 Worker、组织策略和 Den 控制面。Open Design 通常不持有完整 Agent Loop，而是适配外部 CLI 或在 BYOK 路径实现窄化工具循环。</p>
+
+<h2>2. 所有 Agent 共享的控制闭环</h2>
+<p>无论最终操作的是代码、浏览器、设计文件还是企业系统，一个具备工具能力的 Agent 都在执行类似闭环：</p>
+<pre lang="text" caption="Agent 的共同控制闭环"><code>读取用户目标与约束
+        ↓
+观察真实环境并构造有限上下文
+        ↓
+模型生成文本、计划或结构化工具调用
+        ↓
+Schema 校验、权限检查与必要审批
+        ↓
+执行具有副作用的动作
+        ↓
+重新观察、验证、记录事件和成本
+        ↓
+继续 / 重试 / 压缩 / 暂停 / 结束</code></pre>
+<p>这个闭环的每条边都可能失败：观察可能陈旧，模型可能生成错误参数，工具可能超时，权限可能拒绝，执行结果可能不确定，摘要可能遗漏事实，恢复时还可能重复副作用。Agent 工程的本质是把这些失败从“异常情况”提升为状态机中的正常分支。</p>
+<table>
+  <thead><tr><th><p>阶段</p></th><th><p>核心问题</p></th><th><p>常见工程机制</p></th></tr></thead>
+  <tbody>
+    <tr><td><p>Observe</p></td><td><p>模型看到的状态是否真实、完整且足够新</p></td><td><p>文件读取、DOMSnapshot、截图、诊断、Session Snapshot、事件订阅</p></td></tr>
+    <tr><td><p>Decide</p></td><td><p>如何约束非确定的模型输出</p></td><td><p>System Prompt、计划、动态工具 Schema、结构化输出、模型特化</p></td></tr>
+    <tr><td><p>Act</p></td><td><p>动作是否允许、可取消、可审计和可恢复</p></td><td><p>Permission、Approval、Sandbox、AbortSignal、超时、幂等键</p></td></tr>
+    <tr><td><p>Verify</p></td><td><p>停止是否等于成功，结果是否可被外部事实证明</p></td><td><p>测试、Lint、页面回读、Judge、状态对账、产物渲染</p></td></tr>
+    <tr><td><p>Persist</p></td><td><p>崩溃后能否恢复正确状态而不重放副作用</p></td><td><p>事件日志、Checkpoint、事务投影、Session Lease、恢复协议</p></td></tr>
+  </tbody>
+</table>
+
+<h2>3. 挑战一：任务理解与可验证的完成标准</h2>
+<p>用户通常描述的是目标，不是形式化规格。例如“修复登录问题”“整理这份报告”“在网页上完成报名”，都没有明确说明允许修改什么、怎样判断成功、遇到验证码或权限不足时怎么办。模型可以生成一个看似合理的回答，但无法仅凭自身确信证明任务已经完成。</p>
+<p>各项目采用的共同方案，是把模糊目标逐步变成运行时可检查的中间结构：</p>
+<ul>
+  <li><b>OpenCode：</b>使用 plan、todo、Agent 模式、测试与诊断工具，把代码任务分解成可执行步骤；结构化输出模式要求最终结果通过指定 JSON Schema。</li>
+  <li><b>DeepSeek Harness：</b>通过 goal、todo、workflow、ask-user 和 Agent 插件组合显式保存目标与阶段状态。</li>
+  <li><b>Hermes：</b>提供计划、定时任务、消息渠道和询问用户能力，使长期任务不必假设所有要求在第一轮都已明确。</li>
+  <li><b>browser-use：</b>让模型通过显式 done 动作报告完成，并可在 done 后运行 Judge；但 Judge 不会覆盖 done.success，说明“模型自报完成”和“外部评价”仍是两个状态。</li>
+  <li><b>Open Design：</b>把设计目标落到可渲染文件、DESIGN.md、设计系统、预览和 Artifact Lint，而不是只接受一段自然语言说明。</li>
+  <li><b>OpenWork：</b>把工作区、会话、审批和组织策略作为任务约束的一部分，使“谁能做什么”先于执行被明确。</li>
+</ul>
+<callout emoji="⚠️" background-color="light-yellow" border-color="orange"><p><b>方案边界：</b>Todo 完成、模型输出 done、工具返回 0 或 LLM 停止生成，都只能证明控制流走到了某个状态，不能自动证明业务目标成功。最可靠的验收条件仍来自外部事实：测试通过、目标记录可查询、下载文件存在、页面回执出现、设计产物可渲染。</p></callout>
+
+<h2>4. 挑战二：状态感知、Grounding 与陈旧世界模型</h2>
+<p>LLM 每次决策都基于一个过去时快照，而真实世界持续变化。代码可能被工具或用户同时修改；终端进程可能在后台退出；网页跳转后原元素索引已经失效；远程 Worker 可能断连；设计预览可能与磁盘文件不同步。Agent 必须明确区分“事实”“模型摘要”和“上一次观察”。</p>
+<table>
+  <thead><tr><th><p>项目</p></th><th><p>状态来源</p></th><th><p>主要方案</p></th></tr></thead>
+  <tbody>
+    <tr><td><p>browser-use</p></td><td><p>URL、Target、CDP Session、DOM、AX Tree、几何、截图、下载</p></td><td><p>每步重新抓取状态；SessionManager 维护 Target/Session 真相；状态超时清空 selector_map，拒绝沿用陈旧元素索引</p></td></tr>
+    <tr><td><p>OpenCode</p></td><td><p>文件、Git diff、终端输出、语言服务诊断、工具结果</p></td><td><p>显式 read/search、工具结果事件、工作目录边界、文件时间与补丁语义</p></td></tr>
+    <tr><td><p>Pi</p></td><td><p>AgentContext、消息事件、Session Snapshot、远程连接状态</p></td><td><p>服务端 Snapshot 是权威状态；Progress 事件不乐观修改客户端 Snapshot；Session Lease 明确所有权</p></td></tr>
+    <tr><td><p>DeepSeek Harness</p></td><td><p>Session Event、工具状态、持久化日志、投影</p></td><td><p>事件驱动插件、JSONL 持久化、SQLite 查询投影和 checkpoint 策略</p></td></tr>
+    <tr><td><p>Open Design</p></td><td><p>项目文件、iframe 预览、截图、Sidecar 状态、Lint</p></td><td><p>以规范文件为真相，预览与导出从文件重新渲染，Sidecar 暴露状态和截图</p></td></tr>
+    <tr><td><p>OpenWork</p></td><td><p>Workspace、Session、Worker、审批、组织策略、MCP 连接</p></td><td><p>本地/远程 Server 与 Den API 提供控制面状态；UI 禁用不作为安全边界，服务端路由继续校验</p></td></tr>
+  </tbody>
+</table>
+<p>browser-use 将这个问题暴露得最直观：模型输出 click(index=12) 时，数字 12 只是当前 DOM 快照中的临时索引，不是长期稳定的 CSS Selector。页面变化后必须重新感知。代码 Agent 中也有同样问题：模型记忆中的文件内容不是磁盘真相，修改前仍需重新读取可能冲突的区域。</p>
+
+<h2>5. 挑战三：Agent Loop 的停止、失败与成功判定</h2>
+<p>模型调用停止可能由正常文本结束、工具调用、Token 上限、错误、取消或 Provider 中断引起。它只说明一次生成结束，不等于整个任务应该结束，更不等于任务成功。成熟内核必须把 LLM stop reason、Agent 控制状态和业务成功状态分开。</p>
+<table>
+  <thead><tr><th><p>项目</p></th><th><p>循环控制方案</p></th><th><p>仍然存在的边界</p></th></tr></thead>
+  <tbody>
+    <tr><td><p>OpenCode</p></td><td><p>Processor 返回 continue、stop 或 compact；支持最大步骤、doom loop 权限询问、AbortSignal 和最后一步 Prompt</p></td><td><p>模型不调用结构化完成工具时需要报错；测试是否覆盖真实业务仍由任务定义决定</p></td></tr>
+    <tr><td><p>Pi</p></td><td><p>内层循环处理 tool calls 与 steering，外层循环处理排队 follow-up；根据 stopReason、工具数量和取消信号结束</p></td><td><p>基础包保持通用，不替应用定义业务成功条件</p></td></tr>
+    <tr><td><p>browser-use</p></td><td><p>显式 done 生成 is_done；另有停止标志、失败阈值、最大步数和外部中断</p></td><td><p>Judge 只做事后评价，不覆盖 done.success；高风险任务仍需外部断言</p></td></tr>
+    <tr><td><p>DeepSeek Harness</p></td><td><p>Agent Loop、timeout policy、repeat-tool reminder、goal/todo/ralph 等插件共同约束长任务</p></td><td><p>插件自由组合意味着终止策略也可能因 Profile 不同而变化</p></td></tr>
+    <tr><td><p>Open Design</p></td><td><p>外部 CLI 通常拥有完整 Loop；宿主观察事件并可熔断；BYOK 路径使用窄化工具循环</p></td><td><p>宿主能看到外部循环结束，却仍需渲染和 Lint 判断产物质量</p></td></tr>
+  </tbody>
+</table>
+<p>通用设计原则是：<b>停止条件负责资源治理，成功条件负责业务正确性</b>。最大步数、超时和循环检测可以阻止跑飞，但不能替代成功校验；测试、页面回读、数据对账和产物渲染才是完成协议的最后一环。</p>
+
+<h2>6. 挑战四：工具调用、JSON Schema 与协议完整性</h2>
+<p>工具调用把自然语言决策转换成真实副作用，因此必须比普通文本更严格。常见故障包括非法 JSON、字段缺失、类型错误、工具名不存在、参数在流式输出中被截断、tool call ID 不合法，以及 compaction 或取消造成 tool_use/tool_result 不配对。</p>
+<ul>
+  <li><b>Pi：</b>执行前查找工具并校验参数；如果助手响应因输出 Token 上限被截断，会把所有可能不完整的工具调用标记为失败，要求模型重新发出完整调用，而不是冒险执行。</li>
+  <li><b>OpenCode：</b>把工具定义转换为模型兼容的 JSON Schema；结构化输出通过专用工具返回；消息转换层修复或补齐 Provider 要求的 tool call/result 配对，并对旧工具结果做可控裁剪。</li>
+  <li><b>Hermes：</b>Anthropic Adapter 负责工具格式转换、tool ID 清洗、连续结果合并以及孤立 tool_use/tool_result 清理。</li>
+  <li><b>browser-use：</b>使用 Pydantic 动态生成当前页面可用动作的 Union，extra=forbid；SchemaOptimizer 内联引用、收紧 required 和 additionalProperties，再按 OpenAI、Gemini、DeepSeek 路径适配。</li>
+  <li><b>DeepSeek Harness：</b>工具、审批、权限、超时和结果裁剪都是独立插件；DeepSeek 官方路径保留 thinking、passback、缓存 usage 和 Provider 原生消息。</li>
+</ul>
+<p>这里存在一个不可消除的张力：Schema 越严格，参数正确率越高，但跨 Provider 兼容性越差；Schema 越宽松，模型越容易输出，却把错误推迟到执行期。项目通常采用“内部统一类型 + Provider 特定转换 + 本地再次校验”的三层方案。</p>
+
+<h2>7. 挑战五：上下文窗口、压缩与记忆</h2>
+<p>“记忆”至少包含四个不同层次，混用这些概念会导致架构误判：</p>
+<table>
+  <thead><tr><th><p>层次</p></th><th><p>内容</p></th><th><p>典型风险</p></th></tr></thead>
+  <tbody>
+    <tr><td><p>工作记忆</p></td><td><p>当前 Prompt 中的消息、计划、工具结果</p></td><td><p>超过上下文窗口，噪声压过关键事实</p></td></tr>
+    <tr><td><p>环境状态</p></td><td><p>文件、DOM、终端进程、浏览器 Cookie、远程任务</p></td><td><p>摘要不是事实，状态可能随时变化</p></td></tr>
+    <tr><td><p>会话记忆</p></td><td><p>持久化消息、事件和历史轨迹</p></td><td><p>能恢复对话，不代表能安全继续未完成副作用</p></td></tr>
+    <tr><td><p>长期知识</p></td><td><p>跨任务提取、索引和召回的稳定知识</p></td><td><p>污染、过期、权限跨界和错误归因</p></td></tr>
+  </tbody>
+</table>
+<p>OpenCode 采用自动 compaction、保留近期尾部、旧工具结果 prune 和 overflow 判断；DeepSeek Harness 把基础压缩、工具结果裁剪和 checkpoint 做成插件；Pi 的 Harness 层提供 branch summarization 和 compaction；browser-use 定期压缩消息，保留前缀与最近步骤，并把压缩记忆标为未验证内容；OpenWork 的 UI 控制文档明确说明，当前跨会话记忆可以来自保存的会话历史，不应误称为独立长期记忆数据库。</p>
+<p>压缩最大的隐患不是“少了一些字”，而是破坏因果链：删除 tool call 却保留 tool result、把模型猜测写成事实、丢失失败尝试、丢失用户约束，或者让恢复后的 Agent 不知道某个副作用已经发生。可靠压缩需要保留任务、约束、关键决策、已完成动作、未解决问题、证据来源和工具协议配对。</p>
+
+<h2>8. 挑战六：权限、审批、Prompt Injection 与能力边界</h2>
+<p>System Prompt 只能表达“应该怎样做”，不能在技术上阻止危险动作。真正的安全边界必须位于模型之外：</p>
+<pre lang="text" caption="安全执行链"><code>模型提出动作
+    ↓
+参数和资源范围校验
+    ↓
+Permission / Policy 判定
+    ↓
+必要时人工 Approval
+    ↓
+沙箱或受控环境执行
+    ↓
+记录审计事件并回读结果</code></pre>
+<table>
+  <thead><tr><th><p>项目</p></th><th><p>主要安全方案</p></th><th><p>需要注意的边界</p></th></tr></thead>
+  <tbody>
+    <tr><td><p>OpenCode</p></td><td><p>Agent/Session 权限合并、路径和工具规则、审批事件、doom loop 权限</p></td><td><p>父子 Agent 权限继承和恢复任务身份需要严格审计</p></td></tr>
+    <tr><td><p>Hermes</p></td><td><p>危险命令检测、per-session approval、allowlist、YOLO 模式、并发审批队列、代码执行沙箱</p></td><td><p>规则检测不可能穷尽 Shell 语义；智能自动审批仍需最小权限兜底</p></td></tr>
+    <tr><td><p>browser-use</p></td><td><p>导航域名策略、IP 检查、敏感数据按域作用、上传路径限制、事件 Watchdog</p></td><td><p>复用真实浏览器 Profile 会继承登录权限；页面内容可能包含 Prompt Injection</p></td></tr>
+    <tr><td><p>OpenWork</p></td><td><p>本地/远程服务鉴权、组织角色、审批、审计、桌面策略、Den API 服务端校验</p></td><td><p>UI 隐藏或禁用不是安全边界；服务端和 Worker 必须再次授权</p></td></tr>
+    <tr><td><p>Open Design</p></td><td><p>受管项目目录、sandboxed iframe、SSRF 防护、Agent Runtime 注册表、插件协议</p></td><td><p>插件、模板和外部 CLI 构成供应链，需要版本和来源治理</p></td></tr>
+  </tbody>
+</table>
+<p>共同攻击面包括网页 Prompt Injection、仓库内恶意指令、Skill/Plugin/MCP 工具描述注入、工具错误中的凭据泄漏、跨 Workspace 路径访问和子 Agent 权限扩大。安全设计不能只识别危险命令，还要限制 Agent 能看到的秘密、能访问的资源和能调用的能力。</p>
+
+<h2>9. 挑战七：超时、重试、幂等与外部不确定状态</h2>
+<p>LLM 请求失败通常可以在退避后重试，但具有副作用的工具调用不能一概重试。以“创建订单后请求超时”为例，超时可能发生在请求发送前、服务端提交前，或者提交成功但响应丢失后。第三种情况下重复调用会产生重复订单。</p>
+<p>因此，Agent Runtime 必须把重试分为：</p>
+<ul>
+  <li>模型推理和只读查询的安全重试；</li>
+  <li>带 Retry-After、指数退避和上限的 Provider 重试；</li>
+  <li>具有业务幂等键的写操作重试；</li>
+  <li>超时后先查询对账、再决定是否补偿的“不确定提交”；</li>
+  <li>需要重新获得用户批准的高风险重试；</li>
+  <li>不可自动重试、必须报告人工处理的动作。</li>
+</ul>
+<p>OpenCode 有 Provider-aware retry 和工具取消处理；Hermes 为 MCP 和沙箱工具设置连接/调用超时及轮次上限；browser-use 在步骤、LLM 和浏览器状态层分别设置超时；DeepSeek Harness 把 LLM retry 与 tool-call timeout policy 分离；OpenWork 的企业集成设计明确强调“提交后超时是待对账的不确定状态，不是干净的重试信号”。</p>
+<callout emoji="⚠️" background-color="light-yellow" border-color="orange"><p><b>关键原则：</b>重试策略必须了解动作语义。仅凭异常类型或 HTTP 5xx 无法判断一个写操作是否安全重放；必须结合幂等键、服务端事务状态和可查询回执。</p></callout>
+
+<h2>10. 挑战八：中断、取消、持久化与真正的恢复</h2>
+<p>Agent 可能在任意时刻被用户停止、进程崩溃、网络断开、模型超时或工具卡死。取消不是简单抛出异常，因为系统中可能同时存在流式模型请求、运行中的命令、多个工具、子 Agent、浏览器进程、远程 Worker 和等待中的审批。</p>
+<table>
+  <thead><tr><th><p>项目</p></th><th><p>恢复/持久化方案</p></th><th><p>成熟度边界</p></th></tr></thead>
+  <tbody>
+    <tr><td><p>DeepSeek Harness</p></td><td><p>版本化 Session Event、JSONL 后端、SQLite 投影、per-session 串行写入、checkpoint、resume 前验证</p></td><td><p>格式升级、未知事件、ID 冲突和 live owner 都选择显式拒绝，避免错误恢复</p></td></tr>
+    <tr><td><p>OpenCode</p></td><td><p>Session/Message/Part 持久化、事件投影、compaction、abort；V2 引入 durable input 和事件序列</p></td><td><p>1.17/1.18 中成熟 V1 与实验 V2 并存；自动崩溃续跑和分布式执行所有权仍是独立难题</p></td></tr>
+    <tr><td><p>Pi</p></td><td><p>远程 Session Snapshot、shared/exclusive lease、attach/detach、server authoritative state</p></td><td><p>客户端不自动重连；断线后需显式 reconnect 和重新获取 Session</p></td></tr>
+    <tr><td><p>browser-use</p></td><td><p>AgentHistory、文件状态、截图、浏览器 storage state、CDP reconnect</p></td><td><p>保存历史不等于自动从进程崩溃处继续完整 Agent Loop，外部网页副作用也难以重放</p></td></tr>
+    <tr><td><p>Open Design</p></td><td><p>SQLite 会话、resume_session_id、规范项目文件、运行时事件</p></td><td><p>外部 CLI 是否支持可恢复执行，取决于具体 Agent Runtime</p></td></tr>
+  </tbody>
+</table>
+<p>需要特别区分三件事：<b>恢复聊天历史、恢复控制状态、恢复副作用事务</b>。第一项最容易，第二项需要事件或 checkpoint，第三项必须知道哪些动作已经提交以及是否可安全补偿。只有三者都明确，才称得上真正的 durable Agent。</p>
+
+<h2>11. 挑战九：子 Agent、并发和执行所有权</h2>
+<p>子 Agent 可以并行探索、减少主上下文压力，但也把单机循环变成一个小型分布式系统。必须处理上下文切分、权限继承、文件冲突、取消传播、审批归属、结果去重、父子生命周期和执行所有权。</p>
+<ul>
+  <li><b>DeepSeek Harness：</b>把 subagent、spawn-in-process、fork-in-process、control、list、report 等能力拆成独立插件，使创建、分叉和汇报成为显式协议。</li>
+  <li><b>OpenCode：</b>使用父子 Session 和 task 工具承载子任务，并为 subagent 定义 Agent 模式与权限；父会话需要决定如何合并子会话结果。</li>
+  <li><b>Hermes：</b>并行子任务可能同时触发危险命令审批，因此审批状态和回调按 session key 隔离，并维护等待队列。</li>
+  <li><b>Pi：</b>远程会话通过 shared/exclusive lease 解决“谁可以变更 Session”的问题；一个连接可附加多个 Session，但写操作需要清晰所有权。</li>
+  <li><b>OpenWork：</b>把并发问题进一步扩展到多个远程 Worker、组织成员、Workspace 和云端资源，控制面需要处理调度、权限和审计。</li>
+</ul>
+<p>子 Agent 最容易被忽视的风险是权限和身份。父 Agent 的 deny 是否构成子 Agent 上限、恢复一个 task_id 时是否验证 parentID/agent、子 Agent 能否访问新的 Workspace、取消后后台工具是否仍在运行，都必须由运行时检查，不能依赖模型自觉。</p>
+
+<h2>12. 挑战十：模型与 Provider 能力差异</h2>
+<p>Agent 内核可以与具体模型解耦，但工具调用效果无法完全与模型能力解耦。不同 Provider 在 JSON Schema、工具选择、流式参数、thinking、视觉、Prompt Cache、媒体位置、最大输出、tool ID 和消息配对规则上都存在差异。</p>
+<table>
+  <thead><tr><th><p>项目</p></th><th><p>适配策略</p></th><th><p>设计取舍</p></th></tr></thead>
+  <tbody>
+    <tr><td><p>OpenCode</p></td><td><p>Provider Catalog、多个 AI SDK、按 provider/model ID 转换 Schema、reasoning、缓存和消息格式，并选择模型族 Prompt</p></td><td><p>覆盖广，但 transform 层复杂，模型升级会持续增加兼容分支</p></td></tr>
+    <tr><td><p>DeepSeek Harness</p></td><td><p>通用 pi-ai Catalog 加 deepseek-official 原生路径，保留 thinking/passback/cache usage 和原生 replay signature</p></td><td><p>通用内核与 DeepSeek-first 发行配置并存，对 DeepSeek 协议更直接</p></td></tr>
+    <tr><td><p>Hermes</p></td><td><p>OpenAI/Anthropic 等适配器，处理鉴权、工具转换、Beta Header、消息清洗和模型上下文上限</p></td><td><p>兼容接口不代表行为一致，第三方兼容端点仍需例外规则</p></td></tr>
+    <tr><td><p>browser-use</p></td><td><p>按模型关闭视觉、调整截图尺寸和超时、选择坐标点击、切换 Prompt 和结构化输出路径</p></td><td><p>浏览器任务对视觉和工具 JSON 的模型差异尤其敏感</p></td></tr>
+  </tbody>
+</table>
+<p>共同方案不是强行把所有模型压成最低公分母，而是建立三层：模型无关控制状态机、能力协商与统一内部类型、Provider/模型族特定适配。必须通过评测验证 JSON 正确率、工具选择、长上下文、视觉定位和停止行为，而不能只看聊天基准。</p>
+
+<h2>13. 挑战十一：可观测性、评估与产物验证</h2>
+<p>Agent 的失败往往发生在几十次模型与工具交互之后。只保存最终回答无法解释为什么失败，也无法区分模型错误、工具错误、权限拒绝、环境变化或恢复错误。需要同时记录会话事件、工具参数与结果摘要、Token/成本、重试、审批、截图、文件 diff 和最终验证。</p>
+<ul>
+  <li><b>DeepSeek Harness：</b>Session Event、JSONL、SQLite Projection 和 OTel 插件使同一轨迹既可持久化又可查询。</li>
+  <li><b>OpenCode：</b>Message/Part/Tool 状态、事件流、Token 使用、Session Summary 与可恢复历史构成调试基础。</li>
+  <li><b>browser-use：</b>保存 AgentHistory、截图、Token、下载、HAR/视频等浏览器轨迹；Judge 提供事后评价。</li>
+  <li><b>Open Design：</b>以 iframe/文件系统重渲染、截图、Artifact Lint 和五维自评检查非文本产物；代码能运行不代表视觉正确。</li>
+  <li><b>OpenWork：</b>将会话、Worker、审批、策略和组织操作放入控制面审计；企业错误还要区分连接、OAuth、MCP、Provider ACL、组织策略和业务失败。</li>
+</ul>
+<p>评估也必须分层：单次工具 Schema 测试、Agent Loop 集成测试、真实任务成功率、恢复与故障注入、安全红队、成本/延迟和人工质量评价。模型自评只能作为一个信号，不能代替外部验证器。</p>
+
+<h2>14. 挑战十二：Skills、Plugins、MCP 与工具膨胀</h2>
+<p>扩展系统越强，Agent 能力越丰富，但会带来工具 Schema 占满上下文、名称冲突、能力重复、动态变更、凭据隔离和供应链风险。把数百个工具一次性注册给模型，会降低选择准确率并增加 Prompt 成本。</p>
+<table>
+  <thead><tr><th><p>项目</p></th><th><p>扩展方案</p></th><th><p>对工具膨胀的处理</p></th></tr></thead>
+  <tbody>
+    <tr><td><p>DeepSeek Harness</p></td><td><p>vendored Cordis 容器加细粒度插件组合</p></td><td><p>Profile 决定挂载哪些能力；工具、审批、权限、压缩和 Agent Loop 可独立替换</p></td></tr>
+    <tr><td><p>Pi</p></td><td><p>Extensions、Skills、Prompt Templates 和 Harness Hooks</p></td><td><p>保持基础 Agent Loop 小型化，把领域策略放到扩展层</p></td></tr>
+    <tr><td><p>Hermes</p></td><td><p>内建工具、Skills、MCP 和远程工具网关</p></td><td><p>MCP 工具动态发现、独立事件循环、每服务器超时和错误脱敏</p></td></tr>
+    <tr><td><p>OpenCode</p></td><td><p>Plugins、MCP、Skills 与动态工具 Schema</p></td><td><p>按权限和 Agent 模式过滤，支持 MCP 资源发现与工具转换</p></td></tr>
+    <tr><td><p>OpenWork</p></td><td><p>本地扩展、Cloud MCP、市场能力和 Den Catalog</p></td><td><p>采用 search_capabilities / execute_capability 的 Meta-MCP 轨道，让能力名称成为搜索数据而非无限增加 MCP 工具名</p></td></tr>
+    <tr><td><p>Open Design</p></td><td><p>Skills、Design Templates、Design Systems、Plugins 与 20 多种 Agent Runtime</p></td><td><p>注册表和适配器把内容包与执行 Runtime 分离，Artifact Lint 约束产物</p></td></tr>
+  </tbody>
+</table>
+<p>更可扩展的方向是“先发现、再加载、后执行”：模型先搜索能力目录，只有选中的少量能力进入当前上下文。权限、凭据和来源信息必须随能力一起传播，不能在工具搜索后丢失治理元数据。</p>
+
+<h2>15. 挑战十三：运行环境、远程执行与控制面</h2>
+<p>本地 Demo 可以假设单用户、单进程和单工作目录；生产系统需要面对 Windows/macOS/Linux、不同 Shell、浏览器版本、代理、容器、远程 Worker、企业网络、OAuth、组织角色和多租户隔离。这时 Agent Loop 只是执行面的一部分，还需要控制面。</p>
+<table>
+  <thead><tr><th><p>层次</p></th><th><p>主要责任</p></th><th><p>项目对应</p></th></tr></thead>
+  <tbody>
+    <tr><td><p>模型/决策面</p></td><td><p>构造 Prompt、调用模型、生成工具决策</p></td><td><p>OpenCode、Pi、DeepSeek Harness、Hermes、browser-use</p></td></tr>
+    <tr><td><p>执行面</p></td><td><p>文件、终端、浏览器、设计渲染、MCP 工具副作用</p></td><td><p>各 Harness 工具层、browser-use CDP、Open Design Sidecar</p></td></tr>
+    <tr><td><p>控制面</p></td><td><p>Workspace、Session、Worker、模型目录、权限、策略、审批、审计、组织和能力市场</p></td><td><p>OpenWork Server/Den，Open Design Daemon/Runtime Registry，Pi Server/Client</p></td></tr>
+  </tbody>
+</table>
+<p>OpenWork 最能说明这一变化：它没有重新发明 OpenCode Agent Loop，而是在其上增加本地/远程 Server、桌面 UI、文件和审批 API、远程 Worker、组织角色、策略、能力目录与 Den。Open Design 同样把多种外部 Agent CLI 统一到本地 Daemon、项目文件、预览、导出和 Sidecar 协议中。产品化优势主要来自控制面，而不只是换了一个 Prompt。</p>
+
+<h2>16. 项目—挑战—方案总矩阵</h2>
+<table>
+  <thead><tr><th><p>项目</p></th><th><p>重点应对的挑战</p></th><th><p>代表性方案</p></th><th><p>主要边界</p></th></tr></thead>
+  <tbody>
+    <tr><td><p>browser-use 0.13.8</p></td><td><p>动态环境感知、结构化动作、浏览器可靠性</p></td><td><p>BrowserSession、SessionManager、CDP、Enhanced DOM、Pydantic Action、EventBus/Watchdog、显式 done</p></td><td><p>登录态和网页注入风险；历史不等于完整断点续跑</p></td></tr>
+    <tr><td><p>OpenCode 1.17/1.18</p></td><td><p>代码工具循环、上下文、权限、模型适配、持久化</p></td><td><p>Session Prompt/Processor、Permission、Compaction、Provider Transform、Task 子会话、V2 durable events</p></td><td><p>V1/V2 演进复杂；模型特化分支持续增长</p></td></tr>
+    <tr><td><p>Pi 0.84.2</p></td><td><p>最小通用内核、扩展性、流式工具与远程 Session</p></td><td><p>双层 Agent Loop、参数校验、顺序/并行工具、Hooks、Compaction、CBOR Client/Server、Session Lease</p></td><td><p>业务权限和成功标准主要留给宿主扩展</p></td></tr>
+    <tr><td><p>DeepSeek Harness</p></td><td><p>可组合 Harness、持久化、子 Agent、DeepSeek 原生能力</p></td><td><p>Cordis 插件图、Session Event、JSONL/SQLite、Compaction 插件、Subagent 插件、deepseek-official</p></td><td><p>Profile 组合自由度高，也提高配置和兼容复杂度</p></td></tr>
+    <tr><td><p>Hermes Agent</p></td><td><p>长期个人 Agent、多渠道、审批、远程工具</p></td><td><p>Provider Adapter、per-session Approval、MCP 后台循环、沙箱 execute_code、Gateway</p></td><td><p>命令语义和第三方兼容端点无法完全由规则覆盖</p></td></tr>
+    <tr><td><p>Open Design 0.19.2</p></td><td><p>非文本产物、视觉质量、多 Runtime 适配</p></td><td><p>Daemon、SQLite、Runtime Registry、sandboxed preview、DESIGN.md、Craft、Artifact Lint、Sidecar</p></td><td><p>完整 Agent Loop 多由外部 CLI 持有；自动视觉评价仍有限</p></td></tr>
+    <tr><td><p>OpenWork 0.18.13</p></td><td><p>产品化、远程执行、组织治理、能力市场</p></td><td><p>OpenWork Server、Den、Worker、审批/审计、组织角色、Cloud MCP、Meta-MCP 能力搜索</p></td><td><p>控制面复杂度、多租户安全、远程一致性和企业集成故障面</p></td></tr>
+  </tbody>
+</table>
+
+<h2>17. 五组无法同时最大化的工程张力</h2>
+<ol>
+  <li><b>上下文完整性与成本：</b>上下文越多，证据越完整，但越贵、越慢、噪声越大；压缩越激进，越容易丢失约束和因果链。</li>
+  <li><b>自主性与治理：</b>权限越大，Agent 越能独立完成任务，但错误和攻击造成的损失也越大；审批越多，安全性提高但自动化体验下降。</li>
+  <li><b>并行度与一致性：</b>更多子 Agent 和并行工具可以降低时延，却增加文件冲突、资源竞争、取消传播和结果归并难度。</li>
+  <li><b>模型通用性与专项优化：</b>统一抽象便于换模型，但可能浪费原生 reasoning、cache、vision 和 tool use 能力；深度特化又会增加维护分支。</li>
+  <li><b>自动恢复与副作用安全：</b>恢复越自动，用户体验越好，但越可能重复执行已经提交的动作；保守拒绝恢复更安全，却需要人工介入。</li>
+</ol>
+<p>因此不存在一个在所有维度都最优的 Agent 架构。browser-use 选择针对浏览器状态做深度特化；Pi 强调小型可扩展内核；DeepSeek Harness 强调插件组合和 DeepSeek 原生路径；OpenCode 强调代码工作流与多模型覆盖；Hermes 强调长期个人 Agent 和多渠道；Open Design 强调产物工作台；OpenWork 强调控制面与组织治理。</p>
+
+<h2>18. 源码导航与最终判断</h2>
+<table>
+  <thead><tr><th><p>主题</p></th><th><p>关键源码或文档</p></th></tr></thead>
+  <tbody>
+    <tr><td><p>Pi Agent Loop 与工具执行</p></td><td><p>pi-0.84.2/packages/agent/src/agent-loop.ts:153-795</p></td></tr>
+    <tr><td><p>OpenCode 循环、结构化输出与最大步骤</p></td><td><p>opencode-1.18.4/packages/opencode/src/session/prompt.ts:1084-1338</p></td></tr>
+    <tr><td><p>OpenCode 压缩</p></td><td><p>opencode-1.18.4/packages/opencode/src/session/compaction.ts:243-540</p></td></tr>
+    <tr><td><p>OpenCode 工具消息配对</p></td><td><p>opencode-1.18.4/packages/opencode/src/session/message-v2.ts:228-381</p></td></tr>
+    <tr><td><p>DeepSeek Harness 能力组合</p></td><td><p>deepseek-harness-master/apps/cli/composition.md</p></td></tr>
+    <tr><td><p>DeepSeek Harness Session 持久化</p></td><td><p>deepseek-harness-master/packages/session/session-persistence/src/coordinator.ts</p></td></tr>
+    <tr><td><p>Hermes 审批</p></td><td><p>hermes-agent-2026.4.13/tools/approval.py</p></td></tr>
+    <tr><td><p>Hermes Provider 工具适配</p></td><td><p>hermes-agent-2026.4.13/agent/anthropic_adapter.py:744-1127</p></td></tr>
+    <tr><td><p>browser-use Agent Loop</p></td><td><p>browser-use-0.13.8/browser_use/agent/service.py:1029-1395、2506-2695</p></td></tr>
+    <tr><td><p>browser-use CDP 与 Target</p></td><td><p>browser-use-0.13.8/browser_use/browser/session.py、session_manager.py</p></td></tr>
+    <tr><td><p>Open Design 架构与质量门禁</p></td><td><p>open-design-open-design-v0.19.2/README.md:557-600、craft/README.md:73-94</p></td></tr>
+    <tr><td><p>OpenWork 控制面与能力轨道</p></td><td><p>openwork-0.18.13/docs/mcp-ui-control-profile.md、marketplace-capabilities-architecture.md</p></td></tr>
+  </tbody>
+</table>
+<callout emoji="💡" background-color="light-blue" border-color="blue"><p><b>最终判断：</b>这些项目的共同竞争力不在于“谁的 Prompt 最长”，而在于谁能更可靠地维护 Observe → Decide → Act → Verify → Persist 的闭环。越接近生产环境，差异越多地来自权限、状态、持久化、重试、并发、评估和控制面，而不是来自一次模型推理本身。</p></callout>
